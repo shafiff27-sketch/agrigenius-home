@@ -1,0 +1,12 @@
+Flask
+Flask-Cors
+PyPDF2
+requests
+python-dotenv
+numpy
+sentence-transformers
+faiss-cpu
+huggingface-hub
+transformers
+torch
+werkzeug

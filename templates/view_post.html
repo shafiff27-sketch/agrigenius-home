@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ post.title }} - AgriGenius Community</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .vote-buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 8px;
+            min-width: 40px;
+        }
+        .vote-btn {
+            background: none;
+            border: none;
+            color: #666;
+            padding: 2px 4px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .vote-btn:hover {
+            color: #007bff;
+        }
+        .vote-btn.upvote:hover {
+            color: #28a745;
+        }
+        .vote-btn.downvote:hover {
+            color: #dc3545;
+        }
+        .vote-btn.active.upvote {
+            color: #28a745;
+        }
+        .vote-btn.active.downvote {
+            color: #dc3545;
+        }
+        .karma-score {
+            font-size: 12px;
+            font-weight: bold;
+            color: #666;
+            margin: 4px 0;
+        }
+        .comment-thread {
+            border-left: 2px solid #e9ecef;
+            margin-left: 20px;
+            padding-left: 15px;
+        }
+        .comment-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body data-theme="light">
+    {% include 'navbar.html' %}
+
+    <div class="container-fluid py-4">
+        <div class="container">
+            <!-- Breadcrumb -->
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ url_for('community') }}">Community</a></li>
+                    {% if post.community %}
+                    <li class="breadcrumb-item"><a href="{{ url_for('view_community', community_name=post.community.name) }}">{{ post.community.display_name }}</a></li>
+                    {% endif %}
+                    <li class="breadcrumb-item active">{{ post.title }}</li>
+                </ol>
+            </nav>
+
+            <!-- Main Post -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-auto">
+                                    <div class="vote-buttons">
+                                        <button class="vote-btn upvote {% if user_vote == 1 %}active{% endif %}"
+                                                onclick="votePost({{ post.id }}, 1)">
+                                            <i class="fas fa-chevron-up"></i>
+                                        </button>
+                                        <div class="karma-score">{{ post.score }}</div>
+                                        <button class="vote-btn downvote {% if user_vote == -1 %}active{% endif %}"
+                                                onclick="votePost({{ post.id }}, -1)">
+                                            <i class="fas fa-chevron-down"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="col">
+                                    <div class="d-flex align-items-center mb-2">
+                                        {% if post.community %}
+                                        <span class="badge bg-primary me-2">{{ post.community.name }}</span>
+                                        {% endif %}
+                                        <small class="text-muted">
+                                            Posted by u/{{ post.author.username }}
+                                            {{ post.created_at|timesince }}
+                                            {% if post.is_stickied %}
+                                            <span class="badge bg-warning ms-2">Pinned</span>
+                                            {% endif %}
+                                        </small>
+                                    </div>
+                                    <h2 class="mb-3">{{ post.title }}</h2>
+                                    {% if post.url and post.post_type == 'link' %}
+                                    <div class="mb-3">
+                                        <a href="{{ post.url }}" target="_blank" class="btn btn-outline-primary">
+                                            <i class="fas fa-external-link-alt me-2"></i>Visit Link
+                                        </a>
+                                    </div>
+                                    {% endif %}
+                                    {% if post.content %}
+                                    <div class="post-content mb-3">
+                                        {{ post.content | safe }}
+                                    </div>
+                                    {% endif %}
+                                    <div class="d-flex align-items-center text-muted">
+                                        <button class="btn btn-sm btn-outline-secondary me-2">
+                                            <i class="fas fa-share me-1"></i>Share
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-secondary me-2">
+                                            <i class="fas fa-bookmark me-1"></i>Save
+                                        </button>
+                                        <span class="me-3">
+                                            <i class="fas fa-eye me-1"></i>{{ post.views }} views
+                                        </span>
+                                        <span>
+                                            <i class="fas fa-comment me-1"></i>{{ post.comment_count }} comments
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comments Section -->
+            <div class="row">
+                <div class="col-lg-8">
+                    <h4 class="mb-3">
+                        <i class="fas fa-comments me-2"></i>{{ post.comment_count }} Comments
+                    </h4>
+
+                    <!-- Add Comment Form -->
+                    {% if current_user.is_authenticated %}
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h6 class="card-title">Add a comment</h6>
+                            <form id="commentForm">
+                                <div class="mb-3">
+                                    <textarea class="form-control" id="commentContent" rows="3"
+                                              placeholder="What are your thoughts?" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-paper-plane me-1"></i>Post Comment
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="alert alert-info mb-4">
+                        <i class="fas fa-sign-in-alt me-2"></i>
+                        <a href="{{ url_for('login') }}" class="alert-link">Log in</a> to join the discussion.
+                    </div>
+                    {% endif %}
+
+                    <!-- Comments List -->
+                    <div id="commentsList">
+                        {% for comment in comments %}
+                        <div class="comment-thread" style="margin-left: {{ comment.depth * 20 }}px;">
+                            <div class="comment-card">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-auto">
+                                            <div class="vote-buttons">
+                                                <button class="vote-btn upvote">
+                                                    <i class="fas fa-chevron-up"></i>
+                                                </button>
+                                                <div class="karma-score">{{ comment.score }}</div>
+                                                <button class="vote-btn downvote">
+                                                    <i class="fas fa-chevron-down"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="col">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <strong class="me-2">u/{{ comment.author.username }}</strong>
+                                                <small class="text-muted">{{ comment.created_at|timesince }}</small>
+                                                {% if comment.is_deleted %}
+                                                <span class="badge bg-secondary ms-2">Deleted</span>
+                                                {% endif %}
+                                            </div>
+                                            {% if not comment.is_deleted %}
+                                            <div class="comment-content mb-2">
+                                                {{ comment.content | safe }}
+                                            </div>
+                                            <div class="d-flex align-items-center">
+                                                <button class="btn btn-sm btn-link text-decoration-none me-2"
+                                                        onclick="showReplyForm({{ comment.id }})">
+                                                    <i class="fas fa-reply me-1"></i>Reply
+                                                </button>
+                                                <button class="btn btn-sm btn-link text-decoration-none">
+                                                    <i class="fas fa-share me-1"></i>Share
+                                                </button>
+                                            </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="col-lg-4">
+                    <!-- Post Stats -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h6 class="mb-0">Post Statistics</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row text-center">
+                                <div class="col-4">
+                                    <div class="stat-box">
+                                        <h5 class="text-primary">{{ post.score }}</h5>
+                                        <small class="text-muted">Score</small>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="stat-box">
+                                        <h5 class="text-success">{{ post.upvotes }}</h5>
+                                        <small class="text-muted">Upvotes</small>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="stat-box">
+                                        <h5 class="text-danger">{{ post.downvotes }}</h5>
+                                        <small class="text-muted">Downvotes</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Author Info -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h6 class="mb-0">About the Author</h6>
+                        </div>
+                        <div class="card-body text-center">
+                            <img src="https://ui-avatars.com/api/?name={{ post.author.username }}&background=2e7d32&color=fff&size=80"
+                                 alt="Author" class="rounded-circle mb-3">
+                            <h6>u/{{ post.author.username }}</h6>
+                            <p class="text-muted small">Community member</p>
+                            {% if current_user.is_authenticated and current_user.id != post.author.id %}
+                            <button class="btn btn-outline-primary btn-sm">Follow</button>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Related Posts -->
+                    {% if post.community %}
+                    <div class="card">
+                        <div class="card-header">
+                            <h6 class="mb-0">More from {{ post.community.display_name }}</h6>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-muted small">Related posts will appear here</p>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+    <script>
+        function votePost(postId, voteType) {
+            fetch(`/community/vote/${postId}/${voteType}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                const voteButtons = document.querySelector('.vote-buttons');
+                const karmaScore = voteButtons.querySelector('.karma-score');
+                const upvoteBtn = voteButtons.querySelector('.vote-btn.upvote');
+                const downvoteBtn = voteButtons.querySelector('.vote-btn.downvote');
+
+                karmaScore.textContent = data.score;
+                upvoteBtn.classList.toggle('active', voteType === 1);
+                downvoteBtn.classList.toggle('active', voteType === -1);
+            })
+            .catch(error => {
+                console.error('Error voting:', error);
+                alert('You must be logged in to vote.');
+            });
+        }
+
+        // Comment form submission
+        document.getElementById('commentForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const content = document.getElementById('commentContent').value;
+
+            fetch(`/community/comment/${{{ post.id }}}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: new URLSearchParams({
+                    'content': content
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    location.reload(); // Refresh to show new comment
+                } else {
+                    alert(data.error || 'Error posting comment');
+                }
+            })
+            .catch(error => {
+                console.error('Error posting comment:', error);
+                alert('You must be logged in to comment.');
+            });
+        });
+
+        function showReplyForm(commentId) {
+            // Implementation for reply form
+            alert('Reply functionality coming soon!');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ series.title }} - AgriGenius Tutorials</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .lesson-item {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        .lesson-item:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .lesson-completed {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border-color: #c3e6cb;
+        }
+        .lesson-preview {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border-color: #ffeaa7;
+        }
+        .progress-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: conic-gradient(#28a745 0% 75%, #e9ecef 75% 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body data-theme="light">
+    {% include 'navbar.html' %}
+
+    <div class="container-fluid py-4">
+        <div class="container">
+            <!-- Breadcrumb -->
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ url_for('tutorials') }}">Tutorials</a></li>
+                    <li class="breadcrumb-item active">{{ series.title }}</li>
+                </ol>
+            </nav>
+
+            <div class="row">
+                <!-- Series Info -->
+                <div class="col-lg-8 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="d-flex align-items-start mb-3">
+                                {% if series.thumbnail_url %}
+                                <img src="{{ series.thumbnail_url }}" alt="{{ series.title }}"
+                                     class="rounded me-3" style="width: 80px; height: 80px; object-fit: cover;">
+                                {% else %}
+                                <div class="bg-primary rounded d-flex align-items-center justify-content-center me-3"
+                                     style="width: 80px; height: 80px;">
+                                    <i class="fas fa-graduation-cap fa-2x text-white"></i>
+                                </div>
+                                {% endif %}
+                                <div class="flex-grow-1">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <h1 class="h3 mb-0 me-3">{{ series.title }}</h1>
+                                        {% if series.is_featured %}
+                                        <span class="badge bg-warning">
+                                            <i class="fas fa-star me-1"></i>Featured
+                                        </span>
+                                        {% endif %}
+                                    </div>
+                                    <div class="mb-2">
+                                        <span class="badge bg-primary me-2">{{ series.category }}</span>
+                                        <span class="badge bg-secondary me-2">{{ series.level.title() }}</span>
+                                        <span class="badge bg-info">{{ series.language }}</span>
+                                    </div>
+                                    <p class="text-muted mb-2">{{ series.description }}</p>
+                                    <div class="d-flex align-items-center text-sm">
+                                        <span class="me-3">
+                                            <i class="fas fa-user me-1"></i>{{ series.instructor.username }}
+                                        </span>
+                                        <span class="me-3">
+                                            <i class="fas fa-clock me-1"></i>{{ series.duration_hours }} hours
+                                        </span>
+                                        <span class="me-3">
+                                            <i class="fas fa-users me-1"></i>{{ series.enrollment_count }} enrolled
+                                        </span>
+                                        <div class="rating">
+                                            {% for i in range(5) %}
+                                            <i class="fas fa-star {% if i < series.rating|int %}text-warning{% else %}text-muted{% endif %}"></i>
+                                            {% endfor %}
+                                            <small class="ms-1">{{ "%.1f"|format(series.rating) }} ({{ series.review_count }} reviews)</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lessons List -->
+                    <div class="card mt-4">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="fas fa-list me-2"></i>Course Content ({{ lessons|length }} lessons)
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            {% for lesson in lessons %}
+                            <div class="lesson-item p-3 {% if progress[lesson.id] %}lesson-completed{% endif %} {% if lesson.is_preview %}lesson-preview{% endif %}">
+                                <div class="row align-items-center">
+                                    <div class="col-auto">
+                                        {% if progress[lesson.id] %}
+                                        <div class="progress-circle">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                        {% elif lesson.is_preview %}
+                                        <div class="bg-warning rounded-circle d-flex align-items-center justify-content-center"
+                                             style="width: 40px; height: 40px;">
+                                            <i class="fas fa-eye text-white"></i>
+                                        </div>
+                                        {% else %}
+                                        <div class="bg-secondary rounded-circle d-flex align-items-center justify-content-center"
+                                             style="width: 40px; height: 40px;">
+                                            <span class="text-white fw-bold">{{ lesson.order }}</span>
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                    <div class="col">
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <div>
+                                                <h6 class="mb-1">{{ lesson.title }}</h6>
+                                                <p class="text-muted small mb-0">{{ lesson.description }}</p>
+                                                <div class="d-flex align-items-center mt-1">
+                                                    <small class="text-muted me-3">
+                                                        <i class="fas fa-{% if lesson.content_type == 'video' %}play-circle{% elif lesson.content_type == 'text' %}file-alt{% else %}question-circle{% endif %} me-1"></i>
+                                                        {{ lesson.content_type.title() }}
+                                                    </small>
+                                                    {% if lesson.duration_minutes %}
+                                                    <small class="text-muted">
+                                                        <i class="fas fa-clock me-1"></i>{{ lesson.duration_minutes }} min
+                                                    </small>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                            <div>
+                                                {% if enrolled %}
+                                                <a href="{{ url_for('view_tutorial_lesson', lesson_id=lesson.id) }}"
+                                                   class="btn btn-primary btn-sm">
+                                                    {% if progress[lesson.id] %}
+                                                    <i class="fas fa-redo me-1"></i>Review
+                                                    {% elif lesson.is_preview %}
+                                                    <i class="fas fa-eye me-1"></i>Preview
+                                                    {% else %}
+                                                    <i class="fas fa-play me-1"></i>Start
+                                                    {% endif %}
+                                                </a>
+                                                {% else %}
+                                                <span class="text-muted small">Enroll to access</span>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="col-lg-4">
+                    <!-- Enrollment Card -->
+                    <div class="card sticky-top" style="top: 20px;">
+                        <div class="card-body">
+                            {% if enrolled %}
+                            <div class="text-center mb-3">
+                                <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                                <h5 class="text-success">Enrolled!</h5>
+                                <p class="text-muted">Continue your learning journey</p>
+                            </div>
+                            <a href="{{ url_for('view_tutorial_lesson', lesson_id=lessons[0].id) }}"
+                               class="btn btn-success btn-lg w-100 mb-3">
+                                <i class="fas fa-play me-2"></i>Continue Learning
+                            </a>
+                            {% else %}
+                            <div class="text-center mb-3">
+                                <h4 class="text-primary mb-3">Free Course</h4>
+                                <p class="text-muted small">Start learning today</p>
+                            </div>
+                            {% if current_user.is_authenticated %}
+                            <form method="POST" action="{{ url_for('enroll_tutorial', series_id=series.id) }}">
+                                <button type="submit" class="btn btn-primary btn-lg w-100 mb-3">
+                                    <i class="fas fa-graduation-cap me-2"></i>Enroll Now
+                                </button>
+                            </form>
+                            {% else %}
+                            <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg w-100 mb-3">
+                                <i class="fas fa-sign-in-alt me-2"></i>Login to Enroll
+                            </a>
+                            {% endif %}
+                            {% endif %}
+
+                            <div class="series-stats">
+                                <div class="d-flex justify-content-between py-2 border-bottom">
+                                    <span><i class="fas fa-list me-2"></i>Lessons</span>
+                                    <span>{{ lessons|length }}</span>
+                                </div>
+                                <div class="d-flex justify-content-between py-2 border-bottom">
+                                    <span><i class="fas fa-clock me-2"></i>Duration</span>
+                                    <span>{{ series.duration_hours }}h</span>
+                                </div>
+                                <div class="d-flex justify-content-between py-2 border-bottom">
+                                    <span><i class="fas fa-language me-2"></i>Language</span>
+                                    <span>{{ series.language }}</span>
+                                </div>
+                                <div class="d-flex justify-content-between py-2">
+                                    <span><i class="fas fa-calendar me-2"></i>Updated</span>
+                                    <span>{{ series.updated_at.strftime('%b %Y') }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Instructor Info -->
+                    <div class="card mt-4">
+                        <div class="card-header">
+                            <h6 class="mb-0">
+                                <i class="fas fa-user-tie me-2 text-primary"></i>Instructor
+                            </h6>
+                        </div>
+                        <div class="card-body text-center">
+                            <img src="https://ui-avatars.com/api/?name={{ series.instructor.username }}&background=2e7d32&color=fff&size=80"
+                                 alt="Instructor" class="rounded-circle mb-3">
+                            <h6>{{ series.instructor.username }}</h6>
+                            <p class="text-muted small">Tutorial Instructor</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+</body>
+</html>

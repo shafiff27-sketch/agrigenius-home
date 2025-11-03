@@ -1,0 +1,805 @@
+<nav class="navbar navbar-expand-lg glass-effect-rainbow bg-gradient-forest" id="mainNavbar">
+  <div class="container">
+    <a class="navbar-brand interactive-glow" href="/" id="navbarBrand">
+      <div class="brand-logo">
+        <i class="fas fa-leaf brand-icon"></i>
+        <span class="brand-name">AgriGenius</span>
+      </div>
+    </a>
+
+    <button class="navbar-toggler interactive-glow" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+            aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+      <div class="toggler-indicator"></div>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarContent">
+
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item me-2">
+          <a class="nav-link interactive-glow animate-red" href="/">
+            <i class="fas fa-home animate-pulse-glow"></i> Home
+          </a>
+        </li>
+        <li class="nav-item me-2">
+          <a class="nav-link interactive-glow animate-blue" href="/articles">
+            <i class="fas fa-newspaper animate-pulse-glow"></i> Articles
+          </a>
+        </li>
+        <li class="nav-item me-2">
+          <a class="nav-link interactive-glow animate-green" href="/documentation">
+            <i class="fas fa-book animate-pulse-glow"></i> Documentation
+          </a>
+        </li>
+        <li class="nav-item me-2">
+          <a class="nav-link interactive-glow animate-purple" href="/chat">
+            <i class="fas fa-robot animate-pulse-glow"></i> AI Assistant
+          </a>
+        </li>
+        <li class="nav-item me-2">
+          <a class="nav-link interactive-glow animate-orange" href="/marketplace">
+            <i class="fas fa-store animate-pulse-glow"></i> Marketplace
+          </a>
+        </li>
+        <li class="nav-item me-2">
+          <a class="nav-link interactive-glow animate-pink" href="/dashboard">
+            <i class="fas fa-chart-line animate-pulse-glow"></i> Dashboard
+          </a>
+        </li>
+        
+        <!-- Enhanced Dropdown Menu -->
+        <li class="nav-item dropdown me-2">
+          <a class="nav-link dropdown-toggle interactive-glow animate-teal" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fas fa-leaf animate-pulse-glow"></i> More
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end glass-effect-rainbow" aria-labelledby="navbarDropdown">
+            <li><a class="dropdown-item interactive-glow" href="/community"><i class="fas fa-users animate-blue"></i> Community</a></li>
+            <li><a class="dropdown-item interactive-glow" href="/tutorials"><i class="fas fa-graduation-cap animate-green"></i> Tutorials</a></li>
+            <li><a class="dropdown-item interactive-glow" href="/resources"><i class="fas fa-folder-open animate-yellow"></i> Resources</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item interactive-glow" href="/about"><i class="fas fa-info-circle animate-purple"></i> About Us</a></li>
+            <li><a class="dropdown-item interactive-glow" href="/contact"><i class="fas fa-envelope animate-orange"></i> Contact</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <ul class="navbar-nav">
+
+
+        <!-- Enhanced Notifications -->
+        {% if current_user.is_authenticated %}
+        <li class="nav-item dropdown me-2 notification-dropdown">
+          <a class="nav-link position-relative notification-bell interactive-glow" href="#" id="notificationDropdown" role="button"
+             data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fas fa-bell animate-pulse-glow"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-gradient-danger notification-badge interactive-glow animate-bounce-in" id="notificationCount">
+              3
+            </span>
+            <div class="notification-pulse"></div>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end notification-menu glass-effect-rainbow" aria-labelledby="notificationDropdown">
+            <li class="notification-header">
+              <h6 class="dropdown-header d-flex justify-content-between align-items-center">
+                <span><i class="fas fa-bell me-2 animate-rainbow-shift"></i>Notifications</span>
+                <div class="notification-actions">
+                  <button class="btn btn-sm btn-link text-primary mark-all-read interactive-glow" onclick="markAllAsRead()">
+                    <i class="fas fa-check-double animate-pulse-glow"></i> Mark all read
+                  </button>
+                  <button class="btn btn-sm btn-link text-secondary settings-btn interactive-glow" onclick="openNotificationSettings()">
+                    <i class="fas fa-cog animate-pulse-glow"></i>
+                  </button>
+                </div>
+              </h6>
+            </li>
+            <li><hr class="dropdown-divider m-0"></li>
+            
+            <!-- Notification Filters -->
+            <li class="notification-filters">
+              <button class="btn btn-sm btn-outline-primary filter-btn active interactive-glow" onclick="filterNotifications('all')">
+                All
+              </button>
+              <button class="btn btn-sm btn-outline-primary filter-btn interactive-glow" onclick="filterNotifications('unread')">
+                Unread
+              </button>
+              <button class="btn btn-sm btn-outline-primary filter-btn interactive-glow" onclick="filterNotifications('alerts')">
+                Alerts
+              </button>
+              <button class="btn btn-sm btn-outline-primary filter-btn interactive-glow" onclick="filterNotifications('social')">
+                Social
+              </button>
+            </li>
+            
+            <li><hr class="dropdown-divider m-0"></li>
+            <div class="notification-list" id="notificationList">
+              <li>
+                <a class="dropdown-item notification-item unread interactive-glow animate-fade-in" href="#" onclick="markAsRead(this)" data-type="alerts">
+                  <div class="notification-icon bg-gradient-success animate-emerald">
+                    <i class="fas fa-check-circle animate-pulse-glow"></i>
+                  </div>
+                  <div class="notification-content">
+                    <div class="notification-title">Article approved</div>
+                    <div class="notification-time">2 minutes ago</div>
+                    <div class="notification-description">Your article "Modern Farming Techniques" has been approved by our team.</div>
+                  </div>
+                  <div class="notification-dot"></div>
+                  <div class="notification-actions">
+                    <button class="btn btn-sm btn-link text-secondary snooze-btn interactive-glow" onclick="snoozeNotification(this)">
+                      <i class="fas fa-clock"></i>
+                    </button>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item notification-item unread interactive-glow animate-fade-in" href="#" onclick="markAsRead(this)" data-type="social">
+                  <div class="notification-icon bg-gradient-info animate-blue">
+                    <i class="fas fa-comment animate-pulse-glow"></i>
+                  </div>
+                  <div class="notification-content">
+                    <div class="notification-title">New comment on your post</div>
+                    <div class="notification-time">15 minutes ago</div>
+                    <div class="notification-description">John commented: "Great insights! This really helped my farm."</div>
+                  </div>
+                  <div class="notification-dot"></div>
+                  <div class="notification-actions">
+                    <button class="btn btn-sm btn-link text-secondary snooze-btn interactive-glow" onclick="snoozeNotification(this)">
+                      <i class="fas fa-clock"></i>
+                    </button>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item notification-item unread interactive-glow animate-fade-in" href="#" onclick="markAsRead(this)" data-type="alerts">
+                  <div class="notification-icon bg-gradient-warning animate-orange">
+                    <i class="fas fa-seedling animate-pulse-glow"></i>
+                  </div>
+                  <div class="notification-content">
+                    <div class="notification-title">Sensor alert: Low soil moisture</div>
+                    <div class="notification-time">1 hour ago</div>
+                    <div class="notification-description">Field A soil moisture is below optimal levels. Consider irrigation.</div>
+                  </div>
+                  <div class="notification-dot"></div>
+                  <div class="notification-actions">
+                    <button class="btn btn-sm btn-link text-secondary snooze-btn interactive-glow" onclick="snoozeNotification(this)">
+                      <i class="fas fa-clock"></i>
+                    </button>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item notification-item interactive-glow animate-fade-in" href="#" onclick="markAsRead(this)" data-type="social">
+                  <div class="notification-icon bg-gradient-primary animate-purple">
+                    <i class="fas fa-heart animate-pulse-glow"></i>
+                  </div>
+                  <div class="notification-content">
+                    <div class="notification-title">Someone liked your article</div>
+                    <div class="notification-time">3 hours ago</div>
+                    <div class="notification-description">Sarah and 12 others liked your article "Sustainable Agriculture".</div>
+                  </div>
+                  <div class="notification-actions">
+                    <button class="btn btn-sm btn-link text-secondary delete-btn interactive-glow" onclick="deleteNotification(this)">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </div>
+                </a>
+              </li>
+            </div>
+            <li><hr class="dropdown-divider m-0"></li>
+            <li>
+              <a class="dropdown-item text-center view-all-notifications interactive-glow animate-bounce-in" href="/notifications">
+                <i class="fas fa-arrow-right me-2 animate-pulse-glow"></i>View all notifications
+              </a>
+            </li>
+          </ul>
+        </li>
+        {% endif %}
+
+        <!-- Enhanced Theme toggle with system preference detection -->
+        <li class="nav-item me-2">
+          <button class="btn theme-toggle interactive-glow animate-tilt" id="themeToggle" type="button" title="Toggle theme">
+            <i class="fas fa-moon theme-icon animate-pulse-glow" id="themeIcon"></i>
+            <span class="theme-text ms-1 d-none d-sm-inline" id="themeText">Dark</span>
+          </button>
+        </li>
+
+        {% if current_user.is_authenticated %}
+        <!-- User menu -->
+        <li class="nav-item dropdown user-dropdown">
+          <a class="nav-link dropdown-toggle d-flex align-items-center user-menu-toggle interactive-rainbow" href="#" id="userDropdown"
+             role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <div class="user-avatar-wrapper">
+              <img src="https://ui-avatars.com/api/?name={{ current_user.username }}&background=2e7d32&color=fff&size=40"
+                   alt="Avatar" class="user-avatar me-2 animate-pulse-glow">
+              <span class="user-status-indicator animate-pulse-glow"></span>
+            </div>
+            <span class="d-none d-md-inline user-name animate-rainbow-shift">{{ current_user.username }}</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end user-menu glass-effect-rainbow" aria-labelledby="userDropdown">
+            <li class="user-info-header">
+              <div class="d-flex align-items-center p-3">
+                <img src="https://ui-avatars.com/api/?name={{ current_user.username }}&background=2e7d32&color=fff&size=48"
+                     alt="Avatar" class="user-avatar-large me-3 animate-pulse-glow">
+                <div>
+                  <div class="fw-bold animate-rainbow-shift">{{ current_user.username }}</div>
+                  <small class="text-muted">{{ current_user.email if current_user.email else 'Member' }}</small>
+                </div>
+              </div>
+            </li>
+            <li><hr class="dropdown-divider m-0"></li>
+            <li>
+              <a class="dropdown-item user-menu-item interactive-rainbow animate-bounce-in" href="/profile">
+                <i class="fas fa-user animate-emerald"></i>
+                <span>Profile</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item user-menu-item interactive-rainbow animate-bounce-in" href="/my-posts">
+                <i class="fas fa-edit animate-blue"></i>
+                <span>My Posts</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item user-menu-item interactive-rainbow animate-bounce-in" href="/user/{{ current_user.id }}">
+                <i class="fas fa-id-card animate-green"></i>
+                <span>Public Profile</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item user-menu-item interactive-rainbow animate-bounce-in" href="/notifications">
+                <i class="fas fa-bell animate-purple"></i>
+                <span>Notifications</span>
+              </a>
+            </li>
+            {% if current_user.is_admin %}
+            <li><hr class="dropdown-divider"></li>
+            <li><h6 class="dropdown-header text-muted"><i class="fas fa-shield-alt me-2 animate-rainbow-shift"></i>Admin Panel</h6></li>
+            <li>
+              <a class="dropdown-item user-menu-item interactive-rainbow animate-bounce-in" href="/admin/verify_articles">
+                <i class="fas fa-check-double animate-orange"></i>
+                <span>Verify Articles</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item user-menu-item interactive-rainbow animate-bounce-in" href="/admin/verify_docs">
+                <i class="fas fa-file-check animate-pink"></i>
+                <span>Verify Docs</span>
+              </a>
+            </li>
+            {% endif %}
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <a class="dropdown-item user-menu-item text-danger interactive-rainbow animate-bounce-in" href="/logout">
+                <i class="fas fa-sign-out-alt animate-red"></i>
+                <span>Sign Out</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+        {% else %}
+        <!-- Guest menu -->
+        <li class="nav-item">
+          <a class="btn btn-outline-primary me-2 interactive-rainbow animate-bounce-in" href="/login">
+            <i class="fas fa-sign-in-alt animate-pulse-glow"></i> Login
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="btn btn-primary interactive-rainbow animate-bounce-in" href="/signup">
+            <i class="fas fa-user-plus animate-pulse-glow"></i> Sign Up
+          </a>
+        </li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<script>
+
+// Notification functions
+function markAsRead(element) {
+  element.classList.remove('unread');
+  const dot = element.querySelector('.notification-dot');
+  if (dot) {
+    dot.remove();
+  }
+  updateNotificationCount();
+}
+
+function markAllAsRead() {
+  const unreadNotifications = document.querySelectorAll('.notification-item.unread');
+  unreadNotifications.forEach(notification => {
+    notification.classList.remove('unread');
+    const dot = notification.querySelector('.notification-dot');
+    if (dot) {
+      dot.remove();
+    }
+  });
+  updateNotificationCount();
+}
+
+function updateNotificationCount() {
+  const unreadCount = document.querySelectorAll('.notification-item.unread').length;
+  const badge = document.getElementById('notificationCount');
+  if (badge) {
+    if (unreadCount > 0) {
+      badge.textContent = unreadCount;
+      badge.style.display = 'inline-block';
+    } else {
+      badge.style.display = 'none';
+    }
+  }
+}
+
+// Filter notifications
+function filterNotifications(type) {
+  const notifications = document.querySelectorAll('.notification-item');
+  const filterBtns = document.querySelectorAll('.notification-filters .btn');
+
+  // Update active button
+  filterBtns.forEach(btn => btn.classList.remove('active'));
+  event.target.classList.add('active');
+
+  // Filter notifications
+  notifications.forEach(notification => {
+    if (type === 'all') {
+      notification.parentElement.style.display = 'block';
+    } else if (type === 'unread') {
+      notification.parentElement.style.display = notification.classList.contains('unread') ? 'block' : 'none';
+    } else {
+      const notifType = notification.getAttribute('data-type');
+      notification.parentElement.style.display = notifType === type ? 'block' : 'none';
+    }
+  });
+}
+
+// Delete notification
+function deleteNotification(element) {
+  const notification = element.closest('.notification-item').parentElement;
+  notification.style.animation = 'slideOutRight 0.3s ease-out';
+  setTimeout(() => {
+    notification.remove();
+    updateNotificationCount();
+  }, 300);
+}
+
+// Snooze notification
+function snoozeNotification(element) {
+  const notification = element.closest('.notification-item');
+  notification.classList.add('snoozed');
+  notification.style.opacity = '0.5';
+  setTimeout(() => {
+    notification.classList.remove('snoozed');
+    notification.style.opacity = '1';
+  }, 3600000); // 1 hour
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  // Enhanced Theme toggle functionality with system preference detection
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
+  const themeText = document.getElementById('themeText');
+  const navbar = document.getElementById('mainNavbar');
+  
+  // Get saved theme or detect system preference
+  const savedTheme = localStorage.getItem('theme');
+  const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const initialTheme = savedTheme || (systemPrefersDark ? 'dark' : 'light');
+
+  // Apply initial theme
+  applyTheme(initialTheme);
+  
+  // Listen for system preference changes
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    if (!savedTheme) { // Only auto-change if user hasn't manually set preference
+      applyTheme(e.matches ? 'dark' : 'light');
+    }
+  });
+
+  themeToggle.addEventListener('click', function() {
+    const currentTheme = document.body.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    
+    // Save user preference
+    localStorage.setItem('theme', newTheme);
+    applyTheme(newTheme);
+    
+    // Add animation effect
+    themeToggle.style.transform = 'rotate(180deg)';
+    setTimeout(() => {
+      themeToggle.style.transform = 'rotate(0deg)';
+    }, 300);
+  });
+
+  function applyTheme(theme) {
+    document.body.setAttribute('data-theme', theme);
+    updateThemeUI(theme);
+    
+    // Add theme transition animation
+    document.body.style.transition = 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)';
+    
+    // Update navbar glass effect based on theme
+    if (theme === 'dark') {
+      navbar.classList.remove('glass-effect-rainbow');
+      navbar.classList.add('glass-effect-dark-2');
+    } else {
+      navbar.classList.remove('glass-effect-dark-2');
+      navbar.classList.add('glass-effect-rainbow');
+    }
+  }
+
+  function updateThemeUI(theme) {
+    if (theme === 'dark') {
+      themeIcon.className = 'fas fa-sun theme-icon animate-pulse-glow';
+      themeText.textContent = 'Light';
+      themeToggle.classList.add('btn-gradient-primary');
+      themeToggle.classList.remove('btn-outline-primary');
+    } else {
+      themeIcon.className = 'fas fa-moon theme-icon animate-pulse-glow';
+      themeText.textContent = 'Dark';
+      themeToggle.classList.remove('btn-gradient-primary');
+      themeToggle.classList.add('btn-outline-primary');
+    }
+  }
+
+  // Active nav link highlighting
+  const currentPath = window.location.pathname;
+  const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+
+  navLinks.forEach(link => {
+    if (link.getAttribute('href') === currentPath) {
+      link.classList.add('active');
+    }
+  });
+
+
+  // Smooth scrolling for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    });
+  });
+
+  // Add loading state to buttons
+  document.querySelectorAll('form').forEach(form => {
+    form.addEventListener('submit', function() {
+      const submitBtn = form.querySelector('button[type="submit"]');
+      if (submitBtn) {
+        submitBtn.classList.add('loading');
+        submitBtn.disabled = true;
+      }
+    });
+  });
+
+  // Notification bell animation
+  const notificationBell = document.querySelector('.notification-bell');
+  if (notificationBell) {
+    notificationBell.addEventListener('click', function() {
+      this.querySelector('i').classList.add('fa-shake');
+      setTimeout(() => {
+        this.querySelector('i').classList.remove('fa-shake');
+      }, 500);
+    });
+  }
+
+  // User dropdown animation
+  const userDropdown = document.getElementById('userDropdown');
+  if (userDropdown) {
+    userDropdown.addEventListener('show.bs.dropdown', function() {
+      this.querySelector('.user-avatar').style.transform = 'scale(1.1)';
+    });
+    userDropdown.addEventListener('hide.bs.dropdown', function() {
+      this.querySelector('.user-avatar').style.transform = 'scale(1)';
+    });
+  }
+});
+
+// Add CSS for simplified navbar components
+const navbarStyles = `
+  /* Simplified Brand Logo */
+  .brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--primary-green);
+    transition: all 0.3s ease;
+  }
+
+  .brand-logo:hover {
+    transform: scale(1.05);
+  }
+
+  .brand-icon {
+    font-size: 1.8rem;
+    color: var(--primary-green);
+    transition: all 0.3s ease;
+  }
+
+  .brand-name {
+    color: var(--text-primary);
+    letter-spacing: 0.5px;
+  }
+
+  .navbar-brand:hover .brand-icon {
+    transform: rotate(15deg);
+  }
+
+  /* Notification Dropdown */
+  .notification-dropdown .dropdown-menu {
+    width: 380px;
+    max-height: 500px;
+    overflow-y: auto;
+    padding: 0;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+  }
+
+  .notification-header {
+    position: sticky;
+    top: 0;
+    background: var(--bg-card);
+    z-index: 10;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .notification-header .dropdown-header {
+    padding: 1rem;
+    margin: 0;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .mark-all-read {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    text-decoration: none;
+  }
+
+  .mark-all-read:hover {
+    text-decoration: underline;
+  }
+
+  .notification-list {
+    max-height: 350px;
+    overflow-y: auto;
+  }
+
+  .notification-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+    position: relative;
+    border-left: 3px solid transparent;
+  }
+
+  .notification-item:hover {
+    background: var(--very-light-green);
+    border-left-color: var(--primary-green);
+  }
+
+  .notification-item.unread {
+    background: rgba(46, 125, 50, 0.05);
+  }
+
+  .notification-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    flex-shrink: 0;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .notification-content {
+    flex: 1;
+  }
+
+  .notification-title {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+  }
+
+  .notification-time {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .notification-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--primary-green);
+    border-radius: 50%;
+    flex-shrink: 0;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.5;
+      transform: scale(1.2);
+    }
+  }
+
+  .view-all-notifications {
+    padding: 0.75rem;
+    font-weight: 600;
+    color: var(--primary-green);
+    transition: all 0.3s ease;
+  }
+
+  .view-all-notifications:hover {
+    background: var(--very-light-green);
+  }
+
+  .notification-bell {
+    position: relative;
+    transition: all 0.3s ease;
+  }
+
+  .notification-bell:hover {
+    transform: scale(1.1);
+  }
+
+  .notification-badge {
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% {
+      transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+  }
+
+  /* User Dropdown */
+  .user-dropdown .dropdown-menu {
+    width: 280px;
+    padding: 0;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+  }
+
+  .user-info-header {
+    background: linear-gradient(135deg, var(--gradient-rainbow));
+    color: white;
+  }
+
+  .user-avatar-wrapper {
+    position: relative;
+  }
+
+  .user-avatar {
+    transition: all 0.3s ease;
+    border: 2px solid var(--primary-green);
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+  }
+
+  .user-avatar-large {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+  }
+
+  .user-status-indicator {
+    position: absolute;
+    bottom: 2px;
+    right: 8px;
+    width: 10px;
+    height: 10px;
+    background: #4caf50;
+    border: 2px solid white;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  .user-menu-toggle:hover .user-avatar {
+    transform: scale(1.1);
+  }
+
+  .user-name {
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  .user-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+  }
+
+  .user-menu-item:hover {
+    background: var(--very-light-green);
+    border-left-color: var(--primary-green);
+    padding-left: 1.25rem;
+  }
+
+  .user-menu-item i {
+    width: 20px;
+    text-align: center;
+    color: var(--text-secondary);
+  }
+
+  .user-menu-item:hover i {
+    color: var(--primary-green);
+  }
+
+  .user-menu-item.text-danger:hover {
+    background: rgba(244, 67, 54, 0.1);
+    border-left-color: #f44336;
+  }
+
+  .user-menu-item.text-danger:hover i {
+    color: #f44336;
+  }
+
+  /* Enhanced navbar animations */
+  .navbar {
+    animation: slideInDown 0.6s ease-out;
+  }
+
+  @keyframes slideInDown {
+    from {
+      opacity: 0;
+      transform: translateY(-100%);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Scrollbar styling for dropdowns */
+  .notification-list::-webkit-scrollbar,
+  .notification-menu::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .notification-list::-webkit-scrollbar-track,
+  .notification-menu::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+  }
+
+  .notification-list::-webkit-scrollbar-thumb,
+  .notification-menu::-webkit-scrollbar-thumb {
+    background: var(--primary-green);
+    border-radius: 3px;
+  }
+
+  .notification-list::-webkit-scrollbar-thumb:hover,
+  .notification-menu::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-green);
+  }
+`;
+
+// Inject navbar styles
+const styleSheet = document.createElement('style');
+styleSheet.textContent = navbarStyles;
+document.head.appendChild(styleSheet);
+</script>

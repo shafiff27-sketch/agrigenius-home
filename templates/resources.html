@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resources - AgriGenius Knowledge Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .resource-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            background: white;
+            transition: all 0.3s ease;
+        }
+        .resource-card:hover {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+        .vote-buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 8px;
+            min-width: 40px;
+        }
+        .vote-btn {
+            background: none;
+            border: none;
+            color: #666;
+            padding: 2px 4px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .vote-btn:hover {
+            color: #007bff;
+        }
+        .vote-btn.upvote:hover {
+            color: #28a745;
+        }
+        .vote-btn.downvote:hover {
+            color: #dc3545;
+        }
+        .vote-btn.active.upvote {
+            color: #28a745;
+        }
+        .vote-btn.active.downvote {
+            color: #dc3545;
+        }
+        .score-display {
+            font-size: 12px;
+            font-weight: bold;
+            color: #666;
+            margin: 4px 0;
+        }
+        .resource-type-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+        }
+        .resource-type-pdf { background: #dc3545; }
+        .resource-type-video { background: #fd7e14; }
+        .resource-type-template { background: #28a745; }
+        .resource-type-guide { background: #007bff; }
+        .resource-type-tool { background: #6f42c1; }
+        .filter-tabs {
+            background: white;
+            border-radius: 8px;
+            padding: 4px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .filter-tab {
+            border: none;
+            background: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .filter-tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+    </style>
+</head>
+<body data-theme="light">
+    {% include 'navbar.html' %}
+
+    <div class="container-fluid py-4">
+        <div class="container">
+            <!-- Header -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h1 class="h2 mb-1">
+                                <i class="fas fa-folder-open text-primary me-2"></i>AgriGenius Resources
+                            </h1>
+                            <p class="text-muted mb-0">Community-curated farming knowledge with Reddit-style voting</p>
+                        </div>
+                        {% if current_user.is_authenticated %}
+                        <a href="{{ url_for('submit_resource') }}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-plus me-2"></i>Share Resource
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters and Sorting -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="filter-tabs d-flex">
+                            <button class="filter-tab active" data-sort="hot">
+                                <i class="fas fa-fire me-1"></i>Hot
+                            </button>
+                            <button class="filter-tab" data-sort="new">
+                                <i class="fas fa-clock me-1"></i>New
+                            </button>
+                            <button class="filter-tab" data-sort="top">
+                                <i class="fas fa-trophy me-1"></i>Top
+                            </button>
+                            <button class="filter-tab" data-sort="downloads">
+                                <i class="fas fa-download me-1"></i>Popular
+                            </button>
+                        </div>
+                        <div class="dropdown">
+                            <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-filter me-1"></i>Category: {{ selected_category.title() }}
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="{{ url_for('resources', category='all', type=selected_type, sort=sort_by) }}">All Categories</a></li>
+                                {% for cat in categories %}
+                                <li><a class="dropdown-item" href="{{ url_for('resources', category=cat, type=selected_type, sort=sort_by) }}">{{ cat }}</a></li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Type Filter Pills -->
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="{{ url_for('resources', category=selected_category, type='all', sort=sort_by) }}"
+                           class="badge fs-6 {% if selected_type == 'all' %}bg-primary{% else %}bg-secondary{% endif %} text-decoration-none p-2">
+                            All Types
+                        </a>
+                        {% for type_val in resource_types %}
+                        <a href="{{ url_for('resources', category=selected_category, type=type_val, sort=sort_by) }}"
+                           class="badge fs-6 {% if selected_type == type_val %}bg-primary{% else %}bg-secondary{% endif %} text-decoration-none p-2">
+                            <i class="fas fa-{% if type_val == 'pdf' %}file-pdf{% elif type_val == 'video' %}play-circle{% elif type_val == 'template' %}file-alt{% elif type_val == 'guide' %}book{% else %}tools{% endif %} me-1"></i>
+                            {{ type_val.title() }}
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resources Feed -->
+            <div class="row">
+                <div class="col-lg-8">
+                    {% for resource in resources %}
+                    <div class="resource-card position-relative">
+                        <div class="row">
+                            <div class="col-auto">
+                                <div class="vote-buttons">
+                                    <button class="vote-btn upvote" onclick="voteResource({{ resource.id }}, 1)">
+                                        <i class="fas fa-chevron-up"></i>
+                                    </button>
+                                    <div class="score-display">{{ resource.score }}</div>
+                                    <button class="vote-btn downvote" onclick="voteResource({{ resource.id }}, -1)">
+                                        <i class="fas fa-chevron-down"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="p-3">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <span class="resource-type-badge resource-type-{{ resource.resource_type }}">
+                                            <i class="fas fa-{% if resource.resource_type == 'pdf' %}file-pdf{% elif resource.resource_type == 'video' %}play-circle{% elif resource.resource_type == 'template' %}file-alt{% elif resource.resource_type == 'guide' %}book{% else %}tools{% endif %} me-1"></i>
+                                            {{ resource.resource_type.upper() }}
+                                        </span>
+                                        <small class="text-muted ms-2">
+                                            Posted by u/{{ resource.author.username }}
+                                            {{ resource.created_at|timesince }}
+                                        </small>
+                                    </div>
+
+                                    <h5 class="mb-2">
+                                        <a href="#" class="text-decoration-none text-dark fw-bold">
+                                            {{ resource.title }}
+                                        </a>
+                                    </h5>
+
+                                    <p class="text-muted mb-3">{{ resource.description[:200] }}{% if resource.description|length > 200 %}...{% endif %}</p>
+
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <div class="d-flex align-items-center text-muted">
+                                            <span class="badge bg-secondary me-2">{{ resource.category }}</span>
+                                            <span class="me-3">
+                                                <i class="fas fa-eye me-1"></i>{{ resource.views }}
+                                            </span>
+                                            <span class="me-3">
+                                                <i class="fas fa-download me-1"></i>{{ resource.downloads }}
+                                            </span>
+                                            {% if resource.tags %}
+                                            <span class="me-3">
+                                                <i class="fas fa-tags me-1"></i>{{ resource.tags }}
+                                            </span>
+                                            {% endif %}
+                                        </div>
+
+                                        <div class="d-flex gap-2">
+                                            {% if resource.file_url or resource.external_url %}
+                                            <a href="{{ url_for('download_resource', resource_id=resource.id) }}"
+                                               class="btn btn-primary btn-sm" target="_blank">
+                                                <i class="fas fa-download me-1"></i>Download
+                                            </a>
+                                            {% endif %}
+                                            <button class="btn btn-outline-secondary btn-sm">
+                                                <i class="fas fa-share me-1"></i>Share
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                    <!-- Empty State -->
+                    {% if not resources %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-folder-open fa-4x text-muted mb-3"></i>
+                        <h3 class="text-muted">No resources found</h3>
+                        <p class="text-muted">Try adjusting your filters or be the first to share a resource!</p>
+                        {% if current_user.is_authenticated %}
+                        <a href="{{ url_for('submit_resource') }}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-plus me-2"></i>Share First Resource
+                        </a>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Sidebar -->
+                <div class="col-lg-4">
+                    <!-- Resource Stats -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h6 class="mb-0">
+                                <i class="fas fa-chart-bar me-2 text-primary"></i>Resource Stats
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row text-center">
+                                <div class="col-6">
+                                    <div class="stat-box p-3">
+                                        <h4 class="text-primary mb-1">{{ resources|length }}</h4>
+                                        <small class="text-muted">Resources</small>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="stat-box p-3">
+                                        <h4 class="text-success mb-1">2.5K</h4>
+                                        <small class="text-muted">Downloads</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Top Contributors -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h6 class="mb-0">
+                                <i class="fas fa-crown me-2 text-warning"></i>Top Contributors
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-warning rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                    <span class="text-white fw-bold">1</span>
+                                </div>
+                                <div>
+                                    <div class="fw-bold">u/FarmExpert</div>
+                                    <small class="text-muted">15 resources shared</small>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-secondary rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                    <span class="text-white fw-bold">2</span>
+                                </div>
+                                <div>
+                                    <div class="fw-bold">u/AgriTech</div>
+                                    <small class="text-muted">12 resources shared</small>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <div class="bg-dark rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                    <span class="text-white fw-bold">3</span>
+                                </div>
+                                <div>
+                                    <div class="fw-bold">u/SustainableFarm</div>
+                                    <small class="text-muted">8 resources shared</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resource Guidelines -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h6 class="mb-0">
+                                <i class="fas fa-clipboard-check me-2 text-success"></i>Sharing Guidelines
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled small mb-0">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Ensure content is accurate and helpful</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Respect copyright and licensing</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Use appropriate categories and tags</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Provide clear descriptions</li>
+                                <li class="mb-0"><i class="fas fa-check text-success me-2"></i>Flag inappropriate content</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+    <script>
+        function voteResource(resourceId, voteType) {
+            fetch(`/resources/vote/${resourceId}/${voteType}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Update the UI with new vote counts
+                const resourceCard = event.target.closest('.resource-card');
+                const scoreDisplay = resourceCard.querySelector('.score-display');
+
+                scoreDisplay.textContent = data.score;
+            })
+            .catch(error => {
+                console.error('Error voting:', error);
+                alert('You must be logged in to vote.');
+            });
+        }
+
+        // Filter tab functionality
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+
+                const sortBy = this.dataset.sort;
+                // In a real implementation, this would reload the page with new sorting
+                console.log('Sorting by:', sortBy);
+            });
+        });
+    </script>
+</body>
+</html>
