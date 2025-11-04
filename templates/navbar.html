@@ -718,17 +718,18 @@ const navbarStyles = `
   /* Enhanced Brand Logo with Proper Spacing */
   .navbar-brand {
     flex-shrink: 0;
-    margin-right: 2rem;
+    margin-right: 1rem;
     min-width: 160px;
     z-index: 1030;
+    padding: 0.5rem 0;
   }
 
   .brand-logo {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.5rem;
     font-weight: 700;
-    font-size: 1.5rem;
+    font-size: 1.3rem;
     color: var(--agri-primary, #2d6a4f);
     transition: all 0.3s ease;
     white-space: nowrap;
@@ -739,7 +740,7 @@ const navbarStyles = `
   }
 
   .brand-icon {
-    font-size: 1.8rem;
+    font-size: 1.5rem;
     color: var(--agri-primary, #2d6a4f);
     transition: all 0.3s ease;
   }
@@ -753,15 +754,57 @@ const navbarStyles = `
     transform: rotate(15deg);
   }
 
-  /* Ensure navbar collapse doesn't overlap brand */
+  /* Fix navbar layout to prevent overlap */
+  #mainNavbar {
+    padding: 0.5rem 0;
+  }
+
+  #mainNavbar .container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
   .navbar-collapse {
-    flex-grow: 0;
-    margin-left: auto;
+    flex-basis: auto;
+    flex-grow: 1;
   }
 
   .navbar-nav {
     flex-direction: row;
     align-items: center;
+    gap: 0.25rem;
+  }
+
+  .navbar-nav .nav-item {
+    margin: 0;
+  }
+
+  .navbar-nav .nav-link {
+    padding: 0.5rem 0.75rem;
+    white-space: nowrap;
+  }
+
+  /* Responsive navbar fixes */
+  @media (max-width: 991.98px) {
+    .navbar-collapse {
+      margin-top: 1rem;
+    }
+
+    .navbar-nav {
+      flex-direction: column;
+      align-items: flex-start;
+      width: 100%;
+    }
+
+    .navbar-nav .nav-item {
+      width: 100%;
+    }
+
+    .navbar-nav .nav-link {
+      padding: 0.75rem 1rem;
+    }
   }
 
   /* Notification Dropdown */
