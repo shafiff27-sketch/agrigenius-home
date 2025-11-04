@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriGenius - Agricultural Machinery Marketplace</title>
+    <meta name="description" content="Advanced marketplace for agricultural machinery with intelligent filtering, search, and buyer-seller connections.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/agricultural-theme.css') }}" rel="stylesheet">
+    
+    <style>
+        :root {
+            --market-primary: #2d6a4f;
+            --market-secondary: #40916c;
+            --market-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+        }
+
+        .market-hero {
+            background: linear-gradient(135deg, var(--market-primary) 0%, var(--market-secondary) 100%);
+            color: white;
+            padding: 3rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .advanced-filter-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-top: 2rem;
+            box-shadow: var(--market-shadow);
+        }
+
+        .filter-input {
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            padding: 0.75rem;
+            transition: all 0.3s;
+        }
+
+        .filter-input:focus {
+            border-color: var(--market-primary);
+            box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.1);
+        }
+
+        .category-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .category-tab {
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--market-primary);
+            background: transparent;
+            color: var(--market-primary);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .category-tab.active,
+        .category-tab:hover {
+            background: var(--market-primary);
+            color: white;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--market-shadow);
+            transition: all 0.3s;
+            height: 100%;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image {
+            height: 220px;
+            object-fit: cover;
+            width: 100%;
+        }
+
+        .product-image-placeholder {
+            height: 220px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+        }
+
+        .product-badges {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .product-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-new { background: #28a745; color: white; }
+        .badge-featured { background: #ffc107; color: white; }
+        .badge-sale { background: #dc3545; color: white; }
+
+        .product-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-category {
+            color: var(--market-primary);
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+            line-height: 1.3;
+        }
+
+        .product-description {
+            color: #6c757d;
+            font-size: 0.875rem;
+            line-height: 1.4;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .feature-tag {
+            display: inline-block;
+            background: #e9ecef;
+            color: #495057;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            margin: 0.125rem 0.25rem 0.125rem 0;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--market-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .seller-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .seller-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--market-secondary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: auto;
+        }
+
+        .btn-primary {
+            background: var(--market-primary);
+            border-color: var(--market-primary);
+            flex: 1;
+        }
+
+        .btn-outline-primary {
+            color: var(--market-primary);
+            border-color: var(--market-primary);
+        }
+
+        .btn-wishlist {
+            padding: 0.75rem;
+            border: 2px solid #dee2e6;
+            background: white;
+            border-radius: 8px;
+            color: #6c757d;
+        }
+
+        .btn-wishlist:hover {
+            border-color: var(--market-primary);
+            color: var(--market-primary);
+        }
+
+        .btn-wishlist.active {
+            border-color: #dc3545;
+            color: #dc3545;
+            background: #fff5f5;
+        }
+
+        .sort-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .results-info {
+            color: #6c757d;
+            font-size: 0.875rem;
+        }
+
+        .machinery-card {
+            border-left: 4px solid #ffc107;
+        }
+
+        .pagination-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 3rem;
+        }
+
+        .page-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid #dee2e6;
+            background: white;
+            color: var(--market-primary);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .page-btn:hover,
+        .page-btn.active {
+            background: var(--market-primary);
+            border-color: var(--market-primary);
+            color: white;
+        }
+
+        .view-toggle {
+            display: flex;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .view-btn {
+            padding: 0.5rem 1rem;
+            background: white;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .view-btn.active {
+            background: var(--market-primary);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2rem; }
+            .sort-controls { flex-direction: column; align-items: stretch; }
+        }
+    </style>
+</head>
+<body>
+    {% include 'navbar.html' %}
+
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="market-hero position-relative">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-8">
+                        <h1 class="hero-title" data-aos="fade-up">
+                            <i class="fas fa-tractor me-3"></i>
+                            Agricultural Marketplace
+                        </h1>
+                        <p class="lead" data-aos="fade-up" data-aos-delay="200">
+                            Discover premium agricultural machinery, equipment, and products from trusted sellers worldwide
+                        </p>
+                    </div>
+                    <div class="col-lg-4" data-aos="fade-left">
+                        {% if current_user.is_authenticated %}
+                        <div class="bg-white bg-opacity-20 backdrop-filter backdrop-blur-sm rounded p-3 text-center">
+                            <i class="fas fa-user-circle fa-2x mb-2"></i>
+                            <div class="h6 mb-1">Welcome back!</div>
+                            <small>{{ current_user.username }}</small>
+                            <div class="mt-2">
+                                <a href="/add_product" class="btn btn-light btn-sm">
+                                    <i class="fas fa-plus me-1"></i>List Product
+                                </a>
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="bg-white bg-opacity-20 backdrop-filter backdrop-blur-sm rounded p-3 text-center">
+                            <i class="fas fa-store fa-2x mb-2"></i>
+                            <div class="h6 mb-2">Start Selling Today</div>
+                            <a href="/signup" class="btn btn-light btn-sm">
+                                <i class="fas fa-user-plus me-1"></i>Join Now
+                            </a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Advanced Search Panel -->
+                <div class="advanced-filter-panel" data-aos="fade-up" data-aos-delay="400">
+                    <form id="searchForm">
+                        <div class="row g-3">
+                            <div class="col-lg-4">
+                                <input type="text" class="form-control filter-input" id="searchInput" 
+                                       placeholder="Search machinery, equipment, products...">
+                            </div>
+                            <div class="col-lg-2">
+                                <select class="form-select filter-input" id="categorySelect">
+                                    <option value="">All Categories</option>
+                                    <option value="tractors">Tractors</option>
+                                    <option value="harvesters">Harvesters</option>
+                                    <option value="irrigation">Irrigation Equipment</option>
+                                    <option value="seeding">Seeding Equipment</option>
+                                    <option value="tools">Hand Tools</option>
+                                    <option value="seeds">Seeds & Fertilizers</option>
+                                    <option value="livestock">Livestock Equipment</option>
+                                </select>
+                            </div>
+                            <div class="col-lg-2">
+                                <select class="form-select filter-input" id="conditionSelect">
+                                    <option value="">Any Condition</option>
+                                    <option value="new">New</option>
+                                    <option value="used-good">Used - Good</option>
+                                    <option value="used-fair">Used - Fair</option>
+                                </select>
+                            </div>
+                            <div class="col-lg-2">
+                                <input type="number" class="form-control filter-input" id="minPrice" placeholder="Min Price">
+                            </div>
+                            <div class="col-lg-2">
+                                <input type="number" class="form-control filter-input" id="maxPrice" placeholder="Max Price">
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <div>
+                                <button type="submit" class="btn btn-primary me-2">
+                                    <i class="fas fa-search me-1"></i>Search
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary" id="resetFilters">
+                                    <i class="fas fa-undo me-1"></i>Reset
+                                </button>
+                            </div>
+                            <div class="results-info">
+                                <span id="resultsCount">1,247</span> products found
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category Tabs -->
+        <section class="py-4 bg-light">
+            <div class="container">
+                <div class="category-tabs" data-aos="fade-up">
+                    <button class="category-tab active" data-category="all">All Products</button>
+                    <button class="category-tab" data-category="machinery">Farm Machinery</button>
+                    <button class="category-tab" data-category="tractors">Tractors</button>
+                    <button class="category-tab" data-category="tools">Tools & Equipment</button>
+                    <button class="category-tab" data-category="seeds">Seeds & Supplies</button>
+                    <button class="category-tab" data-category="livestock">Livestock</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="py-5">
+            <div class="container">
+                <!-- Sort and View Controls -->
+                <div class="sort-controls" data-aos="fade-up">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="text-muted">Sort by:</span>
+                        <select class="form-select" id="sortSelect" style="min-width: 150px;">
+                            <option value="relevance">Relevance</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="newest">Newest First</option>
+                            <option value="rating">Highest Rated</option>
+                        </select>
+                    </div>
+                    
+                    <div class="view-toggle">
+                        <button class="view-btn active" data-view="grid">
+                            <i class="fas fa-th-large"></i>
+                        </button>
+                        <button class="view-btn" data-view="list">
+                            <i class="fas fa-list"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="results-info">
+                        Showing <span id="showingFrom">1</span>-<span id="showingTo">20</span> of <span id="totalResults">1,247</span> results
+                    </div>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="row g-4" id="productsGrid" data-aos="fade-up" data-aos-delay="200">
+                    <!-- Products will be populated by JavaScript -->
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination-controls">
+                    <button class="page-btn" id="prevPage" disabled>
+                        <i class="fas fa-chevron-left me-1"></i>Previous
+                    </button>
+                    <div id="pageNumbers" class="d-flex gap-1"></div>
+                    <button class="page-btn" id="nextPage">
+                        Next<i class="fas fa-chevron-right ms-1"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="fas fa-tractor me-2" style="font-size: 1.5rem;"></i>
+                        <h4 class="mb-0">AgriGenius Marketplace</h4>
+                    </div>
+                    <p class="text-white-50">
+                        The premier destination for agricultural machinery, equipment, and farming products.
+                    </p>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="mb-3">Machinery</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="/tractors" class="text-white-50 text-decoration-none">Tractors</a></li>
+                        <li><a href="/harvesters" class="text-white-50 text-decoration-none">Harvesters</a></li>
+                        <li><a href="/irrigation" class="text-white-50 text-decoration-none">Irrigation</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="mb-3">Products</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="/seeds" class="text-white-50 text-decoration-none">Seeds</a></li>
+                        <li><a href="/tools" class="text-white-50 text-decoration-none">Tools</a></li>
+                        <li><a href="/safety" class="text-white-50 text-decoration-none">Safety Equipment</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="mb-3">Support</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="/help" class="text-white-50 text-decoration-none">Help Center</a></li>
+                        <li><a href="/seller-guide" class="text-white-50 text-decoration-none">Seller Guide</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="mb-3">Contact</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="/contact" class="text-white-50 text-decoration-none">Contact Us</a></li>
+                        <li><a href="/feedback" class="text-white-50 text-decoration-none">Feedback</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 border-white-25">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="text-white-50 mb-0">&copy; 2024 AgriGenius Marketplace. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <small class="text-white-50">
+                        Secure payments • Verified sellers • Buyer protection
+                    </small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({ duration: 1000, easing: 'ease-in-out', once: true, offset: 50 });
+
+        // Marketplace Manager
+        class MarketplaceManager {
+            constructor() {
+                this.currentPage = 1;
+                this.productsPerPage = 20;
+                this.currentFilters = {};
+                this.products = this.generateSampleProducts();
+                this.filteredProducts = [...this.products];
+                
+                this.initializeEventListeners();
+                this.renderProducts();
+                this.updateResultsInfo();
+            }
+
+            generateSampleProducts() {
+                const categories = ['tractors', 'harvesters', 'irrigation', 'seeding', 'tools', 'seeds', 'livestock'];
+                const productNames = [
+                    'John Deere 5075E Tractor', 'Case IH Axial-Flow 250', 'Kubota L3901 Tractor',
+                    'New Holland T7.210', 'Apache AS1250 Sprayer', 'Kinze 3600 Planter',
+                    'Great Plains YP-825A', 'Krone Big M 500', 'Maschio Gaspardo Rotor'
+                ];
+                const sellers = ['JohnFarm', 'AgriPro', 'FarmSupply', 'CropMaster'];
+
+                const products = [];
+                for (let i = 0; i < 120; i++) {
+                    const category = categories[Math.floor(Math.random() * categories.length)];
+                    const seller = sellers[Math.floor(Math.random() * sellers.length)];
+                    
+                    products.push({
+                        id: i + 1,
+                        name: productNames[Math.floor(Math.random() * productNames.length)] + ` ${i + 1}`,
+                        category: category,
+                        price: Math.floor(Math.random() * 500000) + 1000,
+                        seller: seller,
+                        views: Math.floor(Math.random() * 1000) + 10,
+                        likes: Math.floor(Math.random() * 50),
+                        rating: (Math.random() * 2 + 3).toFixed(1),
+                        image: Math.random() > 0.3 ? `https://images.unsplash.com/photo-1625246333195-78a655acea0c?w=400&h=300&fit=crop` : null,
+                        description: this.generateDescription(category),
+                        features: this.generateFeatures(category),
+                        badges: this.generateBadges(),
+                        verified: Math.random() > 0.5
+                    });
+                }
+                return products;
+            }
+
+            generateDescription(category) {
+                const descriptions = {
+                    tractors: 'Reliable and powerful tractor perfect for medium to large farms. Excellent fuel efficiency.',
+                    harvesters: 'High-capacity combine harvester with advanced threshing technology.',
+                    irrigation: 'Modern irrigation system with smart controls and water-efficient sprinklers.',
+                    seeding: 'Precision seed planter with variable rate technology.',
+                    tools: 'Essential farming tools built to last. Quality construction for everyday farm work.',
+                    seeds: 'Premium quality seeds with high germination rates.',
+                    livestock: 'Everything you need for livestock management. Comfort and productivity.'
+                };
+                return descriptions[category] || 'Quality agricultural product designed for professional farming.';
+            }
+
+            generateFeatures(category) {
+                const features = {
+                    tractors: ['4WD', 'Power Steering', 'Climate Control'],
+                    harvesters: ['GPS Guidance', 'Auto Header', 'Yield Monitor'],
+                    irrigation: ['Smart Controls', 'Water Efficient', 'Mobile App'],
+                    seeding: ['Variable Rate', 'GPS Guidance', 'Row Markers'],
+                    tools: ['Ergonomic Design', 'Weather Resistant', 'Professional Grade'],
+                    seeds: ['High Germination', 'Disease Resistant', 'Organic Certified'],
+                    livestock: ['Weather Resistant', 'Easy Assembly', 'Animal Safe']
+                };
+                return features[category] || ['Quality Built', 'Professional Grade'];
+            }
+
+            generateBadges() {
+                const badges = [];
+                if (Math.random() > 0.7) badges.push('new');
+                if (Math.random() > 0.8) badges.push('featured');
+                return badges;
+            }
+
+            initializeEventListeners() {
+                document.getElementById('searchForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.applyFilters();
+                });
+
+                document.querySelectorAll('.category-tab').forEach(tab => {
+                    tab.addEventListener('click', (e) => {
+                        document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+                        e.target.classList.add('active');
+                        this.filterByCategory(e.target.dataset.category);
+                    });
+                });
+
+                document.getElementById('sortSelect').addEventListener('change', (e) => {
+                    this.sortProducts();
+                    this.renderProducts();
+                });
+
+                document.querySelectorAll('.view-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+                        e.target.classList.add('active');
+                        this.toggleView(e.target.dataset.view);
+                    });
+                });
+
+                document.getElementById('resetFilters').addEventListener('click', () => {
+                    this.resetAllFilters();
+                });
+            }
+
+            applyFilters() {
+                const searchInput = document.getElementById('searchInput').value.toLowerCase();
+                const categorySelect = document.getElementById('categorySelect').value;
+                const conditionSelect = document.getElementById('conditionSelect').value;
+                const minPrice = parseInt(document.getElementById('minPrice').value) || 0;
+                const maxPrice = parseInt(document.getElementById('maxPrice').value) || Infinity;
+
+                this.filteredProducts = this.products.filter(product => {
+                    if (searchInput && !product.name.toLowerCase().includes(searchInput)) return false;
+                    if (categorySelect && product.category !== categorySelect) return false;
+                    if (product.price < minPrice || product.price > maxPrice) return false;
+                    return true;
+                });
+
+                this.currentPage = 1;
+                this.sortProducts();
+                this.renderProducts();
+                this.updateResultsInfo();
+            }
+
+            filterByCategory(category) {
+                if (category === 'all') {
+                    this.filteredProducts = [...this.products];
+                } else if (category === 'machinery') {
+                    this.filteredProducts = this.products.filter(product => 
+                        ['tractors', 'harvesters', 'irrigation', 'seeding'].includes(product.category)
+                    );
+                } else {
+                    this.filteredProducts = this.products.filter(product => product.category === category);
+                }
+                
+                this.currentPage = 1;
+                this.sortProducts();
+                this.renderProducts();
+                this.updateResultsInfo();
+            }
+
+            sortProducts() {
+                this.filteredProducts.sort((a, b) => {
+                    switch (document.getElementById('sortSelect').value) {
+                        case 'price-low': return a.price - b.price;
+                        case 'price-high': return b.price - a.price;
+                        case 'newest': return b.id - a.id;
+                        case 'rating': return b.rating - a.rating;
+                        default: return b.views - a.views;
+                    }
+                });
+            }
+
+            renderProducts() {
+                const grid = document.getElementById('productsGrid');
+                const startIndex = (this.currentPage - 1) * this.productsPerPage;
+                const endIndex = startIndex + this.productsPerPage;
+                const productsToShow = this.filteredProducts.slice(startIndex, endIndex);
+
+                grid.innerHTML = productsToShow.map(product => this.createProductCard(product)).join('');
+                this.updateShowingInfo(startIndex, endIndex);
+                this.updatePagination();
+            }
+
+            createProductCard(product) {
+                const badgesHTML = product.badges.map(badge => 
+                    `<span class="product-badge badge-${badge}">${badge}</span>`
+                ).join('');
+
+                const featuresHTML = product.features.slice(0, 3).map(feature => 
+                    `<span class="feature-tag">${feature}</span>`
+                ).join('');
+
+                return `
+                    <div class="col-xl-3 col-lg-4 col-md-6 ${['tractors', 'harvesters'].includes(product.category) ? 'machinery-card' : ''}">
+                        <div class="product-card">
+                            ${product.image ? 
+                                `<img src="${product.image}" class="product-image" alt="${product.name}">` :
+                                `<div class="product-image-placeholder">
+                                    <i class="fas fa-image fa-3x"></i>
+                                </div>`
+                            }
+                            ${badgesHTML ? `<div class="product-badges">${badgesHTML}</div>` : ''}
+                            <div class="product-content">
+                                <div class="product-category">${product.category.replace('-', ' ')}</div>
+                                <h3 class="product-title">${product.name}</h3>
+                                <p class="product-description">${product.description}</p>
+                                ${featuresHTML ? `<div class="product-features">${featuresHTML}</div>` : ''}
+                                <div class="product-price">$${product.price.toLocaleString()}</div>
+                                <div class="seller-info">
+                                    <div class="seller-avatar">${product.seller[0]}</div>
+                                    <div>
+                                        <div class="fw-semibold">${product.seller}</div>
+                                        ${product.verified ? '<small class="text-success"><i class="fas fa-check-circle"></i> Verified</small>' : ''}
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center gap-2 mb-3">
+                                    <div>${'★'.repeat(Math.floor(product.rating))}${'☆'.repeat(5 - Math.floor(product.rating))}</div>
+                                    <small class="text-muted">(${product.rating})</small>
+                                </div>
+                                <div class="product-actions">
+                                    <a href="/product/${product.id}" class="btn btn-primary">
+                                        <i class="fas fa-eye me-1"></i>View Details
+                                    </a>
+                                    <button class="btn btn-wishlist" onclick="toggleWishlist(${product.id})">
+                                        <i class="fas fa-heart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            toggleView(view) {
+                const grid = document.getElementById('productsGrid');
+                if (view === 'list') {
+                    grid.classList.add('list-view');
+                } else {
+                    grid.classList.remove('list-view');
+                }
+            }
+
+            updateResultsInfo() {
+                document.getElementById('resultsCount').textContent = this.filteredProducts.length.toLocaleString();
+                document.getElementById('totalResults').textContent = this.filteredProducts.length.toLocaleString();
+            }
+
+            updateShowingInfo(startIndex, endIndex) {
+                document.getElementById('showingFrom').textContent = startIndex + 1;
+                document.getElementById('showingTo').textContent = Math.min(endIndex, this.filteredProducts.length);
+            }
+
+            updatePagination() {
+                const totalPages = Math.ceil(this.filteredProducts.length / this.productsPerPage);
+                const pageNumbers = document.getElementById('pageNumbers');
+                
+                let pagesHTML = '';
+                const maxVisiblePages = 5;
+                let startPage = Math.max(1, this.currentPage - Math.floor(maxVisiblePages / 2));
+                let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+
+                for (let i = startPage; i <= endPage; i++) {
+                    pagesHTML += `<button class="page-btn ${i === this.currentPage ? 'active' : ''}" onclick="marketplaceManager.goToPage(${i})">${i}</button>`;
+                }
+                pageNumbers.innerHTML = pagesHTML;
+            }
+
+            goToPage(page) {
+                this.currentPage = page;
+                this.renderProducts();
+                document.querySelector('.market-hero').scrollIntoView({ behavior: 'smooth' });
+            }
+
+            resetAllFilters() {
+                document.getElementById('searchForm').reset();
+                document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+                document.querySelector('[data-category="all"]').classList.add('active');
+                
+                this.filteredProducts = [...this.products];
+                this.currentPage = 1;
+                this.renderProducts();
+                this.updateResultsInfo();
+            }
+        }
+
+        // Global functions
+        function toggleWishlist(productId) {
+            const btn = event.target.closest('.btn-wishlist');
+            btn.classList.toggle('active');
+        }
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            window.marketplaceManager = new MarketplaceManager();
+            console.log('🚜 AgriGenius Marketplace Initialized Successfully!');
+        });
+    </script>
+</body>
+</html>

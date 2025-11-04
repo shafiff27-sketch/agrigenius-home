@@ -1,0 +1,319 @@
+/**
+ * High Contrast Accessibility Styles for AgriGenius
+ * WCAG AAA compliant high contrast theme
+ */
+
+/* Root Variables for High Contrast */
+:root {
+    --background-color: #000000;
+    --text-color: #ffffff;
+    --link-color: #00ff00;
+    --visited-link-color: #ffff00;
+    --button-background: #ffffff;
+    --button-text: #000000;
+    --border-color: #ffffff;
+    --input-background: #000000;
+    --input-border: #ffffff;
+    --table-background: #000000;
+    --table-border: #ffffff;
+    --error-background: #ff0000;
+    --success-background: #00ff00;
+    --warning-background: #ffff00;
+    --focus-outline: #ffff00;
+}
+
+/* Body and Text */
+body {
+    background-color: var(--background-color) !important;
+    color: var(--text-color) !important;
+    font-family: Arial, sans-serif !important;
+}
+
+/* Links */
+a, a:link {
+    color: var(--link-color) !important;
+    text-decoration: underline !important;
+    font-weight: bold !important;
+}
+
+a:visited {
+    color: var(--visited-link-color) !important;
+}
+
+a:hover, a:focus {
+    background-color: var(--text-color) !important;
+    color: var(--background-color) !important;
+}
+
+/* Buttons */
+button, .btn, input[type="submit"], input[type="button"] {
+    background-color: var(--button-background) !important;
+    color: var(--button-text) !important;
+    border: 3px solid var(--border-color) !important;
+    padding: 12px 24px !important;
+    font-size: 18px !important;
+    font-weight: bold !important;
+    cursor: pointer !important;
+    min-height: 44px !important;
+    min-width: 44px !important;
+}
+
+button:hover, .btn:hover, input[type="submit"]:hover {
+    background-color: var(--button-text) !important;
+    color: var(--button-background) !important;
+    border-color: var(--focus-outline) !important;
+}
+
+/* Form Elements */
+input, textarea, select {
+    background-color: var(--input-background) !important;
+    color: var(--text-color) !important;
+    border: 3px solid var(--input-border) !important;
+    padding: 12px !important;
+    font-size: 18px !important;
+    min-height: 44px !important;
+}
+
+label {
+    font-weight: bold !important;
+    font-size: 18px !important;
+    color: var(--text-color) !important;
+}
+
+/* Headers */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-color) !important;
+    font-weight: bold !important;
+    line-height: 1.5 !important;
+}
+
+h1 {
+    font-size: 2.5em !important;
+}
+
+h2 {
+    font-size: 2em !important;
+}
+
+h3 {
+    font-size: 1.5em !important;
+}
+
+/* Navigation */
+nav, .navbar {
+    background-color: var(--background-color) !important;
+    border-bottom: 3px solid var(--border-color) !important;
+}
+
+nav a, .navbar a {
+    color: var(--link-color) !important;
+    font-weight: bold !important;
+    padding: 15px !important;
+    display: inline-block !important;
+}
+
+nav a:hover, .navbar a:hover {
+    background-color: var(--text-color) !important;
+    color: var(--background-color) !important;
+}
+
+/* Cards and Content Areas */
+.card, .content-box, .article, .doc {
+    background-color: var(--background-color) !important;
+    border: 3px solid var(--border-color) !important;
+    padding: 20px !important;
+    margin: 20px 0 !important;
+}
+
+/* Tables */
+table {
+    background-color: var(--table-background) !important;
+    border: 3px solid var(--table-border) !important;
+    color: var(--text-color) !important;
+    font-size: 18px !important;
+}
+
+th, td {
+    border: 2px solid var(--table-border) !important;
+    padding: 12px !important;
+    text-align: left !important;
+}
+
+th {
+    background-color: var(--text-color) !important;
+    color: var(--background-color) !important;
+    font-weight: bold !important;
+}
+
+/* Lists */
+ul, ol {
+    color: var(--text-color) !important;
+    font-size: 18px !important;
+}
+
+li {
+    margin: 8px 0 !important;
+    line-height: 1.6 !important;
+}
+
+/* Alerts and Messages */
+.alert {
+    padding: 15px !important;
+    margin: 15px 0 !important;
+    border: 3px solid var(--border-color) !important;
+    font-weight: bold !important;
+    font-size: 18px !important;
+}
+
+.alert-success {
+    background-color: var(--success-background) !important;
+    color: #000000 !important;
+}
+
+.alert-danger, .alert-error {
+    background-color: var(--error-background) !important;
+    color: #ffffff !important;
+}
+
+.alert-warning {
+    background-color: var(--warning-background) !important;
+    color: #000000 !important;
+}
+
+/* Images */
+img {
+    border: 3px solid var(--border-color) !important;
+    max-width: 100% !important;
+    height: auto !important;
+}
+
+/* Accessibility Toolbar */
+.accessibility-toolbar {
+    background-color: var(--background-color) !important;
+    border: 3px solid var(--border-color) !important;
+    padding: 15px !important;
+    margin: 15px 0 !important;
+}
+
+.accessibility-controls {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 15px !important;
+    align-items: center !important;
+}
+
+.control-group {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+.control-group label {
+    color: var(--text-color) !important;
+    font-weight: bold !important;
+}
+
+/* Focus Indicators */
+*:focus {
+    outline: 4px solid var(--focus-outline) !important;
+    outline-offset: 3px !important;
+}
+
+/* Skip Links */
+.skip-link {
+    position: absolute !important;
+    top: -40px !important;
+    left: 6px !important;
+    background: var(--text-color) !important;
+    color: var(--background-color) !important;
+    padding: 8px !important;
+    text-decoration: none !important;
+    font-weight: bold !important;
+    z-index: 1000 !important;
+}
+
+.skip-link:focus {
+    top: 6px !important;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .accessibility-controls {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+    
+    .control-group {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+    
+    button, .btn {
+        width: 100% !important;
+        margin: 5px 0 !important;
+    }
+}
+
+/* Print Styles */
+@media print {
+    body {
+        background: white !important;
+        color: black !important;
+    }
+    
+    a, a:link, a:visited {
+        color: black !important;
+        text-decoration: underline !important;
+    }
+    
+    button, .btn {
+        background: white !important;
+        color: black !important;
+        border: 2px solid black !important;
+    }
+}
+
+/* Animation Restrictions */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Additional High Contrast Overrides */
+.form-control, .form-select {
+    background-color: var(--input-background) !important;
+    color: var(--text-color) !important;
+    border: 3px solid var(--input-border) !important;
+}
+
+.dropdown-menu {
+    background-color: var(--background-color) !important;
+    border: 3px solid var(--border-color) !important;
+}
+
+.dropdown-item {
+    color: var(--text-color) !important;
+}
+
+.dropdown-item:hover {
+    background-color: var(--text-color) !important;
+    color: var(--background-color) !important;
+}
+
+.modal {
+    background-color: var(--background-color) !important;
+    border: 3px solid var(--border-color) !important;
+}
+
+.modal-header, .modal-footer {
+    background-color: var(--background-color) !important;
+    border-bottom: 3px solid var(--border-color) !important;
+}
+
+.modal-title, .modal-body {
+    color: var(--text-color) !important;
+}

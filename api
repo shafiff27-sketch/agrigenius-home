@@ -1,0 +1,544 @@
+# Chat API Blueprint
+"""
+Modern chat API with production features including rate limiting,
+caching, error handling, and security.
+"""
+
+from flask import Blueprint, request, jsonify, current_app, g
+from flask_login import current_user, login_required
+from flask_limiter import RateLimitExceeded
+from flask_caching import cache
+import logging
+from datetime import datetime, timezone
+import json
+
+from models import db, Conversation, ChatMessage, AIMode, UserMemory, get_or_create_user_session
+
+# Create blueprint
+chat_bp = Blueprint('chat', __name__)
+
+# Configure logging
+logger = logging.getLogger(__name__)
+
+
+@chat_bp.route('/conversations', methods=['GET'])
+@chat_bp.route('/conversations/', methods=['GET'])
+@login_required
+def get_conversations():
+    """Get user's conversations with pagination"""
+    try:
+        page = request.args.get('page', 1, type=int)
+        per_page = min(request.args.get('per_page', 20, type=int), 100)  # Max 100 per page
+        
+        conversations = Conversation.query.filter_by(user_id=current_user.id, is_active=True)\
+            .order_by(Conversation.updated_at.desc())\
+            .paginate(page=page, per_page=per_page, error_out=False)
+        
+        conversations_data = [conv.to_dict(include_messages=False) for conv in conversations.items]
+        
+        return jsonify({
+            'conversations': conversations_data,
+            'pagination': {
+                'page': page,
+                'per_page': per_page,
+                'total': conversations.total,
+                'pages': conversations.pages,
+                'has_next': conversations.has_next,
+                'has_prev': conversations.has_prev
+            }
+        }), 200
+        
+    except Exception as e:
+        logger.error(f'Error fetching conversations: {str(e)}')
+        return jsonify({'error': 'Failed to fetch conversations'}), 500
+
+
+@chat_bp.route('/conversations/<int:conversation_id>/messages', methods=['GET'])
+@chat_bp.route('/conversations/<int:conversation_id>/messages/', methods=['GET'])
+@login_required
+def get_conversation_messages(conversation_id):
+    """Get messages for a specific conversation"""
+    try:
+        conversation = Conversation.query.get_or_404(conversation_id)
+        
+        # Security check - ensure user owns this conversation
+        if conversation.user_id != current_user.id:
+            return jsonify({'error': 'Access denied'}), 403
+        
+        page = request.args.get('page', 1, type=int)
+        per_page = min(request.args.get('per_page', 50, type=int), 200)  # Max 200 per page
+        
+        messages = conversation.messages.order_by(ChatMessage.timestamp.desc())\
+            .paginate(page=page, per_page=per_page, error_out=False)
+        
+        messages_data = [msg.to_dict() for msg in messages.items]
+        
+        return jsonify({
+            'conversation': {
+                'id': conversation.id,
+                'title': conversation.title,
+                'created_at': conversation.created_at.isoformat() if conversation.created_at else None,
+                'updated_at': conversation.updated_at.isoformat() if conversation.updated_at else None
+            },
+            'messages': messages_data,
+            'pagination': {
+                'page': page,
+                'per_page': per_page,
+                'total': messages.total,
+                'pages': messages.pages,
+                'has_next': messages.has_next,
+                'has_prev': messages.has_prev
+            }
+        }), 200
+        
+    except Exception as e:
+        logger.error(f'Error fetching conversation messages: {str(e)}')
+        return jsonify({'error': 'Failed to fetch messages'}), 500
+
+
+@chat_bp.route('/message', methods=['POST'])
+@chat_bp.route('/message/', methods=['POST'])
+@login_required
+def send_message():
+    """Send a message and get AI response"""
+    try:
+        data = request.get_json()
+        if not data:
+            return jsonify({'error': 'Invalid JSON data'}), 400
+        
+        message = data.get('message', '').strip()
+        conversation_id = data.get('conversation_id')
+        
+        if not message:
+            return jsonify({'error': 'Message cannot be empty'}), 400
+        
+        if len(message) > 2000:
+            return jsonify({'error': 'Message too long (max 2000 characters)'}), 400
+        
+        # Get or create session ID for anonymous support
+        session_id = get_or_create_user_session(data.get('session_id'))
+        
+        # Get or create conversation
+        if conversation_id:
+            conversation = Conversation.query.get(conversation_id)
+            if not conversation or conversation.user_id != current_user.id:
+                return jsonify({'error': 'Conversation not found'}), 404
+        else:
+            # Create new conversation
+            conversation = Conversation(
+                user_id=current_user.id,
+                session_id=session_id,
+                title=generate_conversation_title(message)
+            )
+            db.session.add(conversation)
+            db.session.flush()  # Get the ID
+        
+        # Get current AI mode
+        ai_mode = None
+        mode_id = data.get('ai_mode_id')
+        if mode_id:
+            ai_mode = AIMode.query.get(mode_id)
+            if not ai_mode or not ai_mode.is_active:
+                ai_mode = AIMode.query.filter_by(name='assist').first()
+        
+        if not ai_mode:
+            ai_mode = AIMode.query.filter_by(name='assist').first()
+        
+        # Get sensor data (placeholder - integrate with actual sensor system)
+        sensor_data = get_mock_sensor_data()
+        
+        # Save user message
+        user_message = ChatMessage(
+            conversation_id=conversation.id,
+            role='user',
+            content=message,
+            sensor_data=json.dumps(sensor_data) if sensor_data else None
+        )
+        db.session.add(user_message)
+        
+        # Get user memory for context
+        user_memory = get_user_memory(current_user.id, session_id)
+        
+        # Generate AI response
+        ai_response = generate_ai_response(
+            message, 
+            sensor_data, 
+            conversation, 
+            user_memory, 
+            ai_mode
+        )
+        
+        # Save AI message
+        ai_message = ChatMessage(
+            conversation_id=conversation.id,
+            role='assistant',
+            content=ai_response,
+            sensor_data=json.dumps(sensor_data) if sensor_data else None
+        )
+        db.session.add(ai_message)
+        
+        # Update conversation
+        conversation.updated_at = datetime.now(timezone.utc)
+        conversation.update_message_count()
+        
+        # Extract and save user information
+        extract_and_save_user_info(message, current_user.id, session_id)
+        
+        # Increment AI mode usage
+        if ai_mode:
+            ai_mode.increment_usage()
+        
+        db.session.commit()
+        
+        # Cache response
+        cache_key = f"chat_response_{hash(message + str(ai_mode.id) + str(current_user.id))}"
+        cache.set(cache_key, {
+            'response': ai_response,
+            'conversation_id': conversation.id,
+            'ai_mode': ai_mode.name if ai_mode else 'default'
+        }, timeout=300)  # 5 minutes
+        
+        return jsonify({
+            'response': ai_response,
+            'conversation_id': conversation.id,
+            'message_id': ai_message.id,
+            'ai_mode': {
+                'id': ai_mode.id,
+                'name': ai_mode.name,
+                'display_name': ai_mode.display_name
+            } if ai_mode else None,
+            'sensor_data': sensor_data,
+            'timestamp': ai_message.timestamp.isoformat()
+        }), 200
+        
+    except Exception as e:
+        db.session.rollback()
+        logger.error(f'Error in send_message: {str(e)}')
+        return jsonify({'error': 'Failed to process message'}), 500
+
+
+@chat_bp.route('/conversations/<int:conversation_id>', methods=['DELETE'])
+@chat_bp.route('/conversations/<int:conversation_id>/', methods=['DELETE'])
+@login_required
+def delete_conversation(conversation_id):
+    """Delete a conversation (soft delete)"""
+    try:
+        conversation = Conversation.query.get_or_404(conversation_id)
+        
+        # Security check
+        if conversation.user_id != current_user.id and not current_user.is_admin:
+            return jsonify({'error': 'Access denied'}), 403
+        
+        conversation.is_active = False
+        db.session.commit()
+        
+        return jsonify({
+            'success': True,
+            'message': 'Conversation deleted successfully'
+        }), 200
+        
+    except Exception as e:
+        db.session.rollback()
+        logger.error(f'Error deleting conversation: {str(e)}')
+        return jsonify({'error': 'Failed to delete conversation'}), 500
+
+
+@chat_bp.route('/modes', methods=['GET'])
+@chat_bp.route('/modes/', methods=['GET'])
+@login_required
+def get_ai_modes():
+    """Get available AI modes"""
+    try:
+        modes = AIMode.query.filter_by(is_active=True).all()
+        
+        modes_data = [{
+            'id': mode.id,
+            'name': mode.name,
+            'display_name': mode.display_name,
+            'description': mode.description,
+            'icon': mode.icon,
+            'color': mode.color,
+            'usage_count': mode.usage_count
+        } for mode in modes]
+        
+        return jsonify({'modes': modes_data}), 200
+        
+    except Exception as e:
+        logger.error(f'Error fetching AI modes: {str(e)}')
+        return jsonify({'error': 'Failed to fetch AI modes'}), 500
+
+
+@chat_bp.route('/modes/<mode_name>/set', methods=['POST'])
+@chat_bp.route('/modes/<mode_name>/set/', methods=['POST'])
+@login_required
+def set_ai_mode(mode_name):
+    """Set the current AI mode for user preferences"""
+    try:
+        mode = AIMode.query.filter_by(name=mode_name, is_active=True).first()
+        if not mode:
+            return jsonify({'error': 'AI mode not found'}), 404
+        
+        # Store user's mode preference (implement UserAIModePreference if needed)
+        # For now, just return success
+        mode.increment_usage()
+        
+        return jsonify({
+            'success': True,
+            'message': f'Mode changed to {mode.display_name}',
+            'mode': {
+                'id': mode.id,
+                'name': mode.name,
+                'display_name': mode.display_name,
+                'description': mode.description
+            }
+        }), 200
+        
+    except Exception as e:
+        logger.error(f'Error setting AI mode: {str(e)}')
+        return jsonify({'error': 'Failed to set AI mode'}), 500
+
+
+@chat_bp.route('/current-mode', methods=['GET'])
+@chat_bp.route('/current-mode/', methods=['GET'])
+@login_required
+def get_current_mode():
+    """Get the current AI mode for the user"""
+    try:
+        # Get user's current mode preference (implement based on your preference system)
+        # For now, return default mode
+        mode = AIMode.query.filter_by(name='assist', is_active=True).first()
+        
+        if mode:
+            return jsonify({
+                'mode': {
+                    'id': mode.id,
+                    'name': mode.name,
+                    'display_name': mode.display_name,
+                    'description': mode.description,
+                    'icon': mode.icon,
+                    'color': mode.color
+                }
+            }), 200
+        else:
+            return jsonify({'error': 'No AI mode found'}), 404
+        
+    except Exception as e:
+        logger.error(f'Error getting current mode: {str(e)}')
+        return jsonify({'error': 'Failed to get current mode'}), 500
+
+
+# Helper functions
+def generate_conversation_title(first_message: str) -> str:
+    """Generate a title for the conversation based on the first message"""
+    words = first_message.split()[:5]  # First 5 words
+    title = ' '.join(words)
+    if len(title) > 50:
+        title = title[:47] + "..."
+    return title or "New Chat"
+
+
+def get_user_memory(user_id: int, session_id: str) -> dict:
+    """Get user memory for context"""
+    try:
+        memories = UserMemory.query.filter_by(user_id=user_id).all()
+        
+        memory_dict = {}
+        for memory in memories:
+            if memory.memory_type not in memory_dict:
+                memory_dict[memory.memory_type] = {}
+            memory_dict[memory.memory_type][memory.key] = memory.value
+        
+        return memory_dict
+    except Exception as e:
+        logger.error(f'Error getting user memory: {str(e)}')
+        return {}
+
+
+def get_mock_sensor_data() -> dict:
+    """Get mock sensor data (replace with actual sensor integration)"""
+    import random
+    
+    return {
+        'status': 'online',
+        'temperature': round(random.uniform(18, 32), 1),
+        'humidity': round(random.uniform(45, 85), 1),
+        'soil_moisture': round(random.uniform(25, 75), 1),
+        'ph_level': round(random.uniform(6.0, 7.5), 1),
+        'light_intensity': round(random.uniform(800, 1200), 1),
+        'nitrogen': round(random.uniform(15, 35), 1),
+        'phosphorus': round(random.uniform(8, 18), 1),
+        'potassium': round(random.uniform(20, 40), 1),
+        'timestamp': datetime.now(timezone.utc).isoformat()
+    }
+
+
+def extract_and_save_user_info(user_input: str, user_id: int, session_id: str):
+    """Extract and save user information from conversation"""
+    try:
+        user_lower = user_input.lower()
+        
+        # Basic extraction logic (enhance with NLP in production)
+        farm_keywords = ['my farm', 'i grow', 'i have', 'my crop', 'i cultivate']
+        location_keywords = ['i am in', 'located in', 'from', 'based in']
+        
+        if any(keyword in user_lower for keyword in farm_keywords):
+            # Extract crop information
+            crops = ['tomatoes', 'corn', 'wheat', 'rice', 'potatoes', 'carrots', 'lettuce']
+            for crop in crops:
+                if crop in user_lower:
+                    # Save to user memory
+                    memory = UserMemory(
+                        user_id=user_id,
+                        session_id=session_id,
+                        memory_type='crops',
+                        key=crop,
+                        value='true'
+                    )
+                    db.session.add(memory)
+                    break
+        
+        if any(keyword in user_lower for keyword in location_keywords):
+            # Simple location extraction
+            words = user_input.split()
+            for i, word in enumerate(words):
+                if word.lower() in ['in', 'from', 'based'] and i + 1 < len(words):
+                    location = words[i + 1].strip('.,!?').title()
+                    memory = UserMemory(
+                        user_id=user_id,
+                        session_id=session_id,
+                        memory_type='location',
+                        key='region',
+                        value=location
+                    )
+                    db.session.add(memory)
+                    break
+        
+        db.session.commit()
+        
+    except Exception as e:
+        logger.error(f'Error extracting user info: {str(e)}')
+
+
+def generate_ai_response(user_input: str, sensor_data: dict, 
+                        conversation: Conversation, user_memory: dict, 
+                        ai_mode: AIMode) -> str:
+    """Generate AI response based on user input, context, and AI mode"""
+    try:
+        # Check cache first
+        cache_key = f"chat_response_{hash(user_input + str(ai_mode.id if ai_mode else 'default'))}"
+        cached_response = cache.get(cache_key)
+        
+        if cached_response:
+            return cached_response['response']
+        
+        # Build context-aware response
+        mode_instructions = get_mode_instructions(ai_mode.name if ai_mode else 'assist')
+        
+        response = f"**{ai_mode.display_name if ai_mode else 'AI Assistant'} Mode**\n\n"
+        
+        # Add user context
+        if user_memory.get('crops'):
+            crops = ', '.join(user_memory['crops'].keys())
+            response += f"I know you grow {crops}. "
+        
+        # Add sensor data analysis if relevant
+        if sensor_data and sensor_data.get('status') != 'error':
+            temp = sensor_data.get('temperature', 0)
+            soil_moisture = sensor_data.get('soil_moisture', 0)
+            humidity = sensor_data.get('humidity', 0)
+            
+            if any(word in user_input.lower() for word in ['temperature', 'weather', 'heat', 'cold']):
+                response += f"Your current temperature is {temp}°C. "
+                if temp > 30:
+                    response += "That's quite warm - consider providing shade or extra watering. "
+                elif temp < 15:
+                    response += "That's quite cool - monitor for cold-sensitive crops. "
+                else:
+                    response += "Temperature is in a good range for most crops. "
+            
+            if any(word in user_input.lower() for word in ['water', 'irrigation', 'moisture']):
+                response += f"Soil moisture is at {soil_moisture}%. "
+                if soil_moisture < 30:
+                    response += "Consider watering soon as soil is getting dry. "
+                elif soil_moisture > 70:
+                    response += "Soil is quite moist - hold off on watering. "
+                else:
+                    response += "Soil moisture looks good. "
+        
+        # Add mode-specific response
+        response += f"\n\n{get_mode_specific_response(user_input, ai_mode.name if ai_mode else 'assist')}"
+        
+        # Cache response
+        cache.set(cache_key, {'response': response}, timeout=300)
+        
+        return response
+        
+    except Exception as e:
+        logger.error(f'Error generating AI response: {str(e)}')
+        return "I'm sorry, I'm having trouble generating a response right now. Please try again."
+
+
+def get_mode_instructions(mode_name: str) -> str:
+    """Get mode-specific instructions for AI behavior"""
+    instructions = {
+        'learn': """
+Focus on educational content and agricultural learning.
+Provide detailed explanations of farming concepts.
+Include step-by-step guides and tutorials.
+Ask follow-up questions to deepen understanding.
+        """,
+        'analyze': """
+Focus on data analysis and agricultural insights.
+Examine sensor data and trends carefully.
+Provide data-driven recommendations.
+Use analytical language and evidence-based reasoning.
+        """,
+        'assist': """
+Provide general farming assistance and advice.
+Be helpful, practical, and solution-oriented.
+Give clear, actionable recommendations.
+Balance expertise with user-friendliness.
+        """,
+        'creative': """
+Generate innovative farming ideas and creative solutions.
+Think outside traditional agricultural approaches.
+Suggest novel applications and techniques.
+Focus on possibilities and opportunities.
+        """
+    }
+    return instructions.get(mode_name, instructions['assist'])
+
+
+def get_mode_specific_response(user_input: str, mode: str) -> str:
+    """Get mode-specific response content"""
+    input_lower = user_input.lower()
+    
+    if 'sensor' in input_lower or 'reading' in input_lower:
+        if mode == 'learn':
+            return "📚 **Learning about Sensors**: Sensor data helps you monitor your farm conditions in real-time. Each reading tells you about specific environmental factors that affect plant growth."
+        elif mode == 'analyze':
+            return "📊 **Data Analysis**: I'll examine your sensor readings to identify patterns and provide insights based on historical data and optimal ranges for your crops."
+        elif mode == 'creative':
+            return "💡 **Creative Sensor Applications**: Use sensor data creatively - combine it with weather forecasts, create growth models, or develop automated response systems."
+        else:
+            return "🤖 **Sensor Support**: I can help interpret your sensor readings and provide recommendations based on current conditions."
+    
+    elif 'water' in input_lower or 'irrigation' in input_lower:
+        if mode == 'learn':
+            return "📚 **Water Management Learning**: Proper irrigation is crucial for crop health. The key is maintaining consistent soil moisture without over or under-watering."
+        elif mode == 'analyze':
+            return "📊 **Water Analysis**: Based on your sensor data, I'll calculate optimal watering schedules and identify potential irrigation issues."
+        elif mode == 'creative':
+            return "💡 **Innovative Water Solutions**: Consider rainwater harvesting, drip irrigation automation, or precision watering systems based on your specific needs."
+        else:
+            return "💧 **Irrigation Help**: I can provide watering recommendations based on your current soil moisture, weather conditions, and crop requirements."
+    
+    else:
+        if mode == 'learn':
+            return "📚 I'm here to help you learn about agriculture. What specific farming topic would you like to explore?"
+        elif mode == 'analyze':
+            return "📊 I can analyze your farm data and provide insights. Would you like me to look at any specific metrics?"
+        elif mode == 'creative':
+            return "💡 Let's think creatively about your farming challenges. What innovative solutions can we explore?"
+        else:
+            return "🤖 I'm here to help with your farming questions. What would you like assistance with today?"

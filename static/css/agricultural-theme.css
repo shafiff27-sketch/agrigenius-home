@@ -1,0 +1,1200 @@
+/* AgriGenius Agricultural Design System */
+
+/* CSS Variables for Agricultural Theme */
+:root {
+    /* Primary Agricultural Colors */
+    --agri-primary: #2d6a4f;           /* Deep Forest Green */
+    --agri-secondary: #52b788;         /* Fresh Green */
+    --agri-accent: #74c69d;            /* Light Green */
+    --agri-tertiary: #95d5b2;          /* Mint Green */
+    
+    /* Earth Tones */
+    --earth-dark: #3d2f2f;             /* Rich Brown */
+    --earth-medium: #8b7355;           /* Medium Brown */
+    --earth-light: #d4a574;            /* Light Brown */
+    --wheat-gold: #f4d35e;             /* Golden Wheat */
+    --corn-yellow: #f7c948;            /* Corn Yellow */
+    
+    /* Natural Colors */
+    --sky-blue: #89c2d9;               /* Sky Blue */
+    --sunrise-orange: #f77f00;         /* Sunrise Orange */
+    --sunset-red: #e63946;             /* Sunset Red */
+    --cloud-white: #f8f9fa;            /* Cloud White */
+    
+    /* Agricultural Status Colors */
+    --status-optimal: #40916c;         /* Optimal Growth */
+    --status-warning: #f4a261;         /* Warning - Needs Attention */
+    --status-critical: #e76f51;        /* Critical - Immediate Action */
+    --status-inactive: #6c757d;        /* Inactive/Offline */
+    
+    /* Text Colors */
+    --text-primary: #1a1a1a;           /* Primary Text */
+    --text-secondary: #4a4a4a;         /* Secondary Text */
+    --text-muted: #6c757d;             /* Muted Text */
+    --text-light: #8c8c8c;             /* Light Text */
+    --text-white: #ffffff;             /* White Text */
+    
+    /* Background Colors */
+    --bg-primary: #fafafa;             /* Primary Background */
+    --bg-secondary: #ffffff;           /* Secondary Background */
+    --bg-tertiary: #f8f9fa;           /* Tertiary Background */
+    --bg-field: #f1f8e9;              /* Field Background */
+    --bg-earth: #faf3e0;              /* Earth Background */
+    
+    /* Border Colors */
+    --border-light: #e9ecef;           /* Light Border */
+    --border-medium: #dee2e6;          /* Medium Border */
+    --border-dark: #ced4da;            /* Dark Border */
+    --border-accent: var(--agri-tertiary); /* Accent Border */
+    
+    /* Typography */
+    --font-agri: 'Inter', 'Segoe UI', -apple-system, sans-serif;
+    --font-heading: 'Poppins', 'Inter', sans-serif;
+    --font-data: 'JetBrains Mono', 'Consolas', monospace;
+    
+    /* Spacing */
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+    --space-3xl: 4rem;
+    
+    /* Border Radius */
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --radius-2xl: 1.5rem;
+    
+    /* Shadows */
+    --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.06);
+    --shadow-medium: 0 4px 16px rgba(0, 0, 0, 0.1);
+    --shadow-strong: 0 8px 24px rgba(0, 0, 0, 0.15);
+    --shadow-agri: 0 4px 20px rgba(45, 106, 79, 0.15);
+    
+    /* Agricultural Gradients */
+    --gradient-field: linear-gradient(135deg, var(--bg-field) 0%, var(--bg-earth) 100%);
+    --gradient-growth: linear-gradient(135deg, var(--agri-primary) 0%, var(--agri-secondary) 100%);
+    --gradient-sunset: linear-gradient(135deg, var(--sunrise-orange) 0%, var(--sunset-red) 100%);
+    --gradient-sky: linear-gradient(135deg, var(--sky-blue) 0%, var(--agri-tertiary) 100%);
+    
+    /* Agricultural Icons */
+    --icon-size-sm: 1rem;
+    --icon-size-md: 1.5rem;
+    --icon-size-lg: 2rem;
+    --icon-size-xl: 3rem;
+    
+    /* Data Display */
+    --data-large: 2.5rem;
+    --data-medium: 1.5rem;
+    --data-small: 1.125rem;
+    
+    /* Touch Targets */
+    --touch-target: 44px;
+    --touch-target-large: 56px;
+}
+
+/* Dark Mode for Agricultural Theme */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-primary: #0a0a0a;
+        --bg-secondary: #1a1a1a;
+        --bg-tertiary: #2a2a2a;
+        --bg-field: #1a1f0a;
+        --bg-earth: #2a1f0a;
+        
+        --text-primary: #ffffff;
+        --text-secondary: #e0e0e0;
+        --text-muted: #a0a0a0;
+        --text-light: #808080;
+        
+        --border-light: #404040;
+        --border-medium: #505050;
+        --border-dark: #606060;
+        
+        --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.3);
+        --shadow-medium: 0 4px 16px rgba(0, 0, 0, 0.4);
+        --shadow-strong: 0 8px 24px rgba(0, 0, 0, 0.5);
+        --shadow-agri: 0 4px 20px rgba(45, 106, 79, 0.3);
+    }
+}
+
+/* Agricultural Typography */
+.agricultural-heading {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+    margin-bottom: var(--space-md);
+}
+
+.agricultural-text {
+    font-family: var(--font-agri);
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+.agricultural-data {
+    font-family: var(--font-data);
+    font-weight: 600;
+    color: var(--agri-primary);
+    font-size: var(--data-large);
+}
+
+/* Agricultural Button System */
+.btn-agri {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-lg);
+    border: none;
+    border-radius: var(--radius-lg);
+    font-family: var(--font-agri);
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    min-height: var(--touch-target);
+    min-width: var(--touch-target);
+}
+
+.btn-agri-primary {
+    background: var(--gradient-growth);
+    color: var(--text-white);
+    box-shadow: var(--shadow-soft);
+}
+
+.btn-agri-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-agri);
+    color: var(--text-white);
+}
+
+.btn-agri-secondary {
+    background: var(--bg-secondary);
+    color: var(--agri-primary);
+    border: 2px solid var(--agri-tertiary);
+}
+
+.btn-agri-secondary:hover {
+    background: var(--agri-tertiary);
+    border-color: var(--agri-primary);
+    color: var(--text-white);
+    transform: translateY(-1px);
+}
+
+.btn-agri-warning {
+    background: var(--status-warning);
+    color: var(--text-white);
+}
+
+.btn-agri-warning:hover {
+    background: var(--status-critical);
+    transform: translateY(-2px);
+}
+
+.btn-agri-large {
+    padding: var(--space-md) var(--space-xl);
+    font-size: 1.125rem;
+    min-height: var(--touch-target-large);
+}
+
+/* Agricultural Card System */
+.card-agri {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-soft);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.card-agri:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-medium);
+    border-color: var(--agri-tertiary);
+}
+
+.card-agri-header {
+    background: var(--gradient-field);
+    padding: var(--space-lg);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.card-agri-body {
+    padding: var(--space-lg);
+}
+
+.card-agri-footer {
+    background: var(--bg-tertiary);
+    padding: var(--space-lg);
+    border-top: 1px solid var(--border-light);
+}
+
+/* Agricultural Status Indicators */
+.status-optimal {
+    color: var(--status-optimal);
+    background: rgba(64, 145, 108, 0.1);
+    border: 1px solid var(--status-optimal);
+}
+
+.status-warning {
+    color: var(--status-warning);
+    background: rgba(244, 162, 97, 0.1);
+    border: 1px solid var(--status-warning);
+}
+
+.status-critical {
+    color: var(--status-critical);
+    background: rgba(231, 111, 81, 0.1);
+    border: 1px solid var(--status-critical);
+}
+
+.status-inactive {
+    color: var(--status-inactive);
+    background: rgba(108, 117, 125, 0.1);
+    border: 1px solid var(--status-inactive);
+}
+
+/* Agricultural Data Display */
+.data-display {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-lg);
+    margin: var(--space-xl) 0;
+}
+
+.data-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.data-card:hover {
+    border-color: var(--agri-tertiary);
+    box-shadow: var(--shadow-soft);
+}
+
+.data-value {
+    font-family: var(--font-data);
+    font-size: var(--data-large);
+    font-weight: 700;
+    color: var(--agri-primary);
+    margin-bottom: var(--space-sm);
+}
+
+.data-label {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.data-unit {
+    font-size: var(--data-small);
+    color: var(--text-secondary);
+    margin-left: var(--space-xs);
+}
+
+/* Agricultural Navigation */
+.navbar-agri {
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-light);
+    box-shadow: var(--shadow-soft);
+    padding: var(--space-md) 0;
+}
+
+.navbar-agri .navbar-brand {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.75rem;
+    color: var(--agri-primary);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.navbar-agri .nav-link {
+    color: var(--text-secondary);
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.navbar-agri .nav-link:hover,
+.navbar-agri .nav-link.active {
+    color: var(--agri-primary);
+    background: var(--bg-field);
+}
+
+/* Agricultural Forms */
+.form-agri {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+}
+
+.form-agri .form-label {
+    color: var(--text-primary);
+    font-weight: 600;
+    margin-bottom: var(--space-sm);
+    font-size: var(--font-size-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-agri .form-control {
+    background: var(--bg-primary);
+    border: 2px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    font-family: var(--font-agri);
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+    min-height: var(--touch-target);
+}
+
+.form-agri .form-control:focus {
+    border-color: var(--agri-primary);
+    box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.1);
+    outline: none;
+}
+
+/* Agricultural Hero Section */
+.hero-agri {
+    background: var(--gradient-growth);
+    color: var(--text-white);
+    padding: var(--space-3xl) 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-agri::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><path d="M0 10 Q 25 5 50 10 T 100 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/></svg>');
+    opacity: 0.3;
+}
+
+.hero-agri-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-agri-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    margin-bottom: var(--space-lg);
+    line-height: 1.1;
+}
+
+.hero-agri-subtitle {
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--space-2xl);
+    opacity: 0.9;
+    max-width: 600px;
+}
+
+/* Agricultural Icons */
+.icon-agri {
+    width: var(--icon-size-md);
+    height: var(--icon-size-md);
+    color: var(--agri-primary);
+}
+
+.icon-agri-large {
+    width: var(--icon-size-lg);
+    height: var(--icon-size-lg);
+}
+
+.icon-agri-small {
+    width: var(--icon-size-sm);
+    height: var(--icon-size-sm);
+}
+
+/* Agricultural Animations */
+@keyframes grow {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes harvest {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-4px) rotate(2deg); }
+}
+
+@keyframes weather {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(2px); }
+    75% { transform: translateX(-2px); }
+}
+
+.animate-grow {
+    animation: grow 0.6s ease-out;
+}
+
+.animate-harvest {
+    animation: harvest 3s ease-in-out infinite;
+}
+
+.animate-weather {
+    animation: weather 4s ease-in-out infinite;
+}
+
+/* Agricultural Responsive Design */
+@media (max-width: 768px) {
+    .data-display {
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+    }
+    
+    .hero-agri {
+        padding: var(--space-2xl) 0;
+    }
+    
+    .hero-agri-title {
+        font-size: 2.5rem;
+    }
+    
+    .hero-agri-subtitle {
+        font-size: var(--font-size-lg);
+    }
+    
+    .btn-agri {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .btn-agri + .btn-agri {
+        margin-top: var(--space-sm);
+    }
+    
+    .navbar-agri .navbar-nav {
+        padding: var(--space-md) 0;
+    }
+    
+    .navbar-agri .nav-link {
+        padding: var(--space-sm) 0;
+        font-size: var(--font-size-base);
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-agri-title {
+        font-size: 2rem;
+    }
+    
+    .data-value {
+        font-size: 2rem;
+    }
+    
+    .card-agri {
+        margin: 0 var(--space-sm);
+    }
+    
+    .form-agri {
+        padding: var(--space-lg);
+        margin: 0 var(--space-sm);
+    }
+}
+
+/* Agricultural Utility Classes */
+.bg-field {
+    background: var(--bg-field);
+}
+
+.bg-earth {
+    background: var(--bg-earth);
+}
+
+.text-agri {
+    color: var(--agri-primary);
+}
+
+.border-agri {
+    border-color: var(--agri-tertiary);
+}
+
+.shadow-agri {
+    box-shadow: var(--shadow-agri);
+}
+
+.rounded-agri {
+    border-radius: var(--radius-xl);
+}
+
+/* Focus and Accessibility */
+.agricultural-focus:focus {
+    outline: 2px solid var(--agri-primary);
+    outline-offset: 2px;
+}
+
+/* Print Styles for Agricultural Data */
+@media print {
+    .hero-agri {
+        background: var(--bg-secondary) !important;
+        color: var(--text-primary) !important;
+    }
+    
+    .data-card {
+        border: 2px solid var(--text-primary);
+        background: var(--bg-secondary) !important;
+    }
+    
+    .btn-agri {
+        display: none;
+    }
+}
+
+/* Sensor Chart Styles - Fixed Heights */
+.sensor-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    height: 320px; /* Fixed height for sensor cards */
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.sensor-card:hover {
+    border-color: var(--agri-tertiary);
+    box-shadow: var(--shadow-soft);
+}
+
+.sensor-header {
+    flex-shrink: 0;
+    margin-bottom: var(--space-md);
+}
+
+.sensor-value {
+    font-family: var(--font-data);
+    font-size: var(--data-large);
+    font-weight: 700;
+    color: var(--agri-primary);
+    margin-bottom: var(--space-sm);
+    line-height: 1;
+}
+
+.sensor-unit {
+    font-size: var(--data-small);
+    color: var(--text-secondary);
+    margin-left: var(--space-xs);
+}
+
+.sensor-status {
+    margin-bottom: var(--space-sm);
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.status-indicator.status-optimal {
+    background-color: var(--status-optimal);
+}
+
+.status-indicator.status-warning {
+    background-color: var(--status-warning);
+}
+
+.status-indicator.status-critical {
+    background-color: var(--status-critical);
+}
+
+.status-indicator.status-inactive {
+    background-color: var(--status-inactive);
+}
+
+.sensor-trend {
+    margin-bottom: var(--space-md);
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+.sensor-trend .trend-up {
+    color: var(--status-optimal);
+}
+
+.sensor-trend .trend-down {
+    color: var(--status-warning);
+}
+
+.sensor-trend .trend-neutral {
+    color: var(--text-light);
+}
+
+.sensor-chart {
+    flex: 1;
+    min-height: 80px !important; /* Fixed minimum height for charts */
+    max-height: 120px !important; /* Fixed maximum height for charts */
+    height: 100px !important; /* Static height constraint */
+    position: relative;
+}
+
+/* Ensure Chart.js respects height constraints */
+.sensor-chart canvas {
+    max-height: 120px !important;
+    height: 100px !important;
+}
+
+/* Responsive adjustments for sensor cards */
+@media (max-width: 768px) {
+    .sensor-card {
+        height: 280px; /* Slightly smaller on mobile */
+    }
+    
+    .sensor-chart {
+        max-height: 100px !important;
+        height: 80px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .sensor-card {
+        height: 260px; /* Even smaller on very small screens */
+    }
+    
+    .sensor-chart {
+        max-height: 90px !important;
+        height: 70px !important;
+    }
+}
+
+/* AI Insights Panel */
+.ai-insights-panel {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--border-light);
+}
+
+.recommendation-item {
+    padding: var(--space-md) 0;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.recommendation-item:last-child {
+    border-bottom: none;
+}
+
+.recommendation-icon {
+    flex-shrink: 0;
+}
+
+/* Quick Actions Panel */
+.quick-actions .btn-agri {
+    width: 100%;
+    justify-content: flex-start;
+    text-align: left;
+    padding: var(--space-md) var(--space-lg);
+    margin-bottom: var(--space-sm);
+}
+
+.quick-actions .btn-agri:last-child {
+    margin-bottom: 0;
+}
+
+/* Feature Cards */
+.feature-card {
+    position: relative;
+    border: 1px solid var(--border-light);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-medium);
+    border-color: var(--agri-tertiary);
+}
+
+.feature-bg-pattern {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100px;
+    height: 100px;
+    background: var(--gradient-field);
+    opacity: 0.1;
+    border-radius: 0 var(--radius-xl) 0 100%;
+}
+
+.feature-icon-container {
+    text-align: center;
+    margin-bottom: var(--space-lg);
+}
+
+.feature-preview {
+    background: var(--bg-primary);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    border: 1px solid var(--border-light);
+}
+
+.mini-chart-container {
+    height: 100px;
+    position: relative;
+}
+
+.sensor-status-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+    background: var(--bg-primary);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    border: 1px solid var(--border-light);
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: var(--font-size-sm);
+}
+
+.community-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+    background: var(--bg-primary);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    border: 1px solid var(--border-light);
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-number {
+    font-family: var(--font-data);
+    font-size: var(--data-medium);
+    font-weight: 700;
+    color: var(--agri-primary);
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+    margin-top: var(--space-xs);
+}
+
+/* Tool Cards */
+.tool-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.tool-card:hover {
+    border-color: var(--agri-tertiary);
+    box-shadow: var(--shadow-soft);
+}
+
+.tool-icon {
+    flex-shrink: 0;
+}
+
+.tool-status {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: var(--font-size-sm);
+    margin-top: var(--space-sm);
+}
+
+/* Dashboard Preview */
+.interactive-dashboard {
+    border: 1px solid var(--border-light);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+}
+
+.dashboard-preview {
+    background: var(--bg-primary);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    border: 1px solid var(--border-light);
+    margin-bottom: var(--space-lg);
+}
+
+.metrics-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+}
+
+.metric-col {
+    text-align: center;
+}
+
+.metric-value {
+    font-family: var(--font-data);
+    font-size: var(--data-medium);
+    font-weight: 700;
+    color: var(--agri-primary);
+    line-height: 1;
+}
+
+.metric-label {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+    margin-top: var(--space-xs);
+}
+
+/* Success Story Cards */
+.success-story-card {
+    border: 1px solid var(--border-light);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+    transition: all 0.3s ease;
+    overflow: hidden;
+    position: relative;
+}
+
+.success-story-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-medium);
+    border-color: var(--agri-tertiary);
+}
+
+.success-pattern-bg {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 80px;
+    height: 80px;
+    background: var(--gradient-growth);
+    opacity: 0.05;
+    border-radius: 0 var(--radius-xl) 0 80px;
+}
+
+.user-avatar {
+    flex-shrink: 0;
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.achievement-badge {
+    display: inline-flex;
+    align-items: center;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: var(--space-xs) var(--space-sm);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.results-metrics {
+    background: var(--bg-primary);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    border: 1px solid var(--border-light);
+    margin-top: var(--space-md);
+}
+
+.metric-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-xs);
+    font-size: var(--font-size-sm);
+}
+
+.metric-row:last-child {
+    margin-bottom: 0;
+}
+
+.metric-label {
+    color: var(--text-secondary);
+}
+
+.metric-value {
+    font-weight: 600;
+}
+
+/* Weather Widget */
+.weather-widget {
+    display: inline-block;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: var(--space-lg);
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+}
+
+.mouse {
+    width: 20px;
+    height: 30px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 10px;
+    position: relative;
+    margin: 0 auto var(--space-sm);
+}
+
+.wheel {
+    width: 2px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 1px;
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: scroll 2s infinite;
+}
+
+@keyframes scroll {
+    0% { transform: translateX(-50%) translateY(0); opacity: 1; }
+    100% { transform: translateX(-50%) translateY(8px); opacity: 0; }
+}
+
+/* Hero Parallax Backgrounds */
+.hero-parallax-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+    background-size: 100px 100px;
+}
+
+.hero-cta-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.1) 100%);
+}
+
+/* Stats Counter */
+.stats-counter .stat-item {
+    text-align: center;
+    padding: var(--space-md) 0;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: var(--space-xs);
+}
+
+/* Modal Enhancements */
+.modal-content {
+    border: none;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-strong);
+}
+
+.modal-header {
+    background: var(--gradient-field);
+    border-bottom: 1px solid var(--border-light);
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+
+.modal-body {
+    padding: var(--space-xl);
+}
+
+/* Button Loading States */
+.btn-agri.loading {
+    position: relative;
+    color: transparent;
+}
+
+.btn-agri.loading::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    top: 50%;
+    left: 50%;
+    margin-left: -8px;
+    margin-top: -8px;
+    border: 2px solid transparent;
+    border-top-color: currentColor;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.btn-clicked {
+    transform: scale(0.98);
+}
+
+/* Keyboard Navigation */
+.keyboard-navigation *:focus {
+    outline: 2px solid var(--agri-primary);
+    outline-offset: 2px;
+/* Navbar Brand Separation Fix */
+.navbar {
+    position: relative;
+    z-index: 1020;
+}
+
+.navbar-brand {
+    flex-shrink: 0;
+    margin-right: 2rem;
+    min-width: 160px;
+    white-space: nowrap;
+    position: relative;
+    z-index: 1030;
+}
+
+.navbar-brand .brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--agri-primary, #2d6a4f);
+    transition: all 0.3s ease;
+}
+
+.navbar-brand .brand-logo:hover {
+    transform: scale(1.05);
+}
+
+.navbar-brand .brand-icon {
+    font-size: 1.8rem;
+    color: var(--agri-primary, #2d6a4f);
+    transition: all 0.3s ease;
+}
+
+.navbar-brand .brand-name {
+    color: var(--text-primary, #1a1a1a);
+    letter-spacing: 0.5px;
+}
+
+.navbar-brand:hover .brand-icon {
+    transform: rotate(15deg);
+}
+
+/* Navigation collapse positioning */
+.navbar-collapse {
+    flex-grow: 0;
+    margin-left: auto;
+}
+
+.navbar-nav {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Responsive fixes for mobile */
+@media (max-width: 991.98px) {
+    .navbar-brand {
+        margin-right: 1rem;
+        min-width: 120px;
+    }
+    
+    .navbar-collapse {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg-secondary, #ffffff);
+        border-top: 1px solid var(--border-light, #e9ecef);
+        box-shadow: var(--shadow-medium, 0 4px 16px rgba(0, 0, 0, 0.1));
+        z-index: 1020;
+    }
+    
+    .navbar-nav {
+        flex-direction: column;
+        align-items: stretch;
+        padding: var(--space-md, 1rem) 0;
+        gap: 0;
+    }
+    
+    .navbar-nav .nav-link {
+        padding: var(--space-sm, 0.5rem) var(--space-lg, 1.5rem);
+        border-radius: 0;
+        width: 100%;
+        text-align: left;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar-brand .brand-name {
+        display: none;
+    }
+    
+    .navbar-brand {
+        min-width: 60px;
+        margin-right: 0.5rem;
+    }
+    
+    .navbar-brand .brand-icon {
+        font-size: 1.5rem;
+    }
+}
+
+/* Ensure navbar container has proper structure */
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.container > .navbar-brand {
+    margin-right: auto;
+}
+
+.container > .navbar-toggler {
+    margin-left: auto;
+}
+}

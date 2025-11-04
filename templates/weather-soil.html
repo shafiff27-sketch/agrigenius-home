@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriGenius - Weather & Soil Analytics</title>
+    <meta name="description" content="Advanced weather monitoring and soil analytics with interactive data visualization, forecasting, and real-time insights for precision agriculture.">
+    <meta name="theme-color" content="#2c5aa0">
+
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js" as="script">
+    <link rel="preload" href="https://unpkg.com/aos@2.3.1/dist/aos.css" as="style">
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" as="style">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Chart.js for Data Visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+    
+    <!-- Leaflet for Maps -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Agricultural Theme -->
+    <link href="{{ url_for('static', filename='css/agricultural-theme.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="{{ url_for('static', filename='images/sprout.png') }}" type="image/png">
+    
+    <!-- Schema.org structured data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "AgriGenius Weather & Soil Analytics",
+        "description": "Advanced weather monitoring and soil analytics for precision agriculture",
+        "provider": {
+            "@type": "Organization",
+            "name": "AgriGenius",
+            "url": "https://agrigenius.com"
+        }
+    }
+    </script>
+
+    <style>
+        /* Weather & Soil Analytics Styles */
+        :root {
+            --weather-primary: #2c5aa0;
+            --weather-secondary: #4a90e2;
+            --weather-accent: #87ceeb;
+            --soil-primary: #8b4513;
+            --soil-secondary: #a0522d;
+            --soil-accent: #daa520;
+            --weather-bg: #f0f8ff;
+            --soil-bg: #f5f5dc;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .weather-header {
+            background: linear-gradient(135deg, var(--weather-primary) 0%, var(--weather-secondary) 100%);
+            color: white;
+            padding: 3rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .weather-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3Ccircle cx='10' cy='10' r='1'/%3E%3Ccircle cx='50' cy='10' r='1'/%3E%3Ccircle cx='10' cy='50' r='1'/%3E%3Ccircle cx='50' cy='50' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+            opacity: 0.3;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .current-weather-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            color: #333;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            z-index: 1;
+        }
+
+        .weather-metric {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .weather-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .weather-label {
+            color: #666;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .soil-health-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .soil-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-left: 4px solid var(--soil-accent);
+        }
+
+        .soil-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .soil-card.excellent {
+            border-left-color: #28a745;
+        }
+
+        .soil-card.good {
+            border-left-color: #17a2b8;
+        }
+
+        .soil-card.warning {
+            border-left-color: #ffc107;
+        }
+
+        .soil-card.critical {
+            border-left-color: #dc3545;
+        }
+
+        .analytics-panel {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 400px;
+            width: 100%;
+        }
+
+        .map-container {
+            height: 500px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .prediction-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .alert-card {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+            border-radius: var(--border-radius);
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .recommendation-card {
+            background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+            color: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 0.5rem;
+        }
+
+        .status-excellent {
+            background-color: #28a745;
+            animation: pulse-green 2s infinite;
+        }
+
+        .status-good {
+            background-color: #17a2b8;
+        }
+
+        .status-warning {
+            background-color: #ffc107;
+            animation: pulse-yellow 2s infinite;
+        }
+
+        .status-critical {
+            background-color: #dc3545;
+            animation: pulse-red 2s infinite;
+        }
+
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(40, 167, 69, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0); }
+        }
+
+        @keyframes pulse-yellow {
+            0% { box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 193, 7, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 193, 7, 0); }
+        }
+
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(220, 53, 69, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); }
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--weather-primary);
+            background: transparent;
+            color: var(--weather-primary);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .filter-tab.active,
+        .filter-tab:hover {
+            background: var(--weather-primary);
+            color: white;
+        }
+
+        .data-table {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .data-table th {
+            background: var(--weather-primary);
+            color: white;
+            padding: 1rem;
+            font-weight: 600;
+        }
+
+        .data-table td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .data-table tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .export-btn {
+            background: var(--weather-secondary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-right: 0.5rem;
+        }
+
+        .export-btn:hover {
+            background: var(--weather-primary);
+            transform: translateY(-2px);
+        }
+
+        .realtime-indicator {
+            position: relative;
+        }
+
+        .realtime-indicator::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            width: 8px;
+            height: 8px;
+            background: #28a745;
+            border-radius: 50%;
+            animation: pulse-green 2s infinite;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .soil-health-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-tabs {
+                justify-content: center;
+            }
+        }
+
+        /* Loading animations */
+        .data-loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid var(--weather-primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Accessibility improvements */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .focusable:focus {
+            outline: 2px solid var(--weather-primary);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="sr-only focusable">Skip to main content</a>
+    
+    {% include 'navbar.html' %}
+
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="weather-header position-relative">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-8">
+                        <h1 class="hero-title" data-aos="fade-up">
+                            <i class="fas fa-cloud-sun me-3"></i>
+                            Weather & Soil Analytics
+                        </h1>
+                        <p class="lead" data-aos="fade-up" data-aos-delay="200">
+                            Real-time weather monitoring, soil health analysis, and predictive insights for optimal farming decisions
+                        </p>
+                    </div>
+                    <div class="col-lg-4" data-aos="fade-left">
+                        <div class="current-weather-card">
+                            <div class="text-center mb-3">
+                                <i class="fas fa-cloud-sun fa-3x text-warning mb-2"></i>
+                                <h3 class="mb-0">22°C</h3>
+                                <p class="text-muted mb-0">Partly Cloudy</p>
+                            </div>
+                            <div class="row text-center">
+                                <div class="col-4">
+                                    <div class="weather-metric">
+                                        <div class="weather-value">68%</div>
+                                        <div class="weather-label">Humidity</div>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="weather-metric">
+                                        <div class="weather-value">15 km/h</div>
+                                        <div class="weather-label">Wind</div>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="weather-metric">
+                                        <div class="weather-value">1013</div>
+                                        <div class="weather-label">Pressure</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-center mt-2">
+                                <small class="text-muted">
+                                    <i class="fas fa-map-marker-alt me-1"></i>
+                                    Local Area • <span class="realtime-indicator">Live</span>
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Metrics Dashboard -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <div class="row g-4" data-aos="fade-up">
+                    <div class="col-lg-3 col-md-6">
+                        <div class="text-center">
+                            <h3 class="text-primary mb-2" id="avgTemperature">24.2°C</h3>
+                            <p class="text-muted mb-0">Average Temperature</p>
+                            <small class="text-success">
+                                <i class="fas fa-arrow-up me-1"></i>+2.1°C vs yesterday
+                            </small>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="text-center">
+                            <h3 class="text-info mb-2" id="soilHealthScore">78</h3>
+                            <p class="text-muted mb-0">Soil Health Score</p>
+                            <small class="text-success">
+                                <i class="fas fa-arrow-up me-1"></i>+5 points this week
+                            </small>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="text-center">
+                            <h3 class="text-warning mb-2" id="rainfallPrediction">45mm</h3>
+                            <p class="text-muted mb-0">Rainfall Prediction</p>
+                            <small class="text-info">
+                                <i class="fas fa-calendar me-1"></i>Next 7 days
+                            </small>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="text-center">
+                            <h3 class="text-success mb-2" id="irrigationNeed">Low</h3>
+                            <p class="text-muted mb-0">Irrigation Need</p>
+                            <small class="text-muted">
+                                <i class="fas fa-tint me-1"></i>Based on soil moisture
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Soil Health Overview -->
+        <section class="py-5">
+            <div class="container">
+                <div class="text-center mb-5" data-aos="fade-up">
+                    <h2 class="display-6 agricultural-heading">Soil Health Monitor</h2>
+                    <p class="agricultural-text lead">Real-time soil analysis and health indicators</p>
+                </div>
+
+                <div class="soil-health-grid" data-aos="fade-up" data-aos-delay="200">
+                    <div class="soil-card excellent">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5>
+                                <i class="fas fa-thermometer-half me-2"></i>
+                                Soil Temperature
+                            </h5>
+                            <span class="status-indicator status-excellent"></span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="h4 mb-0" id="soilTemp">18.5°C</div>
+                                <small class="text-muted">Optimal range: 15-22°C</small>
+                            </div>
+                            <i class="fas fa-seedling fa-2x text-success"></i>
+                        </div>
+                        <div class="mt-3">
+                            <div class="progress">
+                                <div class="progress-bar bg-success" style="width: 85%"></div>
+                            </div>
+                            <small class="text-muted">85% optimal</small>
+                        </div>
+                    </div>
+
+                    <div class="soil-card good">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5>
+                                <i class="fas fa-tint me-2"></i>
+                                Soil Moisture
+                            </h5>
+                            <span class="status-indicator status-good"></span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="h4 mb-0" id="soilMoisture">62%</div>
+                                <small class="text-muted">Target: 60-70%</small>
+                            </div>
+                            <i class="fas fa-tint fa-2x text-info"></i>
+                        </div>
+                        <div class="mt-3">
+                            <div class="progress">
+                                <div class="progress-bar bg-info" style="width: 78%"></div>
+                            </div>
+                            <small class="text-muted">78% optimal</small>
+                        </div>
+                    </div>
+
+                    <div class="soil-card warning">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5>
+                                <i class="fas fa-flask me-2"></i>
+                                pH Level
+                            </h5>
+                            <span class="status-indicator status-warning"></span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="h4 mb-0" id="phLevel">6.2</div>
+                                <small class="text-muted">Optimal: 6.0-7.0</small>
+                            </div>
+                            <i class="fas fa-flask fa-2x text-warning"></i>
+                        </div>
+                        <div class="mt-3">
+                            <div class="progress">
+                                <div class="progress-bar bg-warning" style="width: 68%"></div>
+                            </div>
+                            <small class="text-muted">68% optimal</small>
+                        </div>
+                    </div>
+
+                    <div class="soil-card excellent">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5>
+                                <i class="fas fa-leaf me-2"></i>
+                                Nitrogen (N)
+                            </h5>
+                            <span class="status-indicator status-excellent"></span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="h4 mb-0" id="nitrogen">45 ppm</div>
+                                <small class="text-muted">Sufficient: 40-60 ppm</small>
+                            </div>
+                            <i class="fas fa-leaf fa-2x text-success"></i>
+                        </div>
+                        <div class="mt-3">
+                            <div class="progress">
+                                <div class="progress-bar bg-success" style="width: 90%"></div>
+                            </div>
+                            <small class="text-muted">90% optimal</small>
+                        </div>
+                    </div>
+
+                    <div class="soil-card good">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5>
+                                <i class="fas fa-seedling me-2"></i>
+                                Phosphorus (P)
+                            </h5>
+                            <span class="status-indicator status-good"></span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="h4 mb-0" id="phosphorus">32 ppm</div>
+                                <small class="text-muted">Good: 25-40 ppm</small>
+                            </div>
+                            <i class="fas fa-seedling fa-2x text-info"></i>
+                        </div>
+                        <div class="mt-3">
+                            <div class="progress">
+                                <div class="progress-bar bg-info" style="width: 75%"></div>
+                            </div>
+                            <small class="text-muted">75% optimal</small>
+                        </div>
+                    </div>
+
+                    <div class="soil-card excellent">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5>
+                                <i class="fas fa-atom me-2"></i>
+                                Potassium (K)
+                            </h5>
+                            <span class="status-indicator status-excellent"></span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="h4 mb-0" id="potassium">125 ppm</div>
+                                <small class="text-muted">Excellent: 100-150 ppm</small>
+                            </div>
+                            <i class="fas fa-atom fa-2x text-success"></i>
+                        </div>
+                        <div class="mt-3">
+                            <div class="progress">
+                                <div class="progress-bar bg-success" style="width: 88%"></div>
+                            </div>
+                            <small class="text-muted">88% optimal</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics & Charts Section -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <div class="text-center mb-5" data-aos="fade-up">
+                    <h2 class="display-6 agricultural-heading">Data Analytics & Trends</h2>
+                    <p class="agricultural-text lead">Interactive visualizations and predictive analytics</p>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="filter-tabs" data-aos="fade-up" data-aos-delay="200">
+                    <button class="filter-tab active" data-filter="weather">Weather Trends</button>
+                    <button class="filter-tab" data-filter="soil">Soil Analysis</button>
+                    <button class="filter-tab" data-filter="predictions">Predictions</button>
+                    <button class="filter-tab" data-filter="comparative">Comparative Analysis</button>
+                </div>
+
+                <!-- Weather Trends Chart -->
+                <div class="analytics-panel" data-aos="fade-up" data-aos-delay="300">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5>
+                            <i class="fas fa-chart-line me-2 text-primary"></i>
+                            Weather & Soil Trends (Last 30 Days)
+                        </h5>
+                        <div>
+                            <button class="export-btn" onclick="exportData('trends')">
+                                <i class="fas fa-download me-1"></i>Export
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="trendsChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Heatmap Section -->
+                <div class="row g-4 mt-2">
+                    <div class="col-lg-6" data-aos="fade-right">
+                        <div class="analytics-panel">
+                            <h5 class="mb-3">
+                                <i class="fas fa-fire me-2 text-danger"></i>
+                                Soil Moisture Heatmap
+                            </h5>
+                            <div class="chart-container" style="height: 300px;">
+                                <canvas id="moistureHeatmap"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6" data-aos="fade-left">
+                        <div class="analytics-panel">
+                            <h5 class="mb-3">
+                                <i class="fas fa-thermometer-full me-2 text-warning"></i>
+                                Temperature Distribution
+                            </h5>
+                            <div class="chart-container" style="height: 300px;">
+                                <canvas id="temperatureChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Charts -->
+                <div class="row g-4 mt-2">
+                    <div class="col-lg-8" data-aos="fade-up">
+                        <div class="analytics-panel">
+                            <h5 class="mb-3">
+                                <i class="fas fa-rainbow me-2 text-info"></i>
+                                Precipitation & Weather Patterns
+                            </h5>
+                            <div class="chart-container" style="height: 350px;">
+                                <canvas id="weatherPatternsChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                        <div class="analytics-panel">
+                            <h5 class="mb-3">
+                                <i class="fas fa-compass me-2 text-success"></i>
+                                Wind Direction
+                            </h5>
+                            <div class="chart-container" style="height: 350px;">
+                                <canvas id="windDirectionChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Map Section -->
+        <section class="py-5">
+            <div class="container">
+                <div class="text-center mb-5" data-aos="fade-up">
+                    <h2 class="display-6 agricultural-heading">Field Mapping & Monitoring</h2>
+                    <p class="agricultural-text lead">Interactive soil health and weather monitoring across your fields</p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-8" data-aos="fade-right">
+                        <div class="analytics-panel">
+                            <h5 class="mb-3">
+                                <i class="fas fa-map-marked-alt me-2 text-primary"></i>
+                                Farm Field Monitor
+                            </h5>
+                            <div class="map-container" id="fieldMap"></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4" data-aos="fade-left">
+                        <div class="analytics-panel">
+                            <h5 class="mb-3">
+                                <i class="fas fa-info-circle me-2 text-info"></i>
+                                Field Information
+                            </h5>
+                            <div id="fieldInfo">
+                                <div class="text-center py-4">
+                                    <i class="fas fa-mouse-pointer fa-2x text-muted mb-3"></i>
+                                    <p class="text-muted">Click on the map to view field details</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="analytics-panel mt-3">
+                            <h6 class="mb-3">
+                                <i class="fas fa-layer-group me-2 text-success"></i>
+                                Map Layers
+                            </h6>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="soilMoistureLayer" checked>
+                                <label class="form-check-label" for="soilMoistureLayer">
+                                    Soil Moisture
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="temperatureLayer" checked>
+                                <label class="form-check-label" for="temperatureLayer">
+                                    Temperature
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="phLevelLayer">
+                                <label class="form-check-label" for="phLevelLayer">
+                                    pH Levels
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="nutrientsLayer">
+                                <label class="form-check-label" for="nutrientsLayer">
+                                    Nutrient Distribution
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Predictions & Recommendations -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <div class="text-center mb-5" data-aos="fade-up">
+                    <h2 class="display-6 agricultural-heading">AI-Powered Predictions</h2>
+                    <p class="agricultural-text lead">Machine learning insights and recommendations</p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-8" data-aos="fade-right">
+                        <div class="prediction-card">
+                            <h5 class="mb-3">
+                                <i class="fas fa-brain me-2"></i>
+                                Weather Forecast (Next 7 Days)
+                            </h5>
+                            <div class="row g-3">
+                                <div class="col-md-3">
+                                    <div class="text-center">
+                                        <div class="h6 mb-1">Today</div>
+                                        <i class="fas fa-sun fa-2x text-warning mb-2"></i>
+                                        <div class="fw-bold">22°C</div>
+                                        <small>Partly Cloudy</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="text-center">
+                                        <div class="h6 mb-1">Tomorrow</div>
+                                        <i class="fas fa-cloud-rain fa-2x text-info mb-2"></i>
+                                        <div class="fw-bold">18°C</div>
+                                        <small>Light Rain</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="text-center">
+                                        <div class="h6 mb-1">Day 3</div>
+                                        <i class="fas fa-cloud fa-2x text-secondary mb-2"></i>
+                                        <div class="fw-bold">20°C</div>
+                                        <small>Overcast</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="text-center">
+                                        <div class="h6 mb-1">Day 4-7</div>
+                                        <i class="fas fa-sun fa-2x text-warning mb-2"></i>
+                                        <div class="fw-bold">24°C</div>
+                                        <small>Clear Skies</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert-card">
+                            <h5 class="mb-3">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                Active Alerts
+                            </h5>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-center">
+                                        <span class="status-indicator status-warning me-2"></span>
+                                        <div>
+                                            <div class="fw-bold">Frost Warning</div>
+                                            <small>Temperature drop expected tonight</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-center">
+                                        <span class="status-indicator status-good me-2"></span>
+                                        <div>
+                                            <div class="fw-bold">Optimal Conditions</div>
+                                            <small>Perfect for field work tomorrow</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="recommendation-card">
+                            <h5 class="mb-3">
+                                <i class="fas fa-lightbulb me-2"></i>
+                                Smart Recommendations
+                            </h5>
+                            <div class="mb-3">
+                                <strong>Irrigation Schedule:</strong>
+                                <p class="mb-1">Reduce irrigation by 30% due to expected rainfall. Next irrigation recommended: Day 4.</p>
+                            </div>
+                            <div class="mb-3">
+                                <strong>Field Work Window:</strong>
+                                <p class="mb-1">Optimal conditions for harvesting on Days 4-5. Avoid Days 2-3 due to rain.</p>
+                            </div>
+                            <div class="mb-0">
+                                <strong>Soil Amendment:</strong>
+                                <p class="mb-1">Consider lime application to raise pH from 6.2 to 6.5 for optimal corn growth.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4" data-aos="fade-left">
+                        <div class="analytics-panel">
+                            <h5 class="mb-3">
+                                <i class="fas fa-chart-pie me-2 text-primary"></i>
+                                Prediction Accuracy
+                            </h5>
+                            <div class="chart-container" style="height: 300px;">
+                                <canvas id="accuracyChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="analytics-panel mt-3">
+                            <h5 class="mb-3">
+                                <i class="fas fa-history me-2 text-info"></i>
+                                Recent Changes
+                            </h5>
+                            <div class="timeline">
+                                <div class="timeline-item mb-3">
+                                    <div class="d-flex">
+                                        <div class="timeline-marker bg-success rounded-circle me-3" style="width: 12px; height: 12px; margin-top: 6px;"></div>
+                                        <div>
+                                            <small class="text-muted">2 hours ago</small>
+                                            <div class="fw-bold">Soil moisture increased by 3%</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="timeline-item mb-3">
+                                    <div class="d-flex">
+                                        <div class="timeline-marker bg-info rounded-circle me-3" style="width: 12px; height: 12px; margin-top: 6px;"></div>
+                                        <div>
+                                            <small class="text-muted">4 hours ago</small>
+                                            <div class="fw-bold">Temperature dropped to optimal range</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="d-flex">
+                                        <div class="timeline-marker bg-warning rounded-circle me-3" style="width: 12px; height: 12px; margin-top: 6px;"></div>
+                                        <div>
+                                            <small class="text-muted">6 hours ago</small>
+                                            <div class="fw-bold">pH level slightly acidic</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Export & Reports -->
+        <section class="py-5">
+            <div class="container">
+                <div class="text-center mb-5" data-aos="fade-up">
+                    <h2 class="display-6 agricultural-heading">Data Export & Reports</h2>
+                    <p class="agricultural-text lead">Export your data and generate comprehensive reports</p>
+                </div>
+
+                <div class="data-table" data-aos="fade-up" data-aos-delay="200">
+                    <div class="d-flex justify-content-between align-items-center p-3 border-bottom">
+                        <h5 class="mb-0">
+                            <i class="fas fa-database me-2 text-primary"></i>
+                            Historical Data (Last 30 Days)
+                        </h5>
+                        <div>
+                            <button class="export-btn" onclick="exportData('csv')">
+                                <i class="fas fa-file-csv me-1"></i>CSV
+                            </button>
+                            <button class="export-btn" onclick="exportData('excel')">
+                                <i class="fas fa-file-excel me-1"></i>Excel
+                            </button>
+                            <button class="export-btn" onclick="exportData('pdf')">
+                                <i class="fas fa-file-pdf me-1"></i>PDF Report
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Temperature</th>
+                                    <th>Humidity</th>
+                                    <th>Soil Moisture</th>
+                                    <th>pH Level</th>
+                                    <th>Rainfall</th>
+                                    <th>Wind Speed</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dataTableBody">
+                                <!-- Data will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Enhanced Footer -->
+    <footer class="bg-primary text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="fas fa-cloud-sun me-2" style="font-size: 1.5rem;"></i>
+                        <h4 class="mb-0">AgriGenius</h4>
+                    </div>
+                    <p class="text-white-50">
+                        Advanced weather monitoring and soil analytics for precision agriculture and smarter farming decisions.
+                    </p>
+                </div>
+                
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="mb-3">Weather Data</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="/weather" class="text-white-50 text-decoration-none footer-link">Weather Station</a></li>
+                        <li><a href="/forecasts" class="text-white-50 text-decoration-none footer-link">Forecasts</a></li>
+                        <li><a href="/historical" class="text-white-50 text-decoration-none footer-link">Historical Data</a></li>
+                        <li><a href="/alerts" class="text-white-50 text-decoration-none footer-link">Weather Alerts</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="mb-3">Soil Analytics</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="/soil-health" class="text-white-50 text-decoration-none footer-link">Soil Health</a></li>
+                        <li><a href="/soil-mapping" class="text-white-50 text-decoration-none footer-link">Field Mapping</a></li>
+                        <li><a href="/nutrients" class="text-white-50 text-decoration-none footer-link">Nutrient Analysis</a></li>
+                        <li><a href="/soil-reports" class="text-white-50 text-decoration-none footer-link">Soil Reports</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="mb-3">Tools</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="/weather-station" class="text-white-50 text-decoration-none footer-link">Weather Station</a></li>
+                        <li><a href="/irrigation-planner" class="text-white-50 text-decoration-none footer-link">Irrigation Planner</a></li>
+                        <li><a href="/yield-predictor" class="text-white-50 text-decoration-none footer-link">Yield Predictor</a></li>
+                        <li><a href="/data-export" class="text-white-50 text-decoration-none footer-link">Data Export</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="mb-3">Support</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="/weather-help" class="text-white-50 text-decoration-none footer-link">Weather Help</a></li>
+                        <li><a href="/soil-guide" class="text-white-50 text-decoration-none footer-link">Soil Guide</a></li>
+                        <li><a href="/api-docs" class="text-white-50 text-decoration-none footer-link">API Documentation</a></li>
+                        <li><a href="/data-sources" class="text-white-50 text-decoration-none footer-link">Data Sources</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <hr class="my-4 border-white-25">
+            
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="text-white-50 mb-0">&copy; 2024 AgriGenius Weather & Soil Analytics. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <small class="text-white-50">
+                        Data Sources: NOAA • OpenWeatherMap • Local Sensors
+                    </small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            easing: 'ease-in-out',
+            once: true,
+            offset: 50
+        });
+
+        // Weather & Soil Analytics Manager
+        class WeatherSoilAnalytics {
+            constructor() {
+                this.charts = {};
+                this.map = null;
+                this.markers = [];
+                this.data = this.generateSampleData();
+                this.initializeCharts();
+                this.initializeMap();
+                this.populateDataTable();
+                this.setupEventListeners();
+                this.startRealTimeUpdates();
+            }
+
+            generateSampleData() {
+                const data = [];
+                const now = new Date();
+                
+                for (let i = 29; i >= 0; i--) {
+                    const date = new Date(now);
+                    date.setDate(date.getDate() - i);
+                    
+                    data.push({
+                        date: date.toISOString().split('T')[0],
+                        temperature: 20 + Math.random() * 10,
+                        humidity: 60 + Math.random() * 30,
+                        soilMoisture: 45 + Math.random() * 30,
+                        phLevel: 6.0 + Math.random() * 1.5,
+                        rainfall: Math.random() * 20,
+                        windSpeed: 5 + Math.random() * 15,
+                        soilTemp: 15 + Math.random() * 8
+                    });
+                }
+                
+                return data;
+            }
+
+            initializeCharts() {
+                // Trends Chart
+                const trendsCtx = document.getElementById('trendsChart').getContext('2d');
+                this.charts.trends = new Chart(trendsCtx, {
+                    type: 'line',
+                    data: {
+                        labels: this.data.map(d => d.date),
+                        datasets: [
+                            {
+                                label: 'Temperature (°C)',
+                                data: this.data.map(d => d.temperature),
+                                borderColor: '#ff6b6b',
+                                backgroundColor: 'rgba(255, 107, 107, 0.1)',
+                                tension: 0.4,
+                                fill: true,
+                                yAxisID: 'y'
+                            },
+                            {
+                                label: 'Soil Moisture (%)',
+                                data: this.data.map(d => d.soilMoisture),
+                                borderColor: '#4ecdc4',
+                                backgroundColor: 'rgba(78, 205, 196, 0.1)',
+                                tension: 0.4,
+                                fill: true,
+                                yAxisID: 'y1'
+                            },
+                            {
+                                label: 'Humidity (%)',
+                                data: this.data.map(d => d.humidity),
+                                borderColor: '#45b7d1',
+                                backgroundColor: 'rgba(69, 183, 209, 0.1)',
+                                tension: 0.4,
+                                fill: true,
+                                yAxisID: 'y1'
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: {
+                            mode: 'index',
+                            intersect: false,
+                        },
+                        plugins: {
+                            legend: {
+                                position: 'top'
+                            }
+                        },
+                        scales: {
+                            x: {
+                                display: true,
+                                title: {
+                                    display: true,
+                                    text: 'Date'
+                                }
+                            },
+                            y: {
+                                type: 'linear',
+                                display: true,
+                                position: 'left',
+                                title: {
+                                    display: true,
+                                    text: 'Temperature (°C)'
+                                }
+                            },
+                            y1: {
+                                type: 'linear',
+                                display: true,
+                                position: 'right',
+                                title: {
+                                    display: true,
+                                    text: 'Humidity & Soil Moisture (%)'
+                                },
+                                grid: {
+                                    drawOnChartArea: false,
+                                }
+                            }
+                        }
+                    }
+                });
+
+                // Moisture Heatmap (using scatter chart to simulate heatmap)
+                const moistureCtx = document.getElementById('moistureHeatmap').getContext('2d');
+                this.charts.moistureHeatmap = new Chart(moistureCtx, {
+                    type: 'scatter',
+                    data: {
+                        datasets: [{
+                            label: 'Soil Moisture Level',
+                            data: this.data.map(d => ({
+                                x: Math.random() * 100,
+                                y: Math.random() * 100,
+                                r: d.soilMoisture / 2
+                            })),
+                            backgroundColor: this.data.map(d => {
+                                if (d.soilMoisture < 30) return 'rgba(255, 107, 107, 0.6)';
+                                if (d.soilMoisture < 60) return 'rgba(255, 193, 7, 0.6)';
+                                return 'rgba(40, 167, 69, 0.6)';
+                            }),
+                            borderColor: 'rgba(255, 255, 255, 0.8)',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: {
+                                display: false
+                            },
+                            y: {
+                                display: false
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        }
+                    }
+                });
+
+                // Temperature Distribution
+                const tempCtx = document.getElementById('temperatureChart').getContext('2d');
+                this.charts.temperature = new Chart(tempCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Optimal (18-22°C)', 'Cool (<18°C)', 'Warm (22-25°C)', 'Hot (>25°C)'],
+                        datasets: [{
+                            data: [60, 15, 20, 5],
+                            backgroundColor: [
+                                '#28a745',
+                                '#17a2b8',
+                                '#ffc107',
+                                '#dc3545'
+                            ],
+                            borderWidth: 2,
+                            borderColor: '#fff'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom'
+                            }
+                        }
+                    }
+                });
+
+                // Weather Patterns Chart
+                const patternsCtx = document.getElementById('weatherPatternsChart').getContext('2d');
+                this.charts.weatherPatterns = new Chart(patternsCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: this.data.slice(-14).map(d => d.date),
+                        datasets: [
+                            {
+                                label: 'Rainfall (mm)',
+                                data: this.data.slice(-14).map(d => d.rainfall),
+                                backgroundColor: 'rgba(69, 183, 209, 0.7)',
+                                borderColor: '#45b7d1',
+                                borderWidth: 1
+                            },
+                            {
+                                label: 'Wind Speed (km/h)',
+                                data: this.data.slice(-14).map(d => d.windSpeed),
+                                backgroundColor: 'rgba(255, 193, 7, 0.7)',
+                                borderColor: '#ffc107',
+                                borderWidth: 1,
+                                yAxisID: 'y1'
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'top'
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                title: {
+                                    display: true,
+                                    text: 'Rainfall (mm)'
+                                }
+                            },
+                            y1: {
+                                type: 'linear',
+                                display: true,
+                                position: 'right',
+                                title: {
+                                    display: true,
+                                    text: 'Wind Speed (km/h)'
+                                },
+                                grid: {
+                                    drawOnChartArea: false,
+                                }
+                            }
+                        }
+                    }
+                });
+
+                // Wind Direction Chart
+                const windCtx = document.getElementById('windDirectionChart').getContext('2d');
+                this.charts.windDirection = new Chart(windCtx, {
+                    type: 'polarArea',
+                    data: {
+                        labels: ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'],
+                        datasets: [{
+                            data: [12, 18, 8, 15, 22, 10, 8, 7],
+                            backgroundColor: [
+                                'rgba(255, 99, 132, 0.7)',
+                                'rgba(54, 162, 235, 0.7)',
+                                'rgba(255, 205, 86, 0.7)',
+                                'rgba(75, 192, 192, 0.7)',
+                                'rgba(153, 102, 255, 0.7)',
+                                'rgba(255, 159, 64, 0.7)',
+                                'rgba(199, 199, 199, 0.7)',
+                                'rgba(83, 102, 255, 0.7)'
+                            ]
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom'
+                            }
+                        }
+                    }
+                });
+
+                // Prediction Accuracy Chart
+                const accuracyCtx = document.getElementById('accuracyChart').getContext('2d');
+                this.charts.accuracy = new Chart(accuracyCtx, {
+                    type: 'radar',
+                    data: {
+                        labels: ['Temperature', 'Precipitation', 'Humidity', 'Wind', 'Soil Moisture'],
+                        datasets: [{
+                            label: 'Prediction Accuracy (%)',
+                            data: [92, 85, 88, 90, 86],
+                            backgroundColor: 'rgba(78, 205, 196, 0.2)',
+                            borderColor: '#4ecdc4',
+                            borderWidth: 2,
+                            pointBackgroundColor: '#4ecdc4'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            r: {
+                                beginAtZero: true,
+                                max: 100
+                            }
+                        }
+                    }
+                });
+            }
+
+            initializeMap() {
+                // Initialize Leaflet map
+                this.map = L.map('fieldMap').setView([40.7128, -74.0060], 13);
+                
+                // Add tile layer
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '© OpenStreetMap contributors'
+                }).addTo(this.map);
+
+                // Add sample field markers
+                const fields = [
+                    {lat: 40.7128, lng: -74.0060, name: 'Field A', moisture: 65, temp: 22, ph: 6.5},
+                    {lat: 40.7228, lng: -74.0160, name: 'Field B', moisture: 45, temp: 19, ph: 6.2},
+                    {lat: 40.7028, lng: -73.9960, name: 'Field C', moisture: 78, temp: 24, ph: 6.8}
+                ];
+
+                fields.forEach(field => {
+                    const color = field.moisture > 60 ? 'green' : field.moisture > 40 ? 'orange' : 'red';
+                    const marker = L.circleMarker([field.lat, field.lng], {
+                        radius: 8,
+                        fillColor: color,
+                        color: '#fff',
+                        weight: 2,
+                        opacity: 1,
+                        fillOpacity: 0.7
+                    }).addTo(this.map);
+
+                    marker.bindPopup(`
+                        <strong>${field.name}</strong><br>
+                        Soil Moisture: ${field.moisture}%<br>
+                        Temperature: ${field.temp}°C<br>
+                        pH Level: ${field.ph}
+                    `);
+
+                    marker.on('click', () => {
+                        this.showFieldInfo(field);
+                    });
+
+                    this.markers.push(marker);
+                });
+            }
+
+            showFieldInfo(field) {
+                const fieldInfo = document.getElementById('fieldInfo');
+                fieldInfo.innerHTML = `
+                    <div class="mb-3">
+                        <h6 class="fw-bold">${field.name}</h6>
+                        <small class="text-muted">GPS: ${field.lat.toFixed(4)}, ${field.lng.toFixed(4)}</small>
+                    </div>
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <div class="text-center p-2 border rounded">
+                                <div class="fw-bold">${field.moisture}%</div>
+                                <small class="text-muted">Moisture</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="text-center p-2 border rounded">
+                                <div class="fw-bold">${field.temp}°C</div>
+                                <small class="text-muted">Temperature</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="text-center p-2 border rounded">
+                                <div class="fw-bold">${field.ph}</div>
+                                <small class="text-muted">pH Level</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="text-center p-2 border rounded">
+                                <div class="fw-bold">Excellent</div>
+                                <small class="text-muted">Overall Status</small>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            populateDataTable() {
+                const tbody = document.getElementById('dataTableBody');
+                const recentData = this.data.slice(-7).reverse();
+                
+                tbody.innerHTML = recentData.map(row => `
+                    <tr>
+                        <td>${row.date}</td>
+                        <td>${row.temperature.toFixed(1)}°C</td>
+                        <td>${row.humidity.toFixed(1)}%</td>
+                        <td>${row.soilMoisture.toFixed(1)}%</td>
+                        <td>${row.phLevel.toFixed(1)}</td>
+                        <td>${row.rainfall.toFixed(1)}mm</td>
+                        <td>${row.windSpeed.toFixed(1)} km/h</td>
+                        <td>
+                            <span class="badge bg-${row.soilMoisture > 60 ? 'success' : row.soilMoisture > 40 ? 'warning' : 'danger'}">
+                                ${row.soilMoisture > 60 ? 'Optimal' : row.soilMoisture > 40 ? 'Moderate' : 'Low'}
+                            </span>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            setupEventListeners() {
+                // Filter tabs
+                document.querySelectorAll('.filter-tab').forEach(tab => {
+                    tab.addEventListener('click', (e) => {
+                        document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                        e.target.classList.add('active');
+                        
+                        // Here you would switch between different chart views
+                        console.log('Switching to:', e.target.dataset.filter);
+                    });
+                });
+
+                // Layer checkboxes
+                document.querySelectorAll('.form-check-input').forEach(checkbox => {
+                    checkbox.addEventListener('change', (e) => {
+                        console.log('Layer toggled:', e.target.id);
+                        // Here you would update the map layers
+                    });
+                });
+            }
+
+            startRealTimeUpdates() {
+                // Simulate real-time data updates
+                setInterval(() => {
+                    this.updateRealTimeData();
+                }, 30000); // Update every 30 seconds
+            }
+
+            updateRealTimeData() {
+                // Update soil moisture value
+                const soilMoistureEl = document.getElementById('soilMoisture');
+                if (soilMoistureEl) {
+                    const currentValue = parseFloat(soilMoistureEl.textContent);
+                    const newValue = currentValue + (Math.random() - 0.5) * 4;
+                    soilMoistureEl.textContent = `${newValue.toFixed(1)}%`;
+                }
+
+                // Update soil temperature
+                const soilTempEl = document.getElementById('soilTemp');
+                if (soilTempEl) {
+                    const currentValue = parseFloat(soilTempEl.textContent);
+                    const newValue = currentValue + (Math.random() - 0.5) * 2;
+                    soilTempEl.textContent = `${newValue.toFixed(1)}°C`;
+                }
+            }
+        }
+
+        // Export functionality
+        function exportData(format) {
+            console.log(`Exporting data in ${format} format`);
+            
+            // Simulate export process
+            const btn = event.target;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<div class="data-loading"></div> Exporting...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                
+                // Show success message
+                const alert = document.createElement('div');
+                alert.className = 'alert alert-success alert-dismissible fade show position-fixed';
+                alert.style.top = '20px';
+                alert.style.right = '20px';
+                alert.style.zIndex = '9999';
+                alert.innerHTML = `
+                    <i class="fas fa-check-circle me-2"></i>
+                    Data exported successfully as ${format.toUpperCase()}!
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                document.body.appendChild(alert);
+                
+                setTimeout(() => {
+                    alert.remove();
+                }, 5000);
+            }, 2000);
+        }
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize weather & soil analytics
+            const weatherSoilAnalytics = new WeatherSoilAnalytics();
+
+            console.log('🌤️ AgriGenius Weather & Soil Analytics Initialized Successfully!');
+        });
+
+        // Error handling
+        window.addEventListener('error', function(e) {
+            console.error('Weather & Soil Analytics initialization error:', e.error);
+        });
+    </script>
+</body>
+</html>

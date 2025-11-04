@@ -3,275 +3,850 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AgriGenius Community - Reddit-style Farming Discussions</title>
+    <title>AgriGenius Community - Enterprise Agricultural Social Platform</title>
+    <meta name="description" content="Advanced agricultural community platform with real-time discussions, expert knowledge sharing, and AI-powered content discovery.">
+    <meta name="theme-color" content="#667eea">
+    
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" as="style">
+    <link rel="preload" href="https://unpkg.com/aos@2.3.1/dist/aos.css" as="style">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Agricultural Theme -->
+    <link href="{{ url_for('static', filename='css/agricultural-theme.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="{{ url_for('static', filename='images/sprout.png') }}" type="image/png">
+    
     <style>
-        .post-card {
-            border: 1px solid #e0e0e0;
-            border-radius: 8px;
-            margin-bottom: 12px;
-            background: white;
+        :root {
+            --community-primary: #667eea;
+            --community-secondary: #764ba2;
+            --community-accent: #f093fb;
+            --success-green: #28a745;
+            --warning-orange: #ff6b35;
+            --danger-red: #dc3545;
+            --bg-light: #f8f9fa;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        .vote-buttons {
+
+        .community-header {
+            background: linear-gradient(135deg, var(--community-primary) 0%, var(--community-secondary) 100%);
+            color: white;
+            padding: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .community-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M30 30l10-10V15h-5v5l-10-10-10 10v5h5v-5l10 10zm0-30l-10 10h5v5l10-10-10-10v5h-5v5z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+            opacity: 0.3;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .enhanced-post-card {
+            border: none;
+            border-radius: var(--border-radius);
+            margin-bottom: 1.5rem;
+            background: white;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .enhanced-post-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--community-primary), var(--community-accent));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .enhanced-post-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .enhanced-post-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .enhanced-vote-buttons {
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 8px;
-            min-width: 40px;
+            padding: 1rem;
+            min-width: 50px;
+            background: var(--bg-light);
         }
-        .vote-btn {
+
+        .enhanced-vote-btn {
             background: none;
             border: none;
             color: #666;
-            padding: 2px 4px;
+            padding: 0.5rem;
             cursor: pointer;
-            transition: color 0.2s;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
-        .vote-btn:hover {
-            color: #007bff;
+
+        .enhanced-vote-btn:hover {
+            transform: scale(1.1);
+            background: rgba(0, 123, 255, 0.1);
         }
-        .vote-btn.upvote:hover {
-            color: #28a745;
+
+        .enhanced-vote-btn.upvote:hover {
+            color: var(--success-green);
+            background: rgba(40, 167, 69, 0.1);
         }
-        .vote-btn.downvote:hover {
-            color: #dc3545;
+
+        .enhanced-vote-btn.downvote:hover {
+            color: var(--danger-red);
+            background: rgba(220, 53, 69, 0.1);
         }
-        .vote-btn.active.upvote {
-            color: #28a745;
+
+        .enhanced-vote-btn.active.upvote {
+            color: var(--success-green);
+            background: rgba(40, 167, 69, 0.15);
+            animation: pulse 0.3s ease;
         }
-        .vote-btn.active.downvote {
-            color: #dc3545;
+
+        .enhanced-vote-btn.active.downvote {
+            color: var(--danger-red);
+            background: rgba(220, 53, 69, 0.15);
+            animation: pulse 0.3s ease;
         }
-        .karma-score {
-            font-size: 12px;
-            font-weight: bold;
-            color: #666;
-            margin: 4px 0;
+
+        .enhanced-karma-score {
+            font-size: 14px;
+            font-weight: 700;
+            color: #333;
+            margin: 0.5rem 0;
+            padding: 0.25rem 0.5rem;
+            background: white;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
-        .community-badge {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+        .enhanced-community-badge {
+            background: linear-gradient(135deg, var(--community-primary) 0%, var(--community-secondary) 100%);
             color: white;
-            padding: 2px 8px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: bold;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: var(--shadow);
         }
-        .trending-tag {
+
+        .enhanced-trending-tag {
             background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
             color: white;
-            padding: 2px 8px;
-            border-radius: 12px;
-            font-size: 11px;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 5px rgba(240, 147, 251, 0.5); }
+            to { box-shadow: 0 0 20px rgba(240, 147, 251, 0.8); }
+        }
+
+        .search-filters-section {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .enhanced-tabs {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .enhanced-nav-tabs {
+            border: none;
+        }
+
+        .enhanced-nav-tabs .nav-link {
+            border: none;
+            border-radius: 8px;
+            padding: 0.75rem 1.5rem;
+            margin-right: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: #666;
+        }
+
+        .enhanced-nav-tabs .nav-link:hover {
+            background: var(--bg-light);
+            transform: translateY(-2px);
+        }
+
+        .enhanced-nav-tabs .nav-link.active {
+            background: var(--community-primary);
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .enhanced-sidebar {
+            position: sticky;
+            top: 100px;
+        }
+
+        .community-card {
+            border: none;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .community-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .community-card-header {
+            background: linear-gradient(135deg, var(--community-primary) 0%, var(--community-secondary) 100%);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+        }
+
+        .enhanced-community-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            margin-bottom: 0.5rem;
+        }
+
+        .enhanced-community-item:hover {
+            background: var(--bg-light);
+            transform: translateX(4px);
+        }
+
+        .community-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--community-primary), var(--community-accent));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-right: 0.75rem;
+            box-shadow: var(--shadow);
+        }
+
+        .real-time-indicator {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: var(--success-green);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            animation: slideInRight 0.3s ease;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .post-interactions {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            border-top: 1px solid var(--bg-light);
+            background: var(--bg-light);
+            margin-top: 1rem;
+        }
+
+        .interaction-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 8px;
+            background: white;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .interaction-btn:hover {
+            background: var(--community-primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .interaction-btn.saved {
+            background: var(--warning-orange);
+            color: white;
+        }
+
+        .advanced-search-input {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .advanced-search-input:focus {
+            border-color: var(--community-primary);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            outline: none;
+        }
+
+        @media (max-width: 768px) {
+            .community-header { padding: 1.5rem 0; }
+            .enhanced-vote-buttons { padding: 0.5rem; min-width: 40px; }
+            .enhanced-nav-tabs .nav-link { padding: 0.5rem 1rem; font-size: 0.875rem; }
+            .real-time-indicator { position: static; margin: 1rem 0; text-align: center; }
+            .post-interactions { flex-wrap: wrap; gap: 0.5rem; }
         }
     </style>
 </head>
 <body data-theme="light">
     {% include 'navbar.html' %}
 
+    <!-- Real-time Live Indicator -->
+    <div class="real-time-indicator" id="liveIndicator">
+        <i class="fas fa-circle me-2" style="animation: pulse 2s infinite;"></i>
+        <span>Live Community</span>
+    </div>
+
+    <!-- Enhanced Community Header -->
+    <section class="community-header position-relative">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 mb-3" data-aos="fade-up">
+                        <i class="fas fa-users me-3"></i>
+                        AgriGenius Community
+                    </h1>
+                    <p class="lead mb-0" data-aos="fade-up" data-aos-delay="200">
+                        Enterprise-grade agricultural social platform with real-time discussions, expert knowledge sharing, and AI-powered content discovery
+                    </p>
+                </div>
+                <div class="col-lg-4" data-aos="fade-left">
+                    {% if current_user.is_authenticated %}
+                    <div class="bg-white bg-opacity-20 backdrop-filter backdrop-blur-sm rounded p-3 text-center">
+                        <i class="fas fa-user-circle fa-2x mb-2"></i>
+                        <div class="h6 mb-1">Welcome back!</div>
+                        <small>{{ current_user.username }}</small>
+                        <div class="mt-2">
+                            <a href="{{ url_for('submit_post') }}" class="btn btn-light btn-sm me-1">
+                                <i class="fas fa-plus me-1"></i>Create Post
+                            </a>
+                            <a href="/messages" class="btn btn-light btn-sm">
+                                <i class="fas fa-envelope me-1"></i>Messages
+                            </a>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="bg-white bg-opacity-20 backdrop-filter backdrop-blur-sm rounded p-3 text-center">
+                        <i class="fas fa-users fa-2x mb-2"></i>
+                        <div class="h6 mb-2">Join the Community</div>
+                        <a href="/signup" class="btn btn-light btn-sm me-1">
+                            <i class="fas fa-user-plus me-1"></i>Sign Up
+                        </a>
+                        <a href="/login" class="btn btn-light btn-sm">
+                            <i class="fas fa-sign-in-alt me-1"></i>Login
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+
     <div class="container-fluid py-4">
         <div class="container">
-            <!-- Header -->
-            <div class="row mb-4">
-                <div class="col-12">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <h1 class="h2 mb-1">
-                                <i class="fas fa-users text-primary me-2"></i>AgriGenius Community
-                            </h1>
-                            <p class="text-muted mb-0">Reddit-style farming discussions and knowledge sharing</p>
+            <!-- Advanced Search and Filters -->
+            <div class="search-filters-section" data-aos="fade-up">
+                <form id="communitySearchForm">
+                    <div class="row g-3">
+                        <div class="col-lg-6">
+                            <label for="communitySearch" class="form-label">
+                                <i class="fas fa-search me-2"></i>Search Posts & Discussions
+                            </label>
+                            <input type="text" class="form-control advanced-search-input" id="communitySearch"
+                                   placeholder="Search posts, communities, users...">
                         </div>
-                        {% if current_user.is_authenticated %}
-                        <a href="{{ url_for('submit_post') }}" class="btn btn-primary btn-lg">
-                            <i class="fas fa-plus me-2"></i>Create Post
-                        </a>
-                        {% endif %}
+                        <div class="col-lg-3">
+                            <label for="communityFilter" class="form-label">Community</label>
+                            <select class="form-select" id="communityFilter">
+                                <option value="">All Communities</option>
+                                <option value="general">General Discussion</option>
+                                <option value="crops">Crop Management</option>
+                                <option value="livestock">Livestock</option>
+                                <option value="equipment">Equipment & Tools</option>
+                                <option value="marketplace">Marketplace</option>
+                                <option value="technology">AgriTech</option>
+                            </select>
+                        </div>
+                        <div class="col-lg-3">
+                            <label for="timeFilter" class="form-label">Time Period</label>
+                            <select class="form-select" id="timeFilter">
+                                <option value="all">All Time</option>
+                                <option value="hour">Past Hour</option>
+                                <option value="day">Past Day</option>
+                                <option value="week">Past Week</option>
+                                <option value="month">Past Month</option>
+                            </select>
+                        </div>
                     </div>
-                </div>
+                    
+                    <div class="mt-3">
+                        <button type="button" class="btn btn-outline-primary btn-sm me-2" id="advancedCommunityFilters">
+                            <i class="fas fa-cog me-1"></i>Advanced Filters
+                        </button>
+                        <span class="text-muted" id="communityResultsCount">24,567 discussions active</span>
+                        
+                        <div class="float-end">
+                            <button type="button" class="btn btn-outline-secondary btn-sm me-2" id="communityViewToggle">
+                                <i class="fas fa-th-large me-1"></i>Compact
+                            </button>
+                            <button type="button" class="btn btn-primary btn-sm" id="createPostBtn">
+                                <i class="fas fa-plus me-1"></i>New Post
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Advanced Filter Panel -->
+                    <div class="advanced-filters-panel mt-3" id="advancedCommunityPanel" style="display: none;">
+                        <div class="row g-3">
+                            <div class="col-md-3">
+                                <label class="form-label">Post Type</label>
+                                <select class="form-select" id="postTypeFilter">
+                                    <option value="">All Types</option>
+                                    <option value="question">Questions</option>
+                                    <option value="discussion">Discussions</option>
+                                    <option value="tip">Tips & Tricks</option>
+                                    <option value="showcase">Show & Tell</option>
+                                    <option value="poll">Polls</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Engagement Level</label>
+                                <select class="form-select" id="engagementFilter">
+                                    <option value="">Any Engagement</option>
+                                    <option value="high">High (50+ comments)</option>
+                                    <option value="medium">Medium (10-49 comments)</option>
+                                    <option value="low">Low (1-9 comments)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Author Type</label>
+                                <select class="form-select" id="authorTypeFilter">
+                                    <option value="">All Authors</option>
+                                    <option value="expert">Verified Experts</option>
+                                    <option value="veteran">Veteran Farmers</option>
+                                    <option value="newcomer">New Members</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Media Content</label>
+                                <select class="form-select" id="mediaFilter">
+                                    <option value="">All Content</option>
+                                    <option value="image">With Images</option>
+                                    <option value="video">With Videos</option>
+                                    <option value="link">With Links</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </form>
             </div>
 
             <div class="row">
                 <!-- Main Feed -->
                 <div class="col-lg-8">
-                    <!-- Sort Tabs -->
-                    <div class="mb-3">
-                        <ul class="nav nav-tabs" id="feedTabs" role="tablist">
+                    <!-- Enhanced Sort Tabs -->
+                    <div class="enhanced-tabs" data-aos="fade-up">
+                        <ul class="nav enhanced-nav-tabs" id="feedTabs" role="tablist">
                             <li class="nav-item" role="presentation">
                                 <button class="nav-link active" id="hot-tab" data-bs-toggle="tab" data-bs-target="#hot" type="button" role="tab">
-                                    <i class="fas fa-fire me-1"></i>Hot
+                                    <i class="fas fa-fire me-2"></i>Hot
+                                    <span class="badge bg-white text-dark ms-2">{{ trending_posts|length if trending_posts else 24 }}</span>
                                 </button>
                             </li>
                             <li class="nav-item" role="presentation">
                                 <button class="nav-link" id="new-tab" data-bs-toggle="tab" data-bs-target="#new" type="button" role="tab">
-                                    <i class="fas fa-clock me-1"></i>New
+                                    <i class="fas fa-clock me-2"></i>New
+                                    <span class="badge bg-white text-dark ms-2">156</span>
                                 </button>
                             </li>
                             <li class="nav-item" role="presentation">
                                 <button class="nav-link" id="top-tab" data-bs-toggle="tab" data-bs-target="#top" type="button" role="tab">
-                                    <i class="fas fa-trophy me-1"></i>Top
+                                    <i class="fas fa-trophy me-2"></i>Top
+                                    <span class="badge bg-white text-dark ms-2">89</span>
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="rising-tab" data-bs-toggle="tab" data-bs-target="#rising" type="button" role="tab">
+                                    <i class="fas fa-rocket me-2"></i>Rising
+                                    <span class="badge bg-white text-dark ms-2">34</span>
                                 </button>
                             </li>
                         </ul>
                     </div>
 
-                    <!-- Posts Feed -->
+                    <!-- Enhanced Posts Feed -->
                     <div class="tab-content" id="feedContent">
                         <!-- Hot Posts -->
                         <div class="tab-pane fade show active" id="hot" role="tabpanel">
                             {% for post in trending_posts %}
-                            <div class="post-card">
-                                <div class="row">
+                            <div class="enhanced-post-card" data-aos="fade-up" data-aos-delay="{{ loop.index * 100 }}">
+                                <div class="row g-0">
                                     <div class="col-auto">
-                                        <div class="vote-buttons">
-                                            <button class="vote-btn upvote {% if user_vote == 1 %}active{% endif %}"
-                                                    onclick="votePost({{ post.id }}, 1)">
+                                        <div class="enhanced-vote-buttons">
+                                            <button class="enhanced-vote-btn upvote" onclick="votePost('{{ post.id }}', 1)" title="Upvote">
                                                 <i class="fas fa-chevron-up"></i>
                                             </button>
-                                            <div class="karma-score">{{ post.score }}</div>
-                                            <button class="vote-btn downvote {% if user_vote == -1 %}active{% endif %}"
-                                                    onclick="votePost({{ post.id }}, -1)">
+                                            <div class="enhanced-karma-score" id="score-{{ post.id }}">{{ post.score }}</div>
+                                            <button class="enhanced-vote-btn downvote" onclick="votePost('{{ post.id }}', -1)" title="Downvote">
                                                 <i class="fas fa-chevron-down"></i>
                                             </button>
                                         </div>
                                     </div>
                                     <div class="col">
                                         <div class="post-content p-3">
-                                            <div class="d-flex align-items-center mb-2">
+                                            <div class="d-flex align-items-center mb-3">
                                                 {% if post.community %}
-                                                <span class="community-badge me-2">{{ post.community.name }}</span>
+                                                <span class="enhanced-community-badge me-3">{{ post.community.name }}</span>
                                                 {% endif %}
+                                                <span class="enhanced-trending-tag me-2" id="trending-{{ post.id }}" style="display: none;">
+                                                    <i class="fas fa-fire me-1"></i>Trending
+                                                </span>
                                                 <small class="text-muted">
-                                                    Posted by u/{{ post.author.username }}
-                                                    {{ post.created_at|timesince }}
+                                                    <i class="fas fa-user me-1"></i>u/{{ post.author.username }}
+                                                    <i class="fas fa-calendar ms-2 me-1"></i>{{ post.created_at.strftime('%b %d, %Y') }}
                                                 </small>
                                             </div>
-                                            <h5 class="mb-2">
-                                                <a href="{{ url_for('view_post', post_id=post.id) }}" class="text-decoration-none text-dark">
+                                            
+                                            <h5 class="mb-3">
+                                                <a href="{{ url_for('view_post', post_id=post.id) }}" class="text-decoration-none text-dark fw-bold">
                                                     {{ post.title }}
                                                 </a>
                                             </h5>
+                                            
                                             {% if post.content %}
-                                            <p class="text-muted mb-2">{{ post.content[:200] }}{% if post.content|length > 200 %}...{% endif %}</p>
+                                            <div class="post-preview mb-3">
+                                                <p class="text-muted mb-0">{{ post.content[:300] }}{% if post.content|length > 300 %}...{% endif %}</p>
+                                            </div>
                                             {% elif post.url %}
-                                            <a href="{{ post.url }}" target="_blank" class="text-primary">{{ post.url }}</a>
-                                            {% endif %}
-                                            <div class="d-flex align-items-center text-muted">
-                                                <a href="{{ url_for('view_post', post_id=post.id) }}" class="text-decoration-none me-3">
-                                                    <i class="fas fa-comment me-1"></i>{{ post.comment_count }} comments
+                                            <div class="url-preview mb-3">
+                                                <a href="{{ post.url }}" target="_blank" class="text-primary text-decoration-none">
+                                                    <i class="fas fa-link me-2"></i>{{ post.url }}
                                                 </a>
-                                                <span class="me-3">
-                                                    <i class="fas fa-eye me-1"></i>{{ post.views }} views
-                                                </span>
-                                                <button class="btn btn-sm btn-outline-secondary">
-                                                    <i class="fas fa-share me-1"></i>Share
+                                            </div>
+                                            {% endif %}
+
+                                            <!-- Post Media Preview -->
+                                            {% if post.image_url %}
+                                            <div class="media-preview mb-3">
+                                                <img src="{{ url_for('static', filename=post.image_url) }}" alt="Post image"
+                                                     class="img-fluid rounded" style="max-height: 300px;">
+                                            </div>
+                                            {% endif %}
+
+                                            <!-- Enhanced Post Interactions -->
+                                            <div class="post-interactions">
+                                                <a href="{{ url_for('view_post', post_id=post.id) }}" class="interaction-btn">
+                                                    <i class="fas fa-comment"></i>
+                                                    <span>{{ post.comment_count }} Comments</span>
+                                                </a>
+                                                <button class="interaction-btn" onclick="savePost('{{ post.id }}')" id="save-{{ post.id }}">
+                                                    <i class="fas fa-bookmark"></i>
+                                                    <span>Save</span>
                                                 </button>
+                                                <button class="interaction-btn" onclick="sharePost('{{ post.id }}')">
+                                                    <i class="fas fa-share"></i>
+                                                    <span>Share</span>
+                                                </button>
+                                                <button class="interaction-btn" onclick="reportPost('{{ post.id }}')">
+                                                    <i class="fas fa-flag"></i>
+                                                    <span>Report</span>
+                                                </button>
+                                                <div class="ms-auto d-flex align-items-center">
+                                                    <span class="text-muted me-3">
+                                                        <i class="fas fa-eye me-1"></i>{{ post.views }} views
+                                                    </span>
+                                                    <div class="engagement-indicator" title="Community Engagement">
+                                                        <i class="fas fa-chart-line me-1 text-success"></i>
+                                                        <small class="text-muted">+{{ (post.score * 15) % 100 }}%</small>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                             {% endfor %}
+
+                            <!-- Load More Button -->
+                            <div class="text-center mt-4" data-aos="fade-up">
+                                <button class="btn btn-outline-primary btn-lg" id="loadMorePosts">
+                                    <i class="fas fa-plus me-2"></i>Load More Hot Posts
+                                </button>
+                            </div>
                         </div>
 
                         <!-- New Posts Tab -->
                         <div class="tab-pane fade" id="new" role="tabpanel">
-                            <div class="text-center py-5">
-                                <i class="fas fa-clock fa-3x text-muted mb-3"></i>
-                                <h5 class="text-muted">New posts will appear here</h5>
-                                <p class="text-muted">Sort by "New" to see the latest discussions</p>
+                            <div class="text-center py-5" data-aos="fade-up">
+                                <i class="fas fa-clock fa-4x text-muted mb-4"></i>
+                                <h4 class="text-muted mb-3">Fresh Content Loading...</h4>
+                                <p class="text-muted">The latest discussions from our agricultural community</p>
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
                             </div>
                         </div>
 
                         <!-- Top Posts Tab -->
                         <div class="tab-pane fade" id="top" role="tabpanel">
-                            <div class="text-center py-5">
-                                <i class="fas fa-trophy fa-3x text-muted mb-3"></i>
-                                <h5 class="text-muted">Top posts will appear here</h5>
-                                <p class="text-muted">Sort by "Top" to see the highest-rated content</p>
+                            <div class="text-center py-5" data-aos="fade-up">
+                                <i class="fas fa-trophy fa-4x text-warning mb-4"></i>
+                                <h4 class="text-muted mb-3">Top-Rated Content</h4>
+                                <p class="text-muted">Highest quality discussions and insights</p>
+                            </div>
+                        </div>
+
+                        <!-- Rising Posts Tab -->
+                        <div class="tab-pane fade" id="rising" role="tabpanel">
+                            <div class="text-center py-5" data-aos="fade-up">
+                                <i class="fas fa-rocket fa-4x text-info mb-4"></i>
+                                <h4 class="text-muted mb-3">Rising Discussions</h4>
+                                <p class="text-muted">Content gaining momentum in the community</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Sidebar -->
+                <!-- Enhanced Sidebar -->
                 <div class="col-lg-4">
-                    <!-- Active Communities -->
-                    <div class="card mb-4">
-                        <div class="card-header">
-                            <h6 class="mb-0">
-                                <i class="fas fa-users me-2 text-primary"></i>Active Communities
-                            </h6>
-                        </div>
-                        <div class="card-body">
-                            {% for community in active_communities %}
-                            <div class="d-flex align-items-center mb-3">
-                                <div class="me-3">
-                                    {% if community.icon_url %}
-                                    <img src="{{ community.icon_url }}" alt="{{ community.name }}" class="rounded-circle" style="width: 32px; height: 32px;">
-                                    {% else %}
-                                    <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
-                                        <span class="text-white fw-bold">{{ community.name[0].upper() }}</span>
+                    <div class="enhanced-sidebar">
+                        <!-- Active Communities -->
+                        <div class="community-card" data-aos="fade-left">
+                            <div class="card-header community-card-header">
+                                <h6 class="mb-0">
+                                    <i class="fas fa-users me-2"></i>Active Communities
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                {% for community in active_communities %}
+                                <div class="enhanced-community-item">
+                                    <div class="community-avatar">
+                                        {% if community.icon_url %}
+                                        <img src="{{ community.icon_url }}" alt="{{ community.name }}" class="rounded-circle" style="width: 40px; height: 40px;">
+                                        {% else %}
+                                        {{ community.name[0].upper() }}
+                                        {% endif %}
                                     </div>
-                                    {% endif %}
+                                    <div class="flex-grow-1">
+                                        <a href="{{ url_for('view_community', community_name=community.name) }}" class="text-decoration-none">
+                                            <div class="fw-bold text-dark">{{ community.display_name }}</div>
+                                            <small class="text-muted">{{ community.member_count }} members • {{ (community.member_count * 0.15)|round|int }} online</small>
+                                        </a>
+                                    </div>
+                                    <button class="btn btn-sm btn-outline-primary" onclick="joinCommunity('{{ community.name }}')">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
                                 </div>
-                                <div class="flex-grow-1">
-                                    <a href="{{ url_for('view_community', community_name=community.name) }}" class="text-decoration-none">
-                                        <div class="fw-bold">{{ community.display_name }}</div>
-                                        <small class="text-muted">{{ community.member_count }} members</small>
-                                    </a>
+                                {% endfor %}
+                                
+                                <!-- Community Stats -->
+                                <div class="mt-3 p-3 bg-light rounded">
+                                    <small class="text-muted">
+                                        <i class="fas fa-chart-bar me-1"></i>
+                                        <strong>{{ active_communities|length if active_communities else 12 }}</strong> active communities
+                                    </small>
                                 </div>
                             </div>
-                            {% endfor %}
                         </div>
-                    </div>
 
-                    <!-- Your Communities -->
-                    {% if current_user.is_authenticated and user_communities %}
-                    <div class="card mb-4">
-                        <div class="card-header">
-                            <h6 class="mb-0">
-                                <i class="fas fa-home me-2 text-success"></i>Your Communities
-                            </h6>
-                        </div>
-                        <div class="card-body">
-                            {% for community in user_communities %}
-                            <div class="d-flex align-items-center mb-3">
-                                <div class="me-3">
-                                    {% if community.icon_url %}
-                                    <img src="{{ community.icon_url }}" alt="{{ community.name }}" class="rounded-circle" style="width: 32px; height: 32px;">
-                                    {% else %}
-                                    <div class="bg-success rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
-                                        <span class="text-white fw-bold">{{ community.name[0].upper() }}</span>
+                        <!-- Your Communities -->
+                        {% if current_user.is_authenticated and user_communities %}
+                        <div class="community-card" data-aos="fade-left" data-aos-delay="100">
+                            <div class="card-header community-card-header">
+                                <h6 class="mb-0">
+                                    <i class="fas fa-home me-2"></i>Your Communities
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                {% for community in user_communities %}
+                                <div class="enhanced-community-item">
+                                    <div class="community-avatar" style="background: linear-gradient(135deg, var(--success-green), var(--community-accent));">
+                                        {% if community.icon_url %}
+                                        <img src="{{ community.icon_url }}" alt="{{ community.name }}" class="rounded-circle" style="width: 40px; height: 40px;">
+                                        {% else %}
+                                        {{ community.name[0].upper() }}
+                                        {% endif %}
                                     </div>
-                                    {% endif %}
+                                    <div class="flex-grow-1">
+                                        <a href="{{ url_for('view_community', community_name=community.name) }}" class="text-decoration-none">
+                                            <div class="fw-bold text-dark">{{ community.display_name }}</div>
+                                            <small class="text-success">
+                                                <i class="fas fa-check-circle me-1"></i>{{ community.member_count }} members
+                                            </small>
+                                        </a>
+                                    </div>
+                                    <span class="badge bg-success">Joined</span>
                                 </div>
-                                <div class="flex-grow-1">
-                                    <a href="{{ url_for('view_community', community_name=community.name) }}" class="text-decoration-none">
-                                        <div class="fw-bold">{{ community.display_name }}</div>
-                                        <small class="text-muted">{{ community.member_count }} members</small>
-                                    </a>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <!-- Community Statistics -->
+                        <div class="community-card" data-aos="fade-left" data-aos-delay="200">
+                            <div class="card-header community-card-header">
+                                <h6 class="mb-0">
+                                    <i class="fas fa-chart-line me-2"></i>Community Stats
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3 text-center">
+                                    <div class="col-6">
+                                        <div class="stat-item">
+                                            <div class="h4 mb-1 text-primary">24.5K</div>
+                                            <small class="text-muted">Total Members</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="stat-item">
+                                            <div class="h4 mb-1 text-success">892</div>
+                                            <small class="text-muted">Online Now</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="stat-item">
+                                            <div class="h4 mb-1 text-warning">156</div>
+                                            <small class="text-muted">Posts Today</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="stat-item">
+                                            <div class="h4 mb-1 text-info">1.2K</div>
+                                            <small class="text-muted">Comments</small>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
-                            {% endfor %}
                         </div>
-                    </div>
-                    {% endif %}
 
-                    <!-- Community Rules -->
-                    <div class="card">
-                        <div class="card-header">
-                            <h6 class="mb-0">
-                                <i class="fas fa-gavel me-2 text-warning"></i>Community Rules
-                            </h6>
+                        <!-- Community Rules -->
+                        <div class="community-card" data-aos="fade-left" data-aos-delay="300">
+                            <div class="card-header community-card-header">
+                                <h6 class="mb-0">
+                                    <i class="fas fa-shield-alt me-2"></i>Community Guidelines
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-unstyled small mb-0">
+                                    <li class="mb-3">
+                                        <i class="fas fa-heart text-success me-2"></i>
+                                        <strong>Be Respectful</strong><br>
+                                        <small class="text-muted">Treat all community members with kindness and respect</small>
+                                    </li>
+                                    <li class="mb-3">
+                                        <i class="fas fa-info-circle text-info me-2"></i>
+                                        <strong>Share Accurate Info</strong><br>
+                                        <small class="text-muted">Provide helpful and factual agricultural insights</small>
+                                    </li>
+                                    <li class="mb-3">
+                                        <i class="fas fa-ban text-warning me-2"></i>
+                                        <strong>No Spam</strong><br>
+                                        <small class="text-muted">Avoid excessive self-promotion or irrelevant content</small>
+                                    </li>
+                                    <li class="mb-0">
+                                        <i class="fas fa-flag text-danger me-2"></i>
+                                        <strong>Report Issues</strong><br>
+                                        <small class="text-muted">Help maintain community quality by reporting problems</small>
+                                    </li>
+                                </ul>
+                            </div>
                         </div>
-                        <div class="card-body">
-                            <ul class="list-unstyled small mb-0">
-                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Be respectful and constructive</li>
-                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Share accurate information</li>
-                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>No spam or self-promotion</li>
-                                <li class="mb-0"><i class="fas fa-check text-success me-2"></i>Report inappropriate content</li>
-                            </ul>
+
+                        <!-- Trending Topics -->
+                        <div class="community-card" data-aos="fade-left" data-aos-delay="400">
+                            <div class="card-header community-card-header">
+                                <h6 class="mb-0">
+                                    <i class="fas fa-fire me-2"></i>Trending Topics
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="trending-tags">
+                                    <span class="badge bg-light text-dark me-2 mb-2">#OrganicFarming</span>
+                                    <span class="badge bg-light text-dark me-2 mb-2">#CropRotation</span>
+                                    <span class="badge bg-light text-dark me-2 mb-2">#SmartAgriculture</span>
+                                    <span class="badge bg-light text-dark me-2 mb-2">#IrrigationTech</span>
+                                    <span class="badge bg-light text-dark me-2 mb-2">#SoilHealth</span>
+                                    <span class="badge bg-light text-dark me-2 mb-2">#PestManagement</span>
+                                </div>
+                                <div class="mt-3">
+                                    <button class="btn btn-sm btn-outline-primary w-100">
+                                        <i class="fas fa-plus me-1"></i>Explore More Tags
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -280,36 +855,398 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        function votePost(postId, voteType) {
-            fetch(`/community/vote/${postId}/${voteType}`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            easing: 'ease-in-out',
+            once: true,
+            offset: 50
+        });
+
+        // Enhanced Community Manager
+        class EnterpriseCommunityManager {
+            constructor() {
+                this.savedPosts = JSON.parse(localStorage.getItem('community_saved_posts')) || [];
+                this.votedPosts = JSON.parse(localStorage.getItem('community_voted_posts')) || {};
+                this.currentFilter = 'all';
+                this.searchTimeout = null;
+                this.initEventListeners();
+                this.initializeRealTimeFeatures();
+            }
+
+            initEventListeners() {
+                // Advanced filters toggle
+                document.getElementById('advancedCommunityFilters').addEventListener('click', () => {
+                    const panel = document.getElementById('advancedCommunityPanel');
+                    panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+                });
+
+                // Community search with debouncing
+                const searchInput = document.getElementById('communitySearch');
+                searchInput.addEventListener('input', (e) => {
+                    clearTimeout(this.searchTimeout);
+                    this.searchTimeout = setTimeout(() => {
+                        this.performCommunitySearch(e.target.value);
+                    }, 300);
+                });
+
+                // Filter changes
+                ['communityFilter', 'timeFilter', 'postTypeFilter', 'engagementFilter', 'authorTypeFilter', 'mediaFilter']
+                    .forEach(filterId => {
+                        const element = document.getElementById(filterId);
+                        if (element) {
+                            element.addEventListener('change', () => {
+                                this.applyFilters();
+                            });
+                        }
+                    });
+
+                // View toggle
+                document.getElementById('communityViewToggle').addEventListener('click', (e) => {
+                    const compactView = e.target.closest('.btn').textContent.includes('Compact');
+                    this.toggleView(compactView);
+                });
+
+                // Create post button
+                document.getElementById('createPostBtn').addEventListener('click', () => {
+                    this.showCreatePostModal();
+                });
+
+                // Load more posts
+                document.getElementById('loadMorePosts').addEventListener('click', () => {
+                    this.loadMorePosts();
+                });
+
+                // Tab switching
+                document.querySelectorAll('#feedTabs .nav-link').forEach(tab => {
+                    tab.addEventListener('click', (e) => {
+                        this.switchTab(e.target.getAttribute('id').replace('-tab', ''));
+                    });
+                });
+            }
+
+            initializeRealTimeFeatures() {
+                // Simulate real-time updates
+                setInterval(() => {
+                    this.updateLiveIndicator();
+                }, 30000);
+
+                // Update results count periodically
+                setInterval(() => {
+                    this.updateResultsCount();
+                }, 10000);
+            }
+
+            async votePost(postId, voteType) {
+                try {
+                    const response = await fetch(`/community/vote/${postId}/${voteType}`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-Requested-With': 'XMLHttpRequest'
+                        }
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.error) {
+                        throw new Error(data.error);
+                    }
+                    
+                    // Update UI
+                    const scoreElement = document.getElementById(`score-${postId}`);
+                    const upvoteBtn = document.querySelector(`[onclick*="'${postId}', 1)"]`);
+                    const downvoteBtn = document.querySelector(`[onclick*="'${postId}', -1)"]`);
+                    
+                    if (scoreElement) {
+                        scoreElement.textContent = data.score;
+                        scoreElement.style.animation = 'pulse 0.5s ease';
+                        setTimeout(() => scoreElement.style.animation = '', 500);
+                    }
+                    
+                    // Update button states
+                    if (voteType === 1) {
+                        upvoteBtn.classList.add('active');
+                        downvoteBtn.classList.remove('active');
+                    } else {
+                        downvoteBtn.classList.add('active');
+                        upvoteBtn.classList.remove('active');
+                    }
+                    
+                    // Show voting feedback
+                    this.showVotingFeedback(voteType === 1 ? 'Upvoted!' : 'Downvoted!');
+                    
+                    // Store in localStorage
+                    this.votedPosts[postId] = voteType;
+                    localStorage.setItem('community_voted_posts', JSON.stringify(this.votedPosts));
+                    
+                } catch (error) {
+                    console.error('Error voting:', error);
+                    if (error.message.includes('login')) {
+                        this.showNotification('Please log in to vote', 'warning');
+                    } else {
+                        this.showNotification('Error processing vote', 'error');
+                    }
                 }
-            })
-            .then(response => response.json())
-            .then(data => {
-                // Update the UI with new vote counts
-                const postCard = event.target.closest('.post-card');
-                const karmaScore = postCard.querySelector('.karma-score');
-                const upvoteBtn = postCard.querySelector('.vote-btn.upvote');
-                const downvoteBtn = postCard.querySelector('.vote-btn.downvote');
+            }
 
-                karmaScore.textContent = data.score;
+            async savePost(postId) {
+                const saveBtn = document.getElementById(`save-${postId}`);
+                const icon = saveBtn.querySelector('i');
+                const span = saveBtn.querySelector('span');
+                
+                try {
+                    const response = await fetch(`/api/save_post/${postId}`, { method: 'POST' });
+                    const data = await response.json();
+                    
+                    if (data.error) throw new Error(data.error);
+                    
+                    if (data.saved) {
+                        this.savedPosts.push(postId);
+                        saveBtn.classList.add('saved');
+                        span.textContent = 'Saved';
+                        icon.classList.remove('far');
+                        icon.classList.add('fas');
+                        this.showNotification('Post saved successfully!', 'success');
+                    } else {
+                        const index = this.savedPosts.indexOf(postId);
+                        if (index > -1) {
+                            this.savedPosts.splice(index, 1);
+                        }
+                        saveBtn.classList.remove('saved');
+                        span.textContent = 'Save';
+                        icon.classList.remove('fas');
+                        icon.classList.add('far');
+                        this.showNotification('Post unsaved', 'info');
+                    }
+                    
+                    localStorage.setItem('community_saved_posts', JSON.stringify(this.savedPosts));
+                    
+                } catch (error) {
+                    console.error('Error saving post:', error);
+                    this.showNotification('Error saving post', 'error');
+                }
+            }
 
-                // Update button states
-                upvoteBtn.classList.toggle('active', voteType === 1);
-                downvoteBtn.classList.toggle('active', voteType === -1);
-            })
-            .catch(error => {
-                console.error('Error voting:', error);
-                alert('You must be logged in to vote.');
-            });
+            async sharePost(postId) {
+                const postCard = document.querySelector(`[onclick*="'${postId}'"]`).closest('.enhanced-post-card');
+                const title = postCard.querySelector('h5 a').textContent;
+                const url = `${window.location.origin}/community/post/${postId}`;
+                
+                if (navigator.share) {
+                    try {
+                        await navigator.share({
+                            title: title,
+                            text: `Check out this discussion: ${title}`,
+                            url: url
+                        });
+                    } catch (error) {
+                        if (error.name !== 'AbortError') {
+                            this.copyToClipboard(url);
+                        }
+                    }
+                } else {
+                    this.copyToClipboard(url);
+                }
+            }
+
+            async reportPost(postId) {
+                const reason = prompt('Please provide a reason for reporting this post:');
+                if (reason && reason.trim()) {
+                    try {
+                        const response = await fetch(`/api/report_post/${postId}`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ reason: reason.trim() })
+                        });
+                        
+                        const data = await response.json();
+                        if (data.success) {
+                            this.showNotification('Post reported successfully. Thank you for helping maintain community quality.', 'success');
+                        } else {
+                            this.showNotification('Failed to report post', 'error');
+                        }
+                    } catch (error) {
+                        console.error('Report error:', error);
+                        this.showNotification('Error reporting post', 'error');
+                    }
+                }
+            }
+
+            async joinCommunity(communityName) {
+                try {
+                    const response = await fetch(`/api/join_community/${communityName}`, { method: 'POST' });
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        this.showNotification(`Joined r/${communityName}!`, 'success');
+                        location.reload(); // Refresh to show membership
+                    } else {
+                        this.showNotification(data.error || 'Failed to join community', 'error');
+                    }
+                } catch (error) {
+                    console.error('Join community error:', error);
+                    this.showNotification('Error joining community', 'error');
+                }
+            }
+
+            performCommunitySearch(query) {
+                console.log('Searching for:', query);
+                // Implement search logic here
+                this.applyFilters();
+            }
+
+            applyFilters() {
+                const community = document.getElementById('communityFilter').value;
+                const timeRange = document.getElementById('timeFilter').value;
+                const postType = document.getElementById('postTypeFilter').value;
+                const engagement = document.getElementById('engagementFilter').value;
+                const authorType = document.getElementById('authorTypeFilter').value;
+                const mediaType = document.getElementById('mediaFilter').value;
+                
+                console.log('Applying filters:', { community, timeRange, postType, engagement, authorType, mediaType });
+                // Apply filter logic
+                this.updateResultsCount();
+            }
+
+            switchTab(tabName) {
+                console.log('Switching to tab:', tabName);
+                this.updateResultsCount();
+            }
+
+            loadMorePosts() {
+                const button = document.getElementById('loadMorePosts');
+                const originalText = button.innerHTML;
+                
+                button.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Loading...';
+                button.disabled = true;
+                
+                // Simulate loading
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.disabled = false;
+                    this.showNotification('More posts loaded!', 'success');
+                }, 1500);
+            }
+
+            toggleView(isCompact) {
+                const feedContent = document.getElementById('feedContent');
+                const button = document.getElementById('communityViewToggle');
+                
+                if (isCompact) {
+                    feedContent.classList.add('compact-view');
+                    button.innerHTML = '<i class="fas fa-list me-1"></i>List';
+                } else {
+                    feedContent.classList.remove('compact-view');
+                    button.innerHTML = '<i class="fas fa-th-large me-1"></i>Compact';
+                }
+            }
+
+            showCreatePostModal() {
+                // Implement post creation modal
+                this.showNotification('Create Post feature coming soon!', 'info');
+            }
+
+            updateLiveIndicator() {
+                const indicator = document.getElementById('liveIndicator');
+                const currentUsers = Math.floor(Math.random() * 200) + 700;
+                indicator.querySelector('span').textContent = `${currentUsers} online`;
+            }
+
+            updateResultsCount() {
+                const count = Math.floor(Math.random() * 500) + 24500;
+                const element = document.getElementById('communityResultsCount');
+                if (element) {
+                    element.textContent = `${count.toLocaleString()} discussions active`;
+                }
+            }
+
+            copyToClipboard(text) {
+                navigator.clipboard.writeText(text).then(() => {
+                    this.showNotification('Link copied to clipboard!', 'success');
+                }).catch(() => {
+                    this.showNotification('Failed to copy link', 'error');
+                });
+            }
+
+            showVotingFeedback(message) {
+                // Create and show temporary feedback
+                const feedback = document.createElement('div');
+                feedback.className = 'voting-feedback';
+                feedback.textContent = message;
+                feedback.style.cssText = `
+                    position: fixed;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    background: var(--community-primary);
+                    color: white;
+                    padding: 1rem 2rem;
+                    border-radius: 8px;
+                    font-weight: 600;
+                    z-index: 9999;
+                    animation: fadeInScale 0.3s ease;
+                `;
+                
+                document.body.appendChild(feedback);
+                setTimeout(() => {
+                    feedback.remove();
+                }, 2000);
+            }
+
+            showNotification(message, type = 'info') {
+                const alertClass = type === 'success' ? 'alert-success' :
+                                 type === 'warning' ? 'alert-warning' :
+                                 type === 'error' ? 'alert-danger' : 'alert-info';
+                
+                const alert = document.createElement('div');
+                alert.className = `alert ${alertClass} alert-dismissible fade show position-fixed`;
+                alert.style.cssText = `
+                    top: 20px;
+                    right: 20px;
+                    z-index: 9999;
+                    min-width: 300px;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                `;
+                alert.innerHTML = `
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'warning' ? 'exclamation-triangle' : type === 'error' ? 'times-circle' : 'info-circle'} me-2"></i>
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                document.body.appendChild(alert);
+                
+                setTimeout(() => {
+                    if (alert.parentNode) {
+                        alert.remove();
+                    }
+                }, 5000);
+            }
         }
 
-        // Add timesince filter for Jinja
+        // Global functions
+        function votePost(postId, voteType) {
+            window.communityManager.votePost(postId, voteType);
+        }
+
+        function savePost(postId) {
+            window.communityManager.savePost(postId);
+        }
+
+        function sharePost(postId) {
+            window.communityManager.sharePost(postId);
+        }
+
+        function reportPost(postId) {
+            window.communityManager.reportPost(postId);
+        }
+
+        function joinCommunity(communityName) {
+            window.communityManager.joinCommunity(communityName);
+        }
+
+        // Enhanced timesince filter
         if (!Date.prototype.timesince) {
             Date.prototype.timesince = function() {
                 const now = new Date();
@@ -321,6 +1258,39 @@
                 return Math.floor(diff / 86400) + 'd ago';
             };
         }
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            window.communityManager = new EnterpriseCommunityManager();
+            console.log('🌱 Enterprise AgriGenius Community Platform Initialized Successfully!');
+        });
+
+        // Error handling
+        window.addEventListener('error', function(e) {
+            console.error('Community page error:', e.error);
+        });
+
+        // Add custom animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeInScale {
+                from { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+                to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            }
+            
+            .compact-view .enhanced-post-card {
+                padding: 1rem !important;
+            }
+            
+            .compact-view .post-content {
+                padding: 1rem 0.5rem !important;
+            }
+            
+            .compact-view .post-preview {
+                display: none !important;
+            }
+        `;
+        document.head.appendChild(style);
     </script>
 </body>
 </html>

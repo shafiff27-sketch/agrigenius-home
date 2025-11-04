@@ -1,0 +1,753 @@
+/**
+ * Advanced Accessibility CSS for AgriGenius
+ * WCAG 2.1 AA compliance with enhanced visual accessibility features
+ */
+
+/* ==========================================
+   ACCESSIBILITY BASE STYLES
+   ========================================== */
+
+/* Skip links for keyboard navigation */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 6px;
+    background: var(--agri-primary);
+    color: white;
+    padding: 8px 16px;
+    text-decoration: none;
+    border-radius: 0 0 4px 4px;
+    font-weight: 600;
+    z-index: 1000;
+    transition: top 0.3s ease;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* Screen reader only content */
+.sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+.sr-only-focusable:focus {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 0.25rem 0.5rem !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    clip: auto !important;
+    white-space: normal !important;
+}
+
+/* Enhanced focus indicators */
+.keyboard-navigation *:focus {
+    outline: 3px solid var(--agri-primary) !important;
+    outline-offset: 2px !important;
+    box-shadow: 0 0 0 5px rgba(45, 106, 79, 0.3) !important;
+}
+
+.enhanced-focus *:focus {
+    outline: 3px solid var(--agri-primary) !important;
+    outline-offset: 2px !important;
+    transition: outline 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+/* Focus trap indicator */
+.focus-trap-active {
+    border: 2px solid var(--agri-primary) !important;
+    position: relative;
+}
+
+.focus-trap-active::before {
+    content: 'Focus Trap Active';
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    background: var(--agri-primary);
+    color: white;
+    padding: 2px 8px;
+    font-size: 0.75rem;
+    border-radius: 3px;
+    z-index: 1000;
+}
+
+/* ==========================================
+   HIGH CONTRAST MODE
+   ========================================== */
+
+.high-contrast {
+    --agri-primary: #000000;
+    --agri-secondary: #ffffff;
+    --agri-accent: #ffff00;
+    --agri-text: #000000;
+    --agri-background: #ffffff;
+    --agri-border: #000000;
+    --agri-success: #008000;
+    --agri-warning: #ff6600;
+    --agri-danger: #cc0000;
+    --agri-info: #0000ff;
+}
+
+.high-contrast * {
+    border-color: var(--agri-border) !important;
+    color: var(--agri-text) !important;
+    background-color: var(--agri-background) !important;
+}
+
+.high-contrast .btn-agri {
+    background: var(--agri-text) !important;
+    color: var(--agri-background) !important;
+    border: 2px solid var(--agri-border) !important;
+}
+
+.high-contrast .btn-agri:hover,
+.high-contrast .btn-agri:focus {
+    background: var(--agri-accent) !important;
+    color: var(--agri-text) !important;
+}
+
+.high-contrast .card-agri {
+    border: 2px solid var(--agri-border) !important;
+    background: var(--agri-background) !important;
+}
+
+.high-contrast .sensor-card {
+    border: 2px solid var(--agri-border) !important;
+}
+
+.high-contrast .navbar {
+    background: var(--agri-text) !important;
+    border-bottom: 2px solid var(--agri-border) !important;
+}
+
+.high-contrast .navbar-nav .nav-link {
+    color: var(--agri-background) !important;
+}
+
+.high-contrast .navbar-nav .nav-link:hover,
+.high-contrast .navbar-nav .nav-link:focus {
+    background: var(--agri-accent) !important;
+    color: var(--agri-text) !important;
+}
+
+/* ==========================================
+   LARGE TEXT MODE
+   ========================================== */
+
+.large-text {
+    font-size: 120% !important;
+}
+
+.large-text h1 { font-size: 3rem !important; }
+.large-text h2 { font-size: 2.5rem !important; }
+.large-text h3 { font-size: 2rem !important; }
+.large-text h4 { font-size: 1.75rem !important; }
+.large-text h5 { font-size: 1.5rem !important; }
+.large-text h6 { font-size: 1.25rem !important; }
+
+.large-text .display-1 { font-size: 6rem !important; }
+.large-text .display-2 { font-size: 5.5rem !important; }
+.large-text .display-3 { font-size: 5rem !important; }
+.large-text .display-4 { font-size: 4.5rem !important; }
+.large-text .display-5 { font-size: 4rem !important; }
+.large-text .display-6 { font-size: 3.5rem !important; }
+
+.large-text .btn-agri {
+    font-size: 1.25rem !important;
+    padding: 0.75rem 1.5rem !important;
+}
+
+.large-text .form-control,
+.large-text .form-select {
+    font-size: 1.125rem !important;
+    padding: 0.75rem 1rem !important;
+}
+
+.large-text .navbar-nav .nav-link {
+    font-size: 1.125rem !important;
+}
+
+.large-text .card-agri {
+    font-size: 1.125rem !important;
+}
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+}
+
+.reduced-motion .hero-icon-pulse {
+    animation: none !important;
+}
+
+.reduced-motion .scroll-indicator {
+    animation: none !important;
+}
+
+.reduced-motion .sensor-card:hover {
+    transform: none !important;
+}
+
+.reduced-motion .card-agri:hover {
+    transform: none !important;
+}
+
+.reduced-motion .btn-agri:hover {
+    transform: none !important;
+}
+
+/* ==========================================
+   ENHANCED COLOR CONTRAST UTILITIES
+   ========================================== */
+
+.text-high-contrast {
+    color: #000000 !important;
+}
+
+.bg-high-contrast {
+    background-color: #ffffff !important;
+}
+
+.border-high-contrast {
+    border-color: #000000 !important;
+}
+
+/* Status indicators with enhanced contrast */
+.status-optimal {
+    background-color: #d4edda !important;
+    color: #155724 !important;
+    border: 1px solid #c3e6cb !important;
+}
+
+.status-warning {
+    background-color: #fff3cd !important;
+    color: #856404 !important;
+    border: 1px solid #ffeaa7 !important;
+}
+
+.status-danger {
+    background-color: #f8d7da !important;
+    color: #721c24 !important;
+    border: 1px solid #f5c6cb !important;
+}
+
+.status-info {
+    background-color: #d1ecf1 !important;
+    color: #0c5460 !important;
+    border: 1px solid #bee5eb !important;
+}
+
+/* High contrast mode overrides */
+.high-contrast .status-optimal {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border: 2px solid #000000 !important;
+}
+
+.high-contrast .status-warning {
+    background-color: #ffff00 !important;
+    color: #000000 !important;
+    border: 2px solid #000000 !important;
+}
+
+.high-contrast .status-danger {
+    background-color: #ff0000 !important;
+    color: #ffffff !important;
+    border: 2px solid #000000 !important;
+}
+
+.high-contrast .status-info {
+    background-color: #0000ff !important;
+    color: #ffffff !important;
+    border: 2px solid #000000 !important;
+}
+
+/* ==========================================
+   LANGUAGE SELECTOR STYLES
+   ========================================== */
+
+.language-selector {
+    position: relative;
+    display: inline-block;
+}
+
+.language-selector .dropdown-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: transparent;
+    border: 2px solid var(--agri-primary);
+    color: var(--agri-primary);
+    border-radius: 0.375rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.language-selector .dropdown-toggle:hover,
+.language-selector .dropdown-toggle:focus {
+    background: var(--agri-primary);
+    color: white;
+    outline: 3px solid rgba(45, 106, 79, 0.3);
+}
+
+.language-selector .language-flag {
+    font-size: 1.25rem;
+}
+
+.language-selector .language-name {
+    font-weight: 500;
+}
+
+.language-selector .dropdown-menu {
+    min-width: 200px;
+    border: 2px solid var(--agri-primary);
+    border-radius: 0.375rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.language-selector .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    color: var(--agri-text);
+    transition: background-color 0.2s ease;
+}
+
+.language-selector .dropdown-item:hover,
+.language-selector .dropdown-item:focus {
+    background-color: var(--agri-light);
+    color: var(--agri-primary);
+}
+
+.language-selector .dropdown-item.active {
+    background-color: var(--agri-primary);
+    color: white;
+}
+
+.language-selector .dropdown-item i {
+    color: var(--agri-primary);
+}
+
+.language-selector .dropdown-item.active i {
+    color: white;
+}
+
+/* RTL Support */
+.rtl {
+    direction: rtl;
+    text-align: right;
+}
+
+.rtl .language-selector .dropdown-menu {
+    right: 0;
+    left: auto;
+}
+
+.rtl .navbar-nav {
+    margin-left: 0;
+    margin-right: auto;
+}
+
+.rtl .ms-auto {
+    margin-left: 0 !important;
+    margin-right: auto !important;
+}
+
+/* ==========================================
+   ACCESSIBILITY SETTINGS PANEL
+   ========================================== */
+
+.accessibility-settings-panel {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 400px;
+    height: 100vh;
+    background: white;
+    border-left: 3px solid var(--agri-primary);
+    box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+    padding: 2rem;
+    z-index: 1050;
+    transition: right 0.3s ease;
+    overflow-y: auto;
+}
+
+.accessibility-settings-panel.open {
+    right: 0;
+}
+
+.accessibility-settings-panel h2 {
+    color: var(--agri-primary);
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.settings-group {
+    margin-bottom: 1.5rem;
+}
+
+.switch {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+    background-color: #ccc;
+    border-radius: 24px;
+    transition: 0.3s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+input:checked + .slider {
+    background-color: var(--agri-primary);
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+.switch input:focus + .slider {
+    box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.3);
+}
+
+.label-text {
+    flex: 1;
+    user-select: none;
+}
+
+/* ==========================================
+   FORM ACCESSIBILITY ENHANCEMENTS
+   ========================================== */
+
+.form-control:focus,
+.form-select:focus,
+textarea:focus {
+    border-color: var(--agri-primary);
+    box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.25);
+    outline: none;
+}
+
+.form-control:invalid,
+.form-select:invalid,
+textarea:invalid {
+    border-color: var(--agri-danger);
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.25);
+}
+
+.form-control:valid,
+.form-select:valid,
+textarea:valid {
+    border-color: var(--agri-success);
+}
+
+.error-message {
+    color: var(--agri-danger);
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.error-message::before {
+    content: "⚠";
+    font-weight: bold;
+}
+
+/* Required field indicators */
+.form-label.required::after {
+    content: " *";
+    color: var(--agri-danger);
+    font-weight: bold;
+}
+
+/* ==========================================
+   DYNAMIC CONTENT INDICATORS
+   ========================================== */
+
+[data-loading="true"] {
+    position: relative;
+    pointer-events: none;
+}
+
+[data-loading="true"]::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+[data-loading="true"]::before {
+    content: "⏳";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2rem;
+    z-index: 11;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Live region indicators */
+[aria-live] {
+    position: relative;
+}
+
+[aria-live="polite"]::after {
+    content: "🔇";
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    font-size: 0.75rem;
+    opacity: 0.5;
+}
+
+[aria-live="assertive"]::after {
+    content: "🔊";
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    font-size: 0.75rem;
+    color: var(--agri-warning);
+}
+
+/* ==========================================
+   TOUCH TARGET ENHANCEMENTS
+   ========================================== */
+
+.touch-target {
+    min-height: 44px;
+    min-width: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    position: relative;
+}
+
+.btn-agri,
+.nav-link,
+.dropdown-item,
+.form-control,
+.form-select,
+input[type="checkbox"],
+input[type="radio"] {
+    min-height: 44px;
+}
+
+.form-check-input {
+    min-height: 44px;
+    min-width: 44px;
+    margin-top: 0;
+}
+
+/* ==========================================
+   PRINT ACCESSIBILITY
+   ========================================== */
+
+@media print {
+    .skip-link,
+    .accessibility-settings-panel,
+    .language-selector,
+    .navbar,
+    .btn-agri,
+    .no-print {
+        display: none !important;
+    }
+    
+    * {
+        background: white !important;
+        color: black !important;
+        box-shadow: none !important;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+        page-break-after: avoid;
+    }
+    
+    p, li {
+        page-break-inside: avoid;
+    }
+    
+    a[href^="http"]:after {
+        content: " (" attr(href) ")";
+        font-size: 0.8em;
+        color: #666;
+    }
+    
+    .page-break {
+        page-break-before: always;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE ACCESSIBILITY
+   ========================================== */
+
+@media (max-width: 768px) {
+    .accessibility-settings-panel {
+        width: 100vw;
+        right: -100vw;
+    }
+    
+    .language-selector .dropdown-menu {
+        min-width: 150px;
+    }
+    
+    .skip-link {
+        font-size: 1rem;
+        padding: 0.75rem 1rem;
+    }
+    
+    /* Larger touch targets on mobile */
+    .btn-agri,
+    .nav-link,
+    .dropdown-item {
+        min-height: 48px;
+    }
+}
+
+@media (max-width: 576px) {
+    .language-selector .dropdown-menu {
+        min-width: 120px;
+    }
+    
+    .language-selector .dropdown-item {
+        padding: 1rem;
+    }
+    
+    .switch {
+        gap: 0.75rem;
+    }
+    
+    .slider {
+        width: 60px;
+        height: 28px;
+    }
+    
+    .slider:before {
+        height: 22px;
+        width: 22px;
+    }
+    
+    input:checked + .slider:before {
+        transform: translateX(32px);
+    }
+}
+
+/* ==========================================
+   ANIMATION ALTERNATIVES
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ==========================================
+   HIGH CONTRAST MEDIA QUERY
+   ========================================== */
+
+@media (prefers-contrast: high) {
+    .card-agri {
+        border: 2px solid;
+    }
+    
+    .btn-agri {
+        border: 2px solid;
+    }
+    
+    .form-control,
+    .form-select {
+        border: 2px solid;
+    }
+}
+
+/* ==========================================
+   DARK MODE SUPPORT
+   ========================================== */
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --agri-text: #ffffff;
+        --agri-background: #1a1a1a;
+        --agri-light: #2d2d2d;
+        --agri-dark: #000000;
+        --agri-primary: #52b788;
+        --agri-secondary: #95d5b2;
+        --agri-border: #404040;
+    }
+}
+
+/* Dark mode high contrast */
+@media (prefers-color-scheme: dark) and (prefers-contrast: high) {
+    .high-contrast {
+        --agri-primary: #ffffff;
+        --agri-secondary: #000000;
+        --agri-text: #ffffff;
+        --agri-background: #000000;
+        --agri-border: #ffffff;
+    }
+}

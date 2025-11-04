@@ -97,8 +97,8 @@
                                         <span class="badge bg-primary me-2">{{ post.community.name }}</span>
                                         {% endif %}
                                         <small class="text-muted">
-                                            Posted by u/{{ post.author.username }}
-                                            {{ post.created_at|timesince }}
+                                            Posted by u/{{ post.author.username if post.author and post.author.username else "Unknown" }}
+                                            {% if post.created_at %}{{ post.created_at|timesince }}{% else %}Just now{% endif %}
                                             {% if post.is_stickied %}
                                             <span class="badge bg-warning ms-2">Pinned</span>
                                             {% endif %}
@@ -188,8 +188,8 @@
                                         </div>
                                         <div class="col">
                                             <div class="d-flex align-items-center mb-2">
-                                                <strong class="me-2">u/{{ comment.author.username }}</strong>
-                                                <small class="text-muted">{{ comment.created_at|timesince }}</small>
+                                                <strong class="me-2">u/{{ comment.author.username if comment.author and comment.author.username else "Unknown" }}</strong>
+                                                <small class="text-muted">{% if comment.created_at %}{{ comment.created_at|timesince }}{% else %}Just now{% endif %}</small>
                                                 {% if comment.is_deleted %}
                                                 <span class="badge bg-secondary ms-2">Deleted</span>
                                                 {% endif %}
@@ -254,9 +254,9 @@
                             <h6 class="mb-0">About the Author</h6>
                         </div>
                         <div class="card-body text-center">
-                            <img src="https://ui-avatars.com/api/?name={{ post.author.username }}&background=2e7d32&color=fff&size=80"
+                            <img src="https://ui-avatars.com/api/?name={{ post.author.username if post.author and post.author.username else "Unknown" }}&background=2e7d32&color=fff&size=80"
                                  alt="Author" class="rounded-circle mb-3">
-                            <h6>u/{{ post.author.username }}</h6>
+                            <h6>u/{{ post.author.username if post.author and post.author.username else "Unknown" }}</h6>
                             <p class="text-muted small">Community member</p>
                             {% if current_user.is_authenticated and current_user.id != post.author.id %}
                             <button class="btn btn-outline-primary btn-sm">Follow</button>
@@ -312,7 +312,7 @@
             e.preventDefault();
             const content = document.getElementById('commentContent').value;
 
-            fetch(`/community/comment/${{{ post.id }}}`, {
+            fetch(`/community/comment/${post.id}`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',

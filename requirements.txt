@@ -1,12 +1,14 @@
-Flask
-Flask-Cors
-PyPDF2
-requests
-python-dotenv
-numpy
-sentence-transformers
-faiss-cpu
-huggingface-hub
-transformers
-torch
-werkzeug
+# AgriGenius Smart Agriculture Platform - Core Dependencies
+Flask==2.3.3
+Flask-Cors==4.0.0
+Flask-SQLAlchemy==3.0.5
+PyPDF2==3.0.1
+requests==2.31.0
+python-dotenv==1.0.0
+numpy==1.24.3
+torch==2.0.1
+transformers==4.35.0
+sentence-transformers==2.2.2
+faiss-cpu==1.7.4
+huggingface-hub==0.17.1
+werkzeug==2.3.7

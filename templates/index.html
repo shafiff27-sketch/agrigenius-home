@@ -3,16 +3,167 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AgriGenius</title>
+    <title>AgriGenius - Smart Agriculture Platform</title>
+    <meta name="description" content="Transform your farming with AI-powered insights, real-time monitoring, and GPU-accelerated RAG technology">
+
+    <!-- Stylesheets -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Favicon -->
+    <link rel="icon" href="{{ url_for('static', filename='images/sprout.png') }}" type="image/png">
+
+    <style>
+        .landing-hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 50%, #43a047 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .landing-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,101.3C1248,85,1344,75,1392,69.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            opacity: 0.3;
+        }
+
+        .landing-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+        }
+
+        .landing-icon {
+            font-size: 5rem;
+            margin-bottom: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .landing-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .landing-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .landing-features {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 3rem 0;
+        }
+
+        .feature-badge {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.3s ease;
+        }
+
+        .feature-badge:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-5px);
+        }
+
+        .cta-button {
+            background: white;
+            color: #2e7d32;
+            padding: 1.25rem 3rem;
+            border-radius: 50px;
+            font-size: 1.25rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            color: #1b5e20;
+        }
+
+        @media (max-width: 768px) {
+            .landing-title { font-size: 2.5rem; }
+            .landing-subtitle { font-size: 1.2rem; }
+            .landing-icon { font-size: 3.5rem; }
+        }
+    </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Welcome to AgriGenius</h1>
-        <p>Your comprehensive agricultural platform with AMD GPU-compatible RAG system</p>
-        <div class="links">
-            <a href="/chat">Chat with AI Assistant</a>
+    <div class="landing-hero">
+        <div class="landing-content">
+            <div class="landing-icon">
+                <i class="fas fa-seedling"></i>
+            </div>
+            <h1 class="landing-title">Welcome to AgriGenius</h1>
+            <p class="landing-subtitle">
+                Transform your farming with GPU-accelerated AI insights, real-time IoT monitoring,
+                and intelligent agricultural guidance powered by advanced RAG technology
+            </p>
+
+            <div class="landing-features">
+                <div class="feature-badge">
+                    <i class="fas fa-brain"></i>
+                    <span>AI-Powered Insights</span>
+                </div>
+                <div class="feature-badge">
+                    <i class="fas fa-microchip"></i>
+                    <span>GPU Accelerated</span>
+                </div>
+                <div class="feature-badge">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Real-time Monitoring</span>
+                </div>
+            </div>
+
+            <a href="/home" class="cta-button">
+                <i class="fas fa-rocket me-2"></i>
+                Get Started
+            </a>
+
+            <div class="mt-4">
+                <a href="/chat" class="text-white text-decoration-none opacity-75 hover-opacity-100">
+                    <i class="fas fa-comments me-2"></i>
+                    Or chat with AI Assistant directly
+                </a>
+            </div>
         </div>
     </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

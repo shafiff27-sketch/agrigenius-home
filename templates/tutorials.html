@@ -61,6 +61,88 @@
             transform: scale(1.05);
             box-shadow: 0 4px 15px rgba(0,0,0,0.2);
         }
+
+        .tutorial-progress-ring {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: conic-gradient(#28a745 0% 75%, #e9ecef 75% 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: auto;
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .tutorial-search-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tutorial-search-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .tutorial-enhanced-filter {
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .tutorial-enhanced-filter:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            outline: none;
+        }
+
+        .tutorial-difficulty-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .difficulty-beginner { background: #28a745; color: white; }
+        .difficulty-intermediate { background: #ffc107; color: #212529; }
+        .difficulty-advanced { background: #dc3545; color: white; }
+
+        .tutorial-interaction-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .tutorial-interaction-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
     </style>
 </head>
 <body data-theme="light">
@@ -76,6 +158,51 @@
                     <p class="lead text-white-50 mb-4">
                         Master agricultural skills with our comprehensive tutorial series
                     </p>
+                </div>
+            </div>
+
+            <!-- Enhanced Search Panel -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="tutorial-search-panel" data-aos="fade-up">
+                        <form class="row g-3" id="tutorialSearchForm">
+                            <div class="col-lg-4">
+                                <label for="tutorialSearch" class="form-label">
+                                    <i class="fas fa-search me-2"></i>Search Tutorials
+                                </label>
+                                <input type="text" class="form-control tutorial-enhanced-filter" 
+                                       id="tutorialSearch" placeholder="e.g., organic farming, pest control...">
+                            </div>
+                            <div class="col-lg-3">
+                                <label for="difficultyFilter" class="form-label">
+                                    <i class="fas fa-signal me-2"></i>Difficulty Level
+                                </label>
+                                <select class="form-select tutorial-enhanced-filter" id="difficultyFilter">
+                                    <option value="">All Levels</option>
+                                    <option value="beginner">Beginner</option>
+                                    <option value="intermediate">Intermediate</option>
+                                    <option value="advanced">Advanced</option>
+                                </select>
+                            </div>
+                            <div class="col-lg-3">
+                                <label for="durationFilter" class="form-label">
+                                    <i class="fas fa-clock me-2"></i>Duration
+                                </label>
+                                <select class="form-select tutorial-enhanced-filter" id="durationFilter">
+                                    <option value="">Any Duration</option>
+                                    <option value="short">Short (< 30 min)</option>
+                                    <option value="medium">Medium (30 min - 2 hours)</option>
+                                    <option value="long">Long (2+ hours)</option>
+                                </select>
+                            </div>
+                            <div class="col-lg-2">
+                                <label class="form-label">&nbsp;</label>
+                                <button type="submit" class="btn tutorial-interaction-btn w-100">
+                                    <i class="fas fa-search me-1"></i>Search
+                                </button>
+                            </div>
+                        </form>
+                    </div>
                 </div>
             </div>
 

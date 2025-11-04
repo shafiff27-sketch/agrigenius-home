@@ -1,0 +1,194 @@
+{
+  "meta": {
+    "title": "AgriGenius - Smart Farming Platform",
+    "description": "Modern agricultural platform with IoT sensors, AI insights, and community knowledge for smart farming."
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "warning": "Warning",
+    "info": "Information",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
+    "previous": "Previous",
+    "next": "Next",
+    "back": "Back",
+    "forward": "Forward",
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "profile": "Profile",
+    "settings": "Settings",
+    "help": "Help",
+    "contact": "Contact",
+    "logout": "Logout",
+    "login": "Login",
+    "signup": "Sign Up"
+  },
+  "navigation": {
+    "main_menu": "Main navigation",
+    "skip_to_content": "Skip to main content",
+    "skip_to_navigation": "Skip to navigation",
+    "current_page": "Current page",
+    "breadcrumb_home": "Home",
+    "menu_toggle": "Toggle navigation menu",
+    "close_menu": "Close menu"
+  },
+  "agriculture": {
+    "smart_farming": "Smart Farming for the Future",
+    "hero_title": "Smart Farming for the Future",
+    "hero_subtitle": "Empower your farm with AI-powered insights, real-time monitoring, and community knowledge. Join thousands of farmers transforming agriculture.",
+    "ai_assistant": "Ask AI Assistant",
+    "view_dashboard": "View Dashboard",
+    "live_farm_intelligence": "Live Farm Intelligence",
+    "monitor_subtitle": "Monitor your farm's vital signs in real-time with AI-powered insights",
+    "essential_tools": "Essential Farming Tools",
+    "tools_subtitle": "Everything you need to optimize your agricultural operations",
+    "ai_farm_insights": "AI Farm Insights",
+    "ai_insights_desc": "Get intelligent recommendations based on soil data, weather patterns, and crop health. Make data-driven decisions for better yields.",
+    "iot_monitoring": "IoT Monitoring",
+    "iot_desc": "Monitor soil moisture, temperature, pH levels, and nutrients with real-time sensor data. Get instant alerts when conditions change.",
+    "farmer_community": "Farmer Community",
+    "community_desc": "Connect with experienced farmers, share knowledge, and learn best practices. Access thousands of articles and tutorials."
+  },
+  "dashboard": {
+    "sensors": {
+      "temperature": "Temperature",
+      "humidity": "Humidity", 
+      "soil_moisture": "Soil Moisture",
+      "soil_ph": "Soil pH",
+      "optimal_range": "Optimal range",
+      "good_moisture": "Good moisture",
+      "irrigation_needed": "Irrigation needed",
+      "ideal_acidity": "Ideal acidity"
+    },
+    "recommendations": {
+      "title": "AI Recommendations",
+      "irrigation_title": "Irrigation Recommendation",
+      "irrigation_desc": "Soil moisture is below optimal levels. Consider irrigation in the next 2-3 hours for best results.",
+      "schedule": "Schedule",
+      "weather_alert": "Weather Alert",
+      "weather_desc": "Light rain expected tomorrow. Cover sensitive crops and adjust irrigation schedule.",
+      "details": "Details",
+      "crop_health": "Crop Health Status",
+      "health_desc": "All monitored crops are healthy. No disease indicators detected in the past 48 hours.",
+      "report": "Report"
+    },
+    "quick_actions": {
+      "title": "Quick Actions",
+      "weather_forecast": "Check Weather Forecast",
+      "schedule_irrigation": "Schedule Irrigation",
+      "log_activity": "Log Farm Activity",
+      "generate_reports": "Generate Reports"
+    }
+  },
+  "accessibility": {
+    "application_title": "AgriGenius - Smart Farming Platform",
+    "language_detected": "We detected your browser language as {detected}. Would you like to switch from {current}?",
+    "skip_to_content": "Skip to main content",
+    "skip_to_navigation": "Skip to navigation",
+    "keyboard_help": "Keyboard navigation help",
+    "screen_reader_help": "Screen reader help",
+    "high_contrast_mode": "High contrast mode",
+    "large_text_mode": "Large text mode",
+    "reduce_motion": "Reduce motion",
+    "focus_indicators": "Enhanced focus indicators",
+    "table_of_contents": "Table of contents",
+    "main_content": "Main content",
+    "sidebar": "Sidebar",
+    "footer": "Footer",
+    "form_labels": {
+      "search_placeholder": "Search...",
+      "email_placeholder": "Email address",
+      "password_placeholder": "Password",
+      "name_placeholder": "Full name",
+      "farm_name_placeholder": "Farm name"
+    }
+  },
+  "forms": {
+    "contact": {
+      "title": "Contact Us",
+      "name": "Name",
+      "email": "Email",
+      "subject": "Subject",
+      "message": "Message",
+      "submit": "Send Message"
+    },
+    "login": {
+      "title": "Login",
+      "email": "Email Address",
+      "password": "Password",
+      "remember": "Remember me",
+      "forgot_password": "Forgot password?",
+      "submit": "Sign In",
+      "no_account": "Don't have an account?"
+    },
+    "signup": {
+      "title": "Create Account",
+      "first_name": "First Name",
+      "last_name": "Last Name",
+      "email": "Email Address",
+      "password": "Password",
+      "confirm_password": "Confirm Password",
+      "farm_size": "Farm Size (acres)",
+      "farm_type": "Farm Type",
+      "submit": "Create Account",
+      "have_account": "Already have an account?"
+    }
+  },
+  "community": {
+    "articles": {
+      "title": "Articles",
+      "subtitle": "Learn from agricultural experts and fellow farmers",
+      "search_placeholder": "Search articles...",
+      "categories": "Categories",
+      "recent": "Recent Articles",
+      "popular": "Popular Articles",
+      "read_more": "Read More",
+      "likes": "likes",
+      "views": "views"
+    },
+    "tutorials": {
+      "title": "Tutorials",
+      "subtitle": "Step-by-step guides for modern farming",
+      "beginner": "Beginner",
+      "intermediate": "Intermediate", 
+      "advanced": "Advanced",
+      "enroll": "Enroll",
+      "duration": "Duration"
+    }
+  },
+  "errors": {
+    "404": {
+      "title": "Page Not Found",
+      "message": "Sorry, the page you're looking for doesn't exist.",
+      "back_home": "Back to Home"
+    },
+    "500": {
+      "title": "Server Error",
+      "message": "Something went wrong on our end. Please try again later.",
+      "contact_support": "Contact Support"
+    },
+    "access_denied": {
+      "title": "Access Denied",
+      "message": "You don't have permission to access this page."
+    }
+  },
+  "success_stories": {
+    "title": "Farmer Success Stories",
+    "subtitle": "Real results from real farmers using AgriGenius",
+    "featured_story": "Featured Success Story",
+    "top_performer": "Top Performer",
+    "disease_prevention": "Disease Prevention Expert",
+    "timing_master": "Timing Master",
+    "yield_increase": "Yield Increase",
+    "water_savings": "Water Savings",
+    "roi_improvement": "ROI Improvement"
+  }
+}

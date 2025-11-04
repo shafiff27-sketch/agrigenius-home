@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Agriculture Mapping - AgriGenius</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Leaflet CSS -->
+    <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-green: #2E7D32;
+            --secondary-green: #4CAF50;
+            --light-green: #E8F5E8;
+            --dark-green: #1B5E20;
+            --accent-orange: #FF9800;
+            --accent-blue: #2196F3;
+            --text-dark: #2C3E50;
+            --text-light: #6C757D;
+            --bg-light: #F8F9FA;
+            --border-color: #DEE2E6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Enhanced Navigation */
+        .smart-navbar {
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            box-shadow: 0 2px 20px rgba(46, 125, 50, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+            border-radius: 0 0 2rem 2rem;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Map Container */
+        .map-container {
+            height: 70vh;
+            min-height: 500px;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        #smart-ag-map {
+            height: 100%;
+            width: 100%;
+        }
+
+        /* Map Controls Styling */
+        .sensor-control, .farm-control {
+            background: white;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 0.5rem;
+        }
+
+        .sensor-control h6, .farm-control h6 {
+            margin-bottom: 0.75rem;
+            color: var(--primary-green);
+            font-weight: 600;
+        }
+
+        .sensor-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            padding: 0.25rem 0;
+        }
+
+        .sensor-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .sensor-value {
+            font-weight: 600;
+            color: var(--primary-green);
+        }
+
+        /* Control Panels */
+        .control-panel {
+            min-width: 200px;
+        }
+
+        /* Popup Styling */
+        .soil-popup, .boundary-popup, .sensor-popup, .crop-popup, .irrigation-popup {
+            font-size: 0.9rem;
+        }
+
+        .soil-popup h5, .boundary-popup h5, .sensor-popup h5, .crop-popup h5, .irrigation-popup h5 {
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .soil-details p {
+            margin-bottom: 0.25rem;
+        }
+
+        .sensor-readings h6 {
+            color: var(--accent-blue);
+            margin: 0.5rem 0 0.25rem 0;
+            font-size: 0.8rem;
+        }
+
+        /* Data Panel */
+        .data-panel {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            height: fit-content;
+            position: sticky;
+            top: 2rem;
+        }
+
+        .data-panel h4 {
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .data-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .data-section h6 {
+            color: var(--text-dark);
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            border-bottom: 2px solid var(--light-green);
+            padding-bottom: 0.25rem;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .stat-value {
+            font-weight: 600;
+            color: var(--primary-green);
+        }
+
+        /* Action Buttons */
+        .action-btn {
+            background: linear-gradient(135deg, var(--secondary-green), var(--primary-green));
+            border: none;
+            border-radius: 0.5rem;
+            padding: 0.5rem 1rem;
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-bottom: 0.5rem;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+            color: white;
+        }
+
+        .action-btn.secondary {
+            background: linear-gradient(135deg, var(--accent-blue), #1976D2);
+        }
+
+        /* Alerts */
+        .smart-alert {
+            border-radius: 0.75rem;
+            border: none;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .smart-alert.critical {
+            background: linear-gradient(135deg, #FFEBEE, #FFFFFF);
+            border-left: 4px solid #F44336;
+            color: #C62828;
+        }
+
+        .smart-alert.warning {
+            background: linear-gradient(135deg, #FFF3E0, #FFFFFF);
+            border-left: 4px solid #FF9800;
+            color: #E65100;
+        }
+
+        .smart-alert.success {
+            background: linear-gradient(135deg, #E8F5E8, #FFFFFF);
+            border-left: 4px solid #4CAF50;
+            color: #2E7D32;
+        }
+
+        .smart-alert.info {
+            background: linear-gradient(135deg, #E3F2FD, #FFFFFF);
+            border-left: 4px solid #2196F3;
+            color: #1565C0;
+        }
+
+        /* Loading States */
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Offline Indicator */
+        .offline-indicator {
+            background: linear-gradient(135deg, #FF9800, #F57C00);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(255, 152, 0, 0.3);
+            display: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .map-container {
+                height: 60vh;
+                min-height: 400px;
+            }
+            
+            .data-panel {
+                position: static;
+                margin-top: 1rem;
+            }
+            
+            .sensor-control, .farm-control {
+                min-width: 150px;
+            }
+        }
+
+        /* Soil Analysis Modal */
+        .soil-analysis-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+
+        .soil-analysis-modal .modal-content {
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        /* Farm Visualization Cards */
+        .farm-stats {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 1.5rem;
+        }
+
+        .farm-stat-card {
+            text-align: center;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            background: linear-gradient(135deg, var(--light-green), #FFFFFF);
+            margin-bottom: 1rem;
+        }
+
+        .farm-stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 0.25rem;
+        }
+
+        .farm-stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Export/Import Buttons */
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        .file-input-wrapper input[type=file] {
+            position: absolute;
+            left: -9999px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Enhanced Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark smart-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('home') }}">
+                <i class="fas fa-seedling me-2"></i>AgriGenius
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('home') }}">
+                            <i class="fas fa-home me-1"></i>Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('smart_agriculture_dashboard') }}">
+                            <i class="fas fa-brain me-1"></i>Smart Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{{ url_for('smart_agriculture_maps') }}">
+                            <i class="fas fa-map-marked-alt me-1"></i>Farm Mapping
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('chat') }}">
+                            <i class="fas fa-comments me-1"></i>AI Chat
+                        </a>
+                    </li>
+                    {% if current_user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('profile') }}">
+                            <i class="fas fa-user me-1"></i>Profile
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Offline Indicator -->
+    <div class="offline-indicator" id="offline-indicator">
+        <i class="fas fa-wifi me-2"></i>Offline Mode - Cached Data Active
+    </div>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="page-title" data-aos="fade-up">
+                        <i class="fas fa-map-marked-alt me-3"></i>Smart Agriculture Mapping
+                    </h1>
+                    <p class="page-subtitle" data-aos="fade-up" data-aos-delay="100">
+                        Interactive soil analysis, farm boundaries, and sensor visualization
+                    </p>
+                </div>
+                <div class="col-lg-4 text-lg-end" data-aos="fade-up" data-aos-delay="200">
+                    <button class="btn action-btn me-2" onclick="window.smartMap.fitToFarm()">
+                        <i class="fas fa-expand-arrows-alt me-2"></i>Fit to Farm
+                    </button>
+                    <button class="btn action-btn secondary" onclick="exportFarmData()">
+                        <i class="fas fa-download me-2"></i>Export Data
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Map Column -->
+            <div class="col-lg-9">
+                <!-- Smart Alerts -->
+                <div id="smart-alerts">
+                    <!-- Dynamic alerts will be inserted here -->
+                </div>
+
+                <!-- Map Container -->
+                <div class="map-container" data-aos="fade-up">
+                    <div id="smart-ag-map"></div>
+                </div>
+
+                <!-- Farm Statistics -->
+                <div class="row mt-4">
+                    <div class="col-md-3">
+                        <div class="farm-stat-card" data-aos="fade-up" data-aos-delay="100">
+                            <div class="farm-stat-value" id="total-area">2.5</div>
+                            <div class="farm-stat-label">Total Hectares</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="farm-stat-card" data-aos="fade-up" data-aos-delay="200">
+                            <div class="farm-stat-value" id="active-sensors">3</div>
+                            <div class="farm-stat-label">Active Sensors</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="farm-stat-card" data-aos="fade-up" data-aos-delay="300">
+                            <div class="farm-stat-value" id="crop-areas">2</div>
+                            <div class="farm-stat-label">Crop Areas</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="farm-stat-card" data-aos="fade-up" data-aos-delay="400">
+                            <div class="farm-stat-value" id="soil-zones">2</div>
+                            <div class="farm-stat-label">Soil Zones</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Panel Column -->
+            <div class="col-lg-3">
+                <div class="data-panel" data-aos="fade-left">
+                    <h4>
+                        <i class="fas fa-chart-bar me-2"></i>Farm Analytics
+                    </h4>
+
+                    <!-- Current Conditions -->
+                    <div class="data-section">
+                        <h6>Current Conditions</h6>
+                        <div class="stat-item">
+                            <span class="stat-label">Temperature</span>
+                            <span class="stat-value" id="panel-temp">--°C</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Soil Moisture</span>
+                            <span class="stat-value" id="panel-moisture">--%</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">pH Level</span>
+                            <span class="stat-value" id="panel-ph">--</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Humidity</span>
+                            <span class="stat-value" id="panel-humidity">--%</span>
+                        </div>
+                    </div>
+
+                    <!-- Crop Status -->
+                    <div class="data-section">
+                        <h6>Crop Status</h6>
+                        <div class="stat-item">
+                            <span class="stat-label">Tomatoes</span>
+                            <span class="badge bg-success">Flowering</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Lettuce</span>
+                            <span class="badge bg-info">Vegetative</span>
+                        </div>
+                    </div>
+
+                    <!-- Irrigation Status -->
+                    <div class="data-section">
+                        <h6>Irrigation Systems</h6>
+                        <div class="stat-item">
+                            <span class="stat-label">Zone A (Drip)</span>
+                            <span class="badge bg-success">Active</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Zone B (Sprinkler)</span>
+                            <span class="badge bg-warning">Scheduled</span>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="data-section">
+                        <h6>Quick Actions</h6>
+                        <button class="action-btn" onclick="refreshSensorData()">
+                            <i class="fas fa-sync-alt me-2"></i>Refresh Data
+                        </button>
+                        <button class="action-btn" onclick="triggerIrrigation()">
+                            <i class="fas fa-tint me-2"></i>Start Irrigation
+                        </button>
+                        <button class="action-btn" onclick="analyzeSoil()">
+                            <i class="fas fa-flask me-2"></i>Analyze Soil
+                        </button>
+                        <button class="action-btn secondary" onclick="exportFarmData()">
+                            <i class="fas fa-download me-2"></i>Export Data
+                        </button>
+                        
+                        <!-- Import File Input -->
+                        <div class="file-input-wrapper mt-2">
+                            <button class="action-btn secondary w-100" onclick="document.getElementById('import-file').click()">
+                                <i class="fas fa-upload me-2"></i>Import Data
+                            </button>
+                            <input type="file" id="import-file" accept=".json" onchange="importFarmData(this)">
+                        </div>
+                    </div>
+
+                    <!-- Farm Management -->
+                    <div class="data-section">
+                        <h6>Management Tools</h6>
+                        <button class="action-btn" onclick="scheduleFertilization()">
+                            <i class="fas fa-leaf me-2"></i>Schedule Fertilization
+                        </button>
+                        <button class="action-btn" onclick="planHarvest()">
+                            <i class="fas fa-calendar-check me-2"></i>Plan Harvest
+                        </button>
+                        <button class="action-btn" onclick="generateReport()">
+                            <i class="fas fa-file-alt me-2"></i>Generate Report
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Farm Statistics Panel -->
+    <div class="container mt-4">
+        <div class="farm-stats" data-aos="fade-up">
+            <h4 class="mb-3">
+                <i class="fas fa-chart-line me-2"></i>Farm Performance Overview
+            </h4>
+            <div class="row">
+                <div class="col-md-4">
+                    <h6>Soil Health Index</h6>
+                    <div class="progress mb-2">
+                        <div class="progress-bar bg-success" style="width: 85%"></div>
+                    </div>
+                    <small class="text-muted">Excellent soil conditions</small>
+                </div>
+                <div class="col-md-4">
+                    <h6>Crop Health Score</h6>
+                    <div class="progress mb-2">
+                        <div class="progress-bar bg-info" style="width: 92%"></div>
+                    </div>
+                    <small class="text-muted">All crops performing well</small>
+                </div>
+                <div class="col-md-4">
+                    <h6>Water Efficiency</h6>
+                    <div class="progress mb-2">
+                        <div class="progress-bar bg-warning" style="width: 78%"></div>
+                    </div>
+                    <small class="text-muted">Room for optimization</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="{{ url_for('static', filename='js/smart-agriculture-maps.js') }}"></script>
+    
+    <script>
+        // Initialize AOS animations
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+
+        // Initialize the map when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeMapping();
+            setupOfflineDetection();
+            startDataRefresh();
+        });
+
+        // Global variables
+        let refreshInterval;
+        let mapInstance = null;
+
+        // Initialize mapping system
+        async function initializeMapping() {
+            try {
+                // Wait for map library to load
+                await new Promise(resolve => {
+                    if (window.SmartAgricultureMap) {
+                        resolve();
+                    } else {
+                        const checkMap = setInterval(() => {
+                            if (window.SmartAgricultureMap) {
+                                clearInterval(checkMap);
+                                resolve();
+                            }
+                        }, 100);
+                    }
+                });
+
+                // Initialize map
+                if (typeof SmartAgricultureMap !== 'undefined') {
+                    window.smartMap = new SmartAgricultureMap('smart-ag-map', {
+                        center: { lat: 40.7128, lng: -74.0060 },
+                        zoom: 14,
+                        showSoilData: true,
+                        showWeatherOverlay: true,
+                        showFarmBoundaries: true,
+                        showSensors: true
+                    });
+
+                    mapInstance = window.smartMap;
+                    
+                    // Set up map event listeners
+                    setupMapEventListeners();
+                } else {
+                    console.error('SmartAgricultureMap not loaded');
+                    showMapError();
+                }
+            } catch (error) {
+                console.error('Error initializing mapping:', error);
+                showMapError();
+            }
+        }
+
+        // Setup map event listeners
+        function setupMapEventListeners() {
+            if (window.smartMap && window.smartMap.map) {
+                // Update data panel when map interactions occur
+                window.smartMap.map.on('moveend zoomend', function() {
+                    updateLocationInfo();
+                });
+
+                // Update statistics when data loads
+                window.smartMap.map.whenReady(function() {
+                    setTimeout(updateFarmStatistics, 1000);
+                });
+            }
+        }
+
+        // Update farm statistics display
+        function updateFarmStatistics() {
+            if (window.smartMap) {
+                const farmData = window.smartMap.farmData;
+                
+                // Update statistics
+                document.getElementById('total-area').textContent = farmData.boundaries.reduce((sum, boundary) => sum + boundary.area_hectares, 0).toFixed(1);
+                document.getElementById('active-sensors').textContent = farmData.sensors.filter(s => s.status === 'active').length;
+                document.getElementById('crop-areas').textContent = farmData.crops.length;
+                document.getElementById('soil-zones').textContent = farmData.soilZones.length;
+            }
+        }
+
+        // Update location information
+        function updateLocationInfo() {
+            if (window.smartMap && window.smartMap.map) {
+                const center = window.smartMap.map.getCenter();
+                const zoom = window.smartMap.map.getZoom();
+                
+                // Could update location display or other map-related info
+                console.log(`Map center: ${center.lat.toFixed(4)}, ${center.lng.toFixed(4)}, Zoom: ${zoom}`);
+            }
+        }
+
+        // Setup offline detection
+        function setupOfflineDetection() {
+            window.addEventListener('online', function() {
+                hideOfflineIndicator();
+                showAlert('Connection restored', 'success');
+            });
+
+            window.addEventListener('offline', function() {
+                showOfflineIndicator();
+                showAlert('Working offline - using cached data', 'warning');
+            });
+
+            // Check initial connection status
+            if (!navigator.onLine) {
+                showOfflineIndicator();
+            }
+        }
+
+        // Offline indicator functions
+        function showOfflineIndicator() {
+            document.getElementById('offline-indicator').style.display = 'block';
+        }
+
+        function hideOfflineIndicator() {
+            document.getElementById('offline-indicator').style.display = 'none';
+        }
+
+        // Start automatic data refresh
+        function startDataRefresh() {
+            refreshInterval = setInterval(refreshSensorData, 60000); // Every minute
+        }
+
+        // Refresh sensor data
+        async function refreshSensorData() {
+            try {
+                if (window.smartMap) {
+                    await window.smartMap.refreshSensorData();
+                    updateDataPanel();
+                    updateSmartAlerts();
+                }
+            } catch (error) {
+                console.error('Error refreshing sensor data:', error);
+            }
+        }
+
+        // Update data panel with latest information
+        function updateDataPanel() {
+            if (window.smartMap && window.smartMap.sensorData) {
+                const data = window.smartMap.sensorData;
+                
+                document.getElementById('panel-temp').textContent = `${data.temperature}°C`;
+                document.getElementById('panel-moisture').textContent = `${data.soil_moisture}%`;
+                document.getElementById('panel-ph').textContent = data.ph_level;
+                document.getElementById('panel-humidity').textContent = `${data.humidity}%`;
+            }
+        }
+
+        // Update smart alerts
+        function updateSmartAlerts() {
+            const alertsContainer = document.getElementById('smart-alerts');
+            const alerts = [];
+            
+            // Generate alerts based on current conditions
+            if (window.smartMap && window.smartMap.sensorData) {
+                const data = window.smartMap.sensorData;
+                
+                if (data.temperature > 30) {
+                    alerts.push({
+                        type: 'warning',
+                        message: 'High temperature detected - consider providing shade for sensitive crops',
+                        icon: 'fas fa-thermometer-full'
+                    });
+                }
+                
+                if (data.soil_moisture < 40) {
+                    alerts.push({
+                        type: 'critical',
+                        message: 'Low soil moisture - irrigation needed immediately',
+                        icon: 'fas fa-tint'
+                    });
+                }
+                
+                if (data.ph_level < 6.0 || data.ph_level > 7.5) {
+                    alerts.push({
+                        type: 'warning',
+                        message: 'Soil pH outside optimal range - consider soil amendment',
+                        icon: 'fas fa-flask'
+                    });
+                }
+                
+                if (data.humidity > 80) {
+                    alerts.push({
+                        type: 'warning',
+                        message: 'High humidity - monitor for fungal diseases',
+                        icon: 'fas fa-cloud-rain'
+                    });
+                }
+            }
+            
+            // Display alerts
+            displaySmartAlerts(alerts);
+        }
+
+        // Display smart alerts
+        function displaySmartAlerts(alerts) {
+            const container = document.getElementById('smart-alerts');
+            
+            if (alerts.length === 0) {
+                container.innerHTML = '';
+                return;
+            }
+            
+            container.innerHTML = alerts.map(alert => `
+                <div class="smart-alert ${alert.type}">
+                    <i class="${alert.icon} me-2"></i>
+                    ${alert.message}
+                </div>
+            `).join('');
+        }
+
+        // Quick action functions
+        function triggerIrrigation() {
+            if (window.smartMap) {
+                window.smartMap.triggerIrrigation();
+            }
+        }
+
+        function scheduleFertilization() {
+            if (window.smartMap) {
+                window.smartMap.scheduleFertilization();
+            }
+        }
+
+        function analyzeSoil() {
+            if (window.smartMap) {
+                window.smartMap.analyzeSoil();
+            }
+        }
+
+        function planHarvest() {
+            showAlert('Harvest planning feature coming soon', 'info');
+        }
+
+        function generateReport() {
+            if (window.smartMap) {
+                window.smartMap.exportFarmData();
+            }
+        }
+
+        // Export/Import functions
+        function exportFarmData() {
+            if (window.smartMap) {
+                window.smartMap.exportFarmData();
+                showAlert('Farm data exported successfully', 'success');
+            }
+        }
+
+        function importFarmData(input) {
+            const file = input.files[0];
+            if (file && window.smartMap) {
+                window.smartMap.importFarmData(file);
+            }
+        }
+
+        // Error handling
+        function showMapError() {
+            const mapContainer = document.getElementById('smart-ag-map');
+            mapContainer.innerHTML = `
+                <div class="d-flex align-items-center justify-content-center h-100 bg-light">
+                    <div class="text-center">
+                        <i class="fas fa-exclamation-triangle text-warning mb-3" style="font-size: 3rem;"></i>
+                        <h5>Map Loading Error</h5>
+                        <p class="text-muted">Unable to load the mapping system. Please refresh the page.</p>
+                        <button class="btn btn-primary" onclick="location.reload()">
+                            <i class="fas fa-sync-alt me-2"></i>Refresh Page
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Alert system
+        function showAlert(message, type = 'info') {
+            const alertContainer = document.createElement('div');
+            alertContainer.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+            alertContainer.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px; max-width: 400px;';
+            
+            alertContainer.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(alertContainer);
+            
+            setTimeout(() => {
+                if (alertContainer.parentNode) {
+                    alertContainer.remove();
+                }
+            }, 5000);
+        }
+
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', function() {
+            if (refreshInterval) {
+                clearInterval(refreshInterval);
+            }
+        });
+
+        // Service Worker registration for offline functionality
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/static/js/service-worker.js')
+                    .then(function(registration) {
+                        console.log('ServiceWorker registration successful');
+                    })
+                    .catch(function(error) {
+                        console.log('ServiceWorker registration failed');
+                    });
+            });
+        }
+    </script>
+</body>
+</html>

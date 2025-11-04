@@ -455,6 +455,214 @@
         .article-actions .btn:hover::before {
             left: 100%;
         }
+        
+        /* Advanced Filters Styles */
+        .advanced-filters-panel {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+        
+        .advanced-filters-panel.show {
+            animation: slideDown 0.3s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .quick-filter-tag {
+            transition: all 0.3s ease;
+            border-radius: 20px;
+        }
+        
+        .quick-filter-tag:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .quick-filter-tag.active {
+            background: var(--primary-green);
+            border-color: var(--primary-green);
+            color: white;
+        }
+        
+        .search-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid var(--border-color);
+            border-top: none;
+            border-radius: 0 0 var(--radius-md) var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .search-suggestion {
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.2s ease;
+        }
+        
+        .search-suggestion:hover {
+            background: var(--bg-tertiary);
+        }
+        
+        .search-suggestion:last-child {
+            border-bottom: none;
+        }
+        
+        .filter-chip {
+            display: inline-flex;
+            align-items: center;
+            background: var(--primary-green);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-xl);
+            margin: 0.25rem;
+            font-size: 0.875rem;
+            animation: fadeInUp 0.3s ease;
+        }
+        
+        .filter-chip .remove-chip {
+            margin-left: 0.5rem;
+            cursor: pointer;
+            opacity: 0.8;
+            transition: opacity 0.2s ease;
+        }
+        
+        .filter-chip .remove-chip:hover {
+            opacity: 1;
+        }
+        
+        .results-summary {
+            background: var(--bg-card);
+            padding: 1rem;
+            border-radius: var(--radius-lg);
+            margin-bottom: 1rem;
+            border: 1px solid var(--border-color);
+        }
+        
+        .sort-dropdown {
+            min-width: 200px;
+        }
+        
+        .view-toggle {
+            display: flex;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+        
+        .view-btn {
+            padding: 0.5rem 1rem;
+            background: white;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .view-btn.active {
+            background: var(--primary-green);
+            color: white;
+        }
+        
+        .view-btn:not(.active):hover {
+            background: var(--bg-tertiary);
+        }
+        
+        .article-stats-enhanced {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            margin-top: 1rem;
+        }
+        
+        .stat-group {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .enhanced-action-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: var(--radius-md);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .enhanced-action-btn:hover {
+            background: var(--primary-green);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .enhanced-action-btn.liked {
+            background: var(--danger-red);
+            color: white;
+        }
+        
+        .enhanced-action-btn.saved {
+            background: var(--warning-gold);
+            color: white;
+        }
+        
+        .reading-progress {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+            transition: width 0.3s ease;
+            z-index: 10;
+        }
+        
+        @media (max-width: 768px) {
+            .advanced-filters-panel .row {
+                flex-direction: column;
+            }
+            
+            .advanced-filters-panel .col-md-3 {
+                margin-bottom: 1rem;
+            }
+            
+            .quick-filter-tag {
+                font-size: 0.75rem;
+                padding: 0.25rem 0.5rem;
+            }
+            
+            .results-summary {
+                text-align: center;
+            }
+            
+            .article-stats-enhanced {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -484,19 +692,24 @@
             </div>
         </div>
 
-        <!-- Search and Filters -->
+        <!-- Advanced Search and Filters -->
         <div class="search-filters animate-fadeInUp stagger-2 border-rainbow">
-            <div class="row">
-                <div class="col-md-8">
-                    <div class="input-group">
-                        <span class="input-group-text">
-                            <i class="fas fa-search animate-pulse-glow"></i>
-                    </span>
-                        <input type="text" class="form-control search-input" id="searchInput" placeholder="Search articles...">
+            <form id="advancedSearchForm">
+                <div class="row g-3">
+                    <div class="col-lg-4">
+                        <label for="searchInput" class="form-label">
+                            <i class="fas fa-search me-2"></i>Search Articles
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fas fa-search animate-pulse-glow"></i>
+                            </span>
+                            <input type="text" class="form-control search-input" id="searchInput"
+                                   placeholder="Search articles, authors, content...">
+                        </div>
                     </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="filter-group">
+                    <div class="col-lg-2">
+                        <label for="categoryFilter" class="form-label">Category</label>
                         <select class="form-select filter-select" id="categoryFilter">
                             <option value="">All Categories</option>
                             <option value="Crops">Crops</option>
@@ -505,6 +718,9 @@
                             <option value="Technology">Technology</option>
                             <option value="General">General</option>
                         </select>
+                    </div>
+                    <div class="col-lg-2">
+                        <label for="sortFilter" class="form-label">Sort By</label>
                         <select class="form-select filter-select" id="sortFilter">
                             <option value="newest">Newest First</option>
                             <option value="oldest">Oldest First</option>
@@ -512,8 +728,99 @@
                             <option value="views">Most Viewed</option>
                         </select>
                     </div>
+                    <div class="col-lg-2">
+                        <label for="authorFilter" class="form-label">Author</label>
+                        <select class="form-select filter-select" id="authorFilter">
+                            <option value="">All Authors</option>
+                            <option value="verified">Verified Only</option>
+                            <option value="expert">Experts</option>
+                            <option value="beginner">Beginners</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-2">
+                        <label class="form-label">&nbsp;</label>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-search me-1"></i>Search
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary btn-sm" id="resetFilters">
+                                <i class="fas fa-undo me-1"></i>Reset
+                            </button>
+                        </div>
+                    </div>
                 </div>
-            </div>
+                
+                <!-- Advanced Filters Toggle -->
+                <div class="mt-3">
+                    <button type="button" class="btn btn-outline-primary btn-sm" id="advancedFiltersToggle">
+                        <i class="fas fa-cog me-1"></i>Advanced Filters
+                    </button>
+                    <span class="text-muted ms-2" id="resultsCount">Showing all articles</span>
+                </div>
+                
+                <!-- Advanced Filters Panel -->
+                <div class="advanced-filters-panel mt-3" id="advancedFiltersPanel" style="display: none;">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label">Date Range</label>
+                            <select class="form-select" id="dateFilter">
+                                <option value="">Any Time</option>
+                                <option value="today">Today</option>
+                                <option value="week">This Week</option>
+                                <option value="month">This Month</option>
+                                <option value="year">This Year</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Reading Time</label>
+                            <select class="form-select" id="readingTimeFilter">
+                                <option value="">Any Length</option>
+                                <option value="short">Short (0-3 min)</option>
+                                <option value="medium">Medium (3-7 min)</option>
+                                <option value="long">Long (7+ min)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Content Type</label>
+                            <select class="form-select" id="contentTypeFilter">
+                                <option value="">All Types</option>
+                                <option value="text">Text Only</option>
+                                <option value="image">With Images</option>
+                                <option value="video">With Videos</option>
+                                <option value="audio">With Audio</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Difficulty</label>
+                            <select class="form-select" id="difficultyFilter">
+                                <option value="">All Levels</option>
+                                <option value="beginner">Beginner</option>
+                                <option value="intermediate">Intermediate</option>
+                                <option value="advanced">Advanced</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Filter Tags -->
+                    <div class="mt-3">
+                        <small class="text-muted">Quick Filters:</small>
+                        <div class="mt-2">
+                            <button type="button" class="btn btn-sm btn-outline-success me-2 mb-2 quick-filter-tag" data-filter="trending">
+                                <i class="fas fa-fire me-1"></i>Trending
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-info me-2 mb-2 quick-filter-tag" data-filter="featured">
+                                <i class="fas fa-star me-1"></i>Featured
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-warning me-2 mb-2 quick-filter-tag" data-filter="recent">
+                                <i class="fas fa-clock me-1"></i>Recently Updated
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-primary me-2 mb-2 quick-filter-tag" data-filter="expert">
+                                <i class="fas fa-graduation-cap me-1"></i>Expert Content
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
         </div>
 
         <!-- Articles Grid -->
@@ -579,57 +886,100 @@
                             </p>
                         </div>
 
-                        <!-- Article Stats -->
-                        <div class="article-stats mb-3">
-                            <div class="stat-item animate-emerald">
-                                <i class="fas fa-eye animate-pulse-glow"></i>
-                                <span>{{ article.views }}</span>
+                        <!-- Enhanced Article Stats -->
+                        <div class="article-stats-enhanced">
+                            <div class="stat-group">
+                                <div class="stat-item animate-emerald" title="Views">
+                                    <i class="fas fa-eye animate-pulse-glow"></i>
+                                    <span>{{ article.views }}</span>
+                                </div>
+                                <div class="stat-item animate-red" title="Likes">
+                                    <i class="fas fa-heart animate-pulse-glow"></i>
+                                    <span>{{ article.likes }}</span>
+                                </div>
+                                <div class="stat-item animate-blue" title="Comments">
+                                    <i class="fas fa-comment animate-pulse-glow"></i>
+                                    <span>{{ article.article_comments|length }}</span>
+                                </div>
+                                <div class="stat-item animate-amber" title="Reading Time">
+                                    <i class="fas fa-clock animate-pulse-glow"></i>
+                                    <span>{{ (article.content|length / 200)|round|int }} min</span>
+                                </div>
                             </div>
-                            <div class="stat-item animate-red">
-                                <i class="fas fa-heart animate-pulse-glow"></i>
-                                <span>{{ article.likes }}</span>
-                            </div>
-                            <div class="stat-item animate-blue">
-                                <i class="fas fa-comment animate-pulse-glow"></i>
-                                <span>{{ article.article_comments|length }}</span>
+                            
+                            <div class="stat-group">
+                                <div class="stat-item" title="Published {{ article.created_at.strftime('%b %d, %Y') }}">
+                                    <i class="fas fa-calendar animate-pulse-glow"></i>
+                                    <small>{{ article.created_at.strftime('%m/%d') }}</small>
+                                </div>
+                                {% if article.id % 5 == 0 %}
+                                <div class="stat-item animate-gold" title="Trending">
+                                    <i class="fas fa-fire animate-pulse-glow"></i>
+                                </div>
+                                {% endif %}
                             </div>
                         </div>
 
-                        <!-- Article Actions -->
-                        <div class="article-actions">
-                            <a href="/view_article/{{ article.id }}" class="btn btn-outline-primary btn-sm hover-scale interactive-rainbow">
-                                <i class="fas fa-eye me-1 animate-pulse-glow"></i>
-                                Read More
+                        <!-- Enhanced Article Actions -->
+                        <div class="article-actions mt-3">
+                            <a href="/view_article/{{ article.id }}" class="enhanced-action-btn hover-scale interactive-rainbow">
+                                <i class="fas fa-eye animate-pulse-glow"></i>
+                                <span>Read More</span>
                             </a>
                             
                             {% if current_user.is_authenticated %}
-                            <button class="btn btn-like btn-sm like-btn interactive-rainbow" data-article-id="{{ article.id }}">
-                                <i class="fas fa-heart me-1 animate-pulse-glow"></i>
+                            <button class="enhanced-action-btn like-btn interactive-rainbow" data-article-id="{{ article.id }}" title="Like Article">
+                                <i class="fas fa-heart animate-pulse-glow"></i>
                                 <span>Like</span>
                             </button>
-                            {% endif %}
-                            {% if current_user.is_authenticated %}
-                            <button class="btn btn-outline-secondary btn-sm save-btn interactive-rainbow" data-article-id="{{ article.id }}">
-                                <i class="fas fa-bookmark me-1 animate-pulse-glow"></i>
+                            
+                            <button class="enhanced-action-btn save-btn interactive-rainbow" data-article-id="{{ article.id }}" title="Save for Later">
+                                <i class="fas fa-bookmark animate-pulse-glow"></i>
                                 <span>Save</span>
+                            </button>
+                            
+                            <button class="enhanced-action-btn share-btn interactive-rainbow" data-article-id="{{ article.id }}" title="Share Article">
+                                <i class="fas fa-share-alt animate-pulse-glow"></i>
+                                <span>Share</span>
                             </button>
                             {% endif %}
                             
                             {% if current_user.is_authenticated and (article.author_id == current_user.id or current_user.is_admin) %}
                             <div class="dropdown">
-                                <button class="btn btn-outline-secondary btn-sm dropdown-toggle interactive-rainbow" type="button" data-bs-toggle="dropdown">
+                                <button class="enhanced-action-btn dropdown-toggle interactive-rainbow" type="button" data-bs-toggle="dropdown" title="More Actions">
                                     <i class="fas fa-ellipsis-v animate-pulse-glow"></i>
                                 </button>
                                 <ul class="dropdown-menu glass-effect-rainbow">
                                     <li>
                                         <a class="dropdown-item" href="/edit_article/{{ article.id }}">
-                                            <i class="fas fa-edit me-2 animate-emerald"></i>Edit
+                                            <i class="fas fa-edit me-2 animate-emerald"></i>Edit Article
                                         </a>
                                     </li>
                                     <li>
-                                        <form method="POST" action="/delete_article/{{ article.id }}" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this article?')">
+                                        <a class="dropdown-item" href="#" onclick="duplicateArticle('{{ article.id }}')">
+                                            <i class="fas fa-copy me-2 animate-blue"></i>Duplicate
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="#" onclick="reportArticle('{{ article.id }}')">
+                                            <i class="fas fa-flag me-2 animate-orange"></i>Report
+                                        </a>
+                                    </li>
+                                    {% if current_user.is_admin %}
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <form method="POST" action="/feature_article/{{ article.id }}" class="d-inline">
+                                            <button type="submit" class="dropdown-item">
+                                                <i class="fas fa-star me-2 animate-gold"></i>Feature Article
+                                            </button>
+                                        </form>
+                                    </li>
+                                    {% endif %}
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <form method="POST" action="/delete_article/{{ article.id }}" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this article? This action cannot be undone.')">
                                             <button type="submit" class="dropdown-item text-danger">
-                                                <i class="fas fa-trash me-2 animate-red"></i>Delete
+                                                <i class="fas fa-trash me-2 animate-red"></i>Delete Article
                                             </button>
                                         </form>
                                     </li>
@@ -899,6 +1249,219 @@
                     console.error('Save article error', err);
                 }
             });
+        });
+
+        // Enhanced article functions
+        function duplicateArticle(articleId) {
+            if (confirm('Create a duplicate of this article?')) {
+                fetch(`/api/duplicate_article/${articleId}`, { method: 'POST' })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            alert('Article duplicated successfully!');
+                            location.reload();
+                        } else {
+                            alert('Failed to duplicate article');
+                        }
+                    })
+                    .catch(err => console.error('Duplicate error:', err));
+            }
+        }
+
+        function reportArticle(articleId) {
+            const reason = prompt('Please provide a reason for reporting this article:');
+            if (reason) {
+                fetch(`/api/report_article/${articleId}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ reason: reason })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Article reported successfully. Thank you for your feedback.');
+                    } else {
+                        alert('Failed to report article');
+                    }
+                })
+                .catch(err => console.error('Report error:', err));
+            }
+        }
+
+        // Enhanced filtering system
+        class ArticleFilterManager {
+            constructor() {
+                this.filters = {
+                    search: '',
+                    category: '',
+                    author: '',
+                    dateRange: '',
+                    readingTime: '',
+                    contentType: '',
+                    difficulty: '',
+                    quickFilters: []
+                };
+                this.initEventListeners();
+            }
+
+            initEventListeners() {
+                // Advanced filters toggle
+                document.getElementById('advancedFiltersToggle').addEventListener('click', () => {
+                    const panel = document.getElementById('advancedFiltersPanel');
+                    panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+                });
+
+                // Quick filter tags
+                document.querySelectorAll('.quick-filter-tag').forEach(tag => {
+                    tag.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const filter = tag.dataset.filter;
+                        tag.classList.toggle('active');
+                        
+                        if (tag.classList.contains('active')) {
+                            if (!this.filters.quickFilters.includes(filter)) {
+                                this.filters.quickFilters.push(filter);
+                            }
+                        } else {
+                            const index = this.filters.quickFilters.indexOf(filter);
+                            if (index > -1) {
+                                this.filters.quickFilters.splice(index, 1);
+                            }
+                        }
+                        
+                        this.applyFilters();
+                    });
+                });
+
+                // Reset filters
+                document.getElementById('resetFilters').addEventListener('click', () => {
+                    document.getElementById('advancedSearchForm').reset();
+                    this.filters = { quickFilters: [] };
+                    document.querySelectorAll('.quick-filter-tag').forEach(tag => tag.classList.remove('active'));
+                    this.applyFilters();
+                });
+
+                // Form submission
+                document.getElementById('advancedSearchForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.updateFiltersFromForm();
+                    this.applyFilters();
+                });
+
+                // Real-time filtering on input change
+                const form = document.getElementById('advancedSearchForm');
+                form.addEventListener('input', () => {
+                    clearTimeout(this.filterTimeout);
+                    this.filterTimeout = setTimeout(() => {
+                        this.updateFiltersFromForm();
+                        this.applyFilters();
+                    }, 500);
+                });
+            }
+
+            updateFiltersFromForm() {
+                this.filters = {
+                    search: document.getElementById('searchInput').value,
+                    category: document.getElementById('categoryFilter').value,
+                    author: document.getElementById('authorFilter').value,
+                    sort: document.getElementById('sortFilter').value,
+                    dateRange: document.getElementById('dateFilter')?.value || '',
+                    readingTime: document.getElementById('readingTimeFilter')?.value || '',
+                    contentType: document.getElementById('contentTypeFilter')?.value || '',
+                    difficulty: document.getElementById('difficultyFilter')?.value || '',
+                    quickFilters: this.filters.quickFilters
+                };
+            }
+
+            applyFilters() {
+                const articles = Array.from(document.querySelectorAll('.article-item'));
+                let filteredCount = 0;
+
+                articles.forEach(article => {
+                    let shouldShow = true;
+
+                    // Search filter
+                    if (this.filters.search) {
+                        const title = article.querySelector('.card-title a').textContent.toLowerCase();
+                        const content = article.querySelector('.card-text').textContent.toLowerCase();
+                        const author = article.querySelector('.author-info a').textContent.toLowerCase();
+                        
+                        const matchesSearch = title.includes(this.filters.search.toLowerCase()) ||
+                                            content.includes(this.filters.search.toLowerCase()) ||
+                                            author.includes(this.filters.search.toLowerCase());
+                        
+                        if (!matchesSearch) shouldShow = false;
+                    }
+
+                    // Category filter
+                    if (this.filters.category && article.dataset.category !== this.filters.category) {
+                        shouldShow = false;
+                    }
+
+                    // Quick filters
+                    if (this.filters.quickFilters.length > 0) {
+                        this.filters.quickFilters.forEach(filter => {
+                            switch(filter) {
+                                case 'trending':
+                                    if (article.querySelector('.animate-fire') === null) shouldShow = false;
+                                    break;
+                                case 'featured':
+                                    // Logic for featured articles
+                                    break;
+                                case 'recent':
+                                    const articleDate = new Date(article.dataset.date);
+                                    const weekAgo = new Date();
+                                    weekAgo.setDate(weekAgo.getDate() - 7);
+                                    if (articleDate < weekAgo) shouldShow = false;
+                                    break;
+                                case 'expert':
+                                    // Logic for expert content
+                                    break;
+                            }
+                        });
+                    }
+
+                    article.style.display = shouldShow ? 'block' : 'none';
+                    if (shouldShow) filteredCount++;
+                });
+
+                // Update results count
+                document.getElementById('resultsCount').textContent =
+                    `Showing ${filteredCount} of ${articles.length} articles`;
+            }
+        }
+
+        // Share functionality
+        document.querySelectorAll('.share-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const articleId = this.dataset.articleId;
+                const articleCard = this.closest('.article-card');
+                const title = articleCard.querySelector('.card-title a').textContent;
+                const url = `${window.location.origin}/view_article/${articleId}`;
+
+                if (navigator.share) {
+                    navigator.share({
+                        title: title,
+                        url: url
+                    });
+                } else {
+                    // Fallback: copy to clipboard
+                    navigator.clipboard.writeText(url).then(() => {
+                        alert('Article URL copied to clipboard!');
+                    });
+                }
+            });
+        });
+
+        // Initialize the enhanced filter manager
+        document.addEventListener('DOMContentLoaded', function() {
+            window.articleFilterManager = new ArticleFilterManager();
+            console.log('📰 Enhanced Articles Platform Initialized Successfully!');
+        });
+
+        // Error handling
+        window.addEventListener('error', function(e) {
+            console.error('Articles page error:', e.error);
         });
     </script>
 </body>

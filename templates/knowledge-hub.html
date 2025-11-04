@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriGenius Knowledge Hub - Enterprise Agricultural Learning Platform</title>
+    <meta name="description" content="Comprehensive agricultural knowledge hub with articles, tutorials, resources, and community-driven learning with advanced search, offline access, and AI-powered recommendations.">
+    <meta name="theme-color" content="#2d6a4f">
+    
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" as="style">
+    <link rel="preload" href="https://unpkg.com/aos@2.3.1/dist/aos.css" as="style">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Chart.js for Analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Agricultural Theme -->
+    <link href="{{ url_for('static', filename='css/agricultural-theme.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="{{ url_for('static', filename='images/sprout.png') }}" type="image/png">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    
+    <!-- Schema.org structured data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "AgriGenius Knowledge Hub",
+        "description": "Comprehensive agricultural knowledge platform with articles, tutorials, and resources",
+        "provider": {
+            "@type": "Organization",
+            "name": "AgriGenius",
+            "url": "https://agrigenius.com"
+        },
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        }
+    }
+    </script>
+
+    <style>
+        :root {
+            --primary-green: #2d6a4f;
+            --secondary-green: #40916c;
+            --accent-green: #52b788;
+            --warning-gold: #f4a261;
+            --danger-red: #e76f51;
+            --bg-light: #f8f9fa;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Enhanced Hero Section */
+        .knowledge-hero {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .knowledge-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M30 30l10-10V15h-5v5l-10-10-10 10v5h5v-5l10 10zm0-30l-10 10h5v5l10-10-10-10v5h-5v5z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .hero-title {
+            background: linear-gradient(45deg, #fff, #f0f0f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease-out;
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        /* Navigation Tabs */
+        .knowledge-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-pills .nav-link {
+            color: var(--text-muted);
+            border-radius: var(--border-radius);
+            padding: 0.75rem 1.5rem;
+            transition: all 0.3s ease;
+            margin-right: 0.5rem;
+            font-weight: 500;
+        }
+
+        .nav-pills .nav-link.active {
+            background: var(--primary-green);
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-pills .nav-link:hover:not(.active) {
+            background: var(--bg-light);
+            color: var(--primary-green);
+        }
+
+        /* Enhanced Search Bar */
+        .knowledge-search {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-input {
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 1rem 1rem 1rem 3rem;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 1.2rem;
+        }
+
+        /* Content Cards */
+        .content-card {
+            border: none;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: white;
+            box-shadow: var(--shadow);
+            height: 100%;
+            position: relative;
+        }
+
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-green), var(--accent-green));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .content-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .content-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .content-image {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+            transition: transform 0.4s ease;
+        }
+
+        .content-card:hover .content-image {
+            transform: scale(1.05);
+        }
+
+        /* Category Tags */
+        .category-tag {
+            background: var(--primary-green);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            z-index: 10;
+        }
+
+        .category-tag.crops { background: #28a745; }
+        .category-tag.soil { background: #8d6e63; }
+        .category-tag.technology { background: #007bff; }
+        .category-tag.tutorials { background: #6f42c1; }
+        .category-tag.resources { background: #fd7e14; }
+
+        /* Stats and Metrics */
+        .stat-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary-green);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Learning Paths */
+        .learning-path {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .learning-path::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            position: fixed;
+            right: 2rem;
+            bottom: 2rem;
+            z-index: 1000;
+        }
+
+        .quick-action-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+        }
+
+        .quick-action-btn:hover {
+            transform: scale(1.1);
+            background: var(--secondary-green);
+        }
+
+        /* Offline Indicator */
+        .offline-indicator {
+            background: var(--warning-gold);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 1001;
+            display: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .knowledge-hero { padding: 2rem 0; }
+            .quick-actions { right: 1rem; bottom: 1rem; }
+            .quick-action-btn { width: 50px; height: 50px; font-size: 1.2rem; }
+        }
+
+        /* Animation keyframes */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Accessibility */
+        .focusable:focus {
+            outline: 2px solid var(--accent-green);
+            outline-offset: 2px;
+        }
+
+        /* Loading States */
+        .loading-skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Enhanced Filters */
+        .filter-section {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--accent-green);
+        }
+
+        .filter-tag {
+            display: inline-block;
+            background: var(--bg-light);
+            color: var(--text-muted);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            margin: 0.25rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .filter-tag:hover,
+        .filter-tag.active {
+            background: var(--primary-green);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="sr-only focusable">Skip to main content</a>
+    
+    <!-- Offline Indicator -->
+    <div class="offline-indicator" id="offlineIndicator">
+        <i class="fas fa-wifi-slash me-2"></i>
+        You're offline - browsing cached content
+    </div>
+    
+    {% include 'navbar.html' %}
+
+    <main id="main-content">
+        <!-- Enhanced Hero Section -->
+        <section class="knowledge-hero position-relative">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-8">
+                        <h1 class="hero-title" data-aos="fade-up">
+                            <i class="fas fa-book-open me-3"></i>
+                            AgriGenius Knowledge Hub
+                        </h1>
+                        <p class="lead mb-4" data-aos="fade-up" data-aos-delay="200">
+                            Comprehensive agricultural learning platform with articles, tutorials, resources, and AI-powered recommendations
+                        </p>
+                    </div>
+                    <div class="col-lg-4" data-aos="fade-left">
+                        {% if current_user.is_authenticated %}
+                        <div class="bg-white bg-opacity-20 backdrop-filter backdrop-blur-sm rounded p-3 text-center">
+                            <i class="fas fa-user-circle fa-2x mb-2"></i>
+                            <div class="h6 mb-1">Welcome back!</div>
+                            <small>{{ current_user.username }}</small>
+                            <div class="mt-2">
+                                <a href="/contribute" class="btn btn-light btn-sm">
+                                    <i class="fas fa-plus me-1"></i>Contribute
+                                </a>
+                                <a href="/my-learning" class="btn btn-light btn-sm ms-1">
+                                    <i class="fas fa-chart-line me-1"></i>My Progress
+                                </a>
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="bg-white bg-opacity-20 backdrop-filter backdrop-blur-sm rounded p-3 text-center">
+                            <i class="fas fa-graduation-cap fa-2x mb-2"></i>
+                            <div class="h6 mb-2">Start Learning Today</div>
+                            <a href="/signup" class="btn btn-light btn-sm me-1">
+                                <i class="fas fa-user-plus me-1"></i>Join Now
+                            </a>
+                            <a href="/login" class="btn btn-light btn-sm">
+                                <i class="fas fa-sign-in-alt me-1"></i>Login
+                            </a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Knowledge Navigation -->
+        <nav class="knowledge-nav">
+            <div class="container">
+                <ul class="nav nav-pills justify-content-center py-3" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#overview" role="tab" aria-selected="true">
+                            <i class="fas fa-chart-bar me-2"></i>Overview
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#articles" role="tab" aria-selected="false">
+                            <i class="fas fa-newspaper me-2"></i>Articles
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tutorials" role="tab" aria-selected="false">
+                            <i class="fas fa-graduation-cap me-2"></i>Tutorials
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#resources" role="tab" aria-selected="false">
+                            <i class="fas fa-folder-open me-2"></i>Resources
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#paths" role="tab" aria-selected="false">
+                            <i class="fas fa-route me-2"></i>Learning Paths
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="container my-5">
+            <!-- Enhanced Search Bar -->
+            <div class="knowledge-search" data-aos="fade-up">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="form-control search-input" id="knowledgeSearch" 
+                           placeholder="Search articles, tutorials, resources, and more...">
+                </div>
+                <div class="row mt-4">
+                    <div class="col-md-8">
+                        <div class="filter-section">
+                            <h6 class="mb-3">
+                                <i class="fas fa-filter me-2"></i>Quick Filters
+                            </h6>
+                            <div class="d-flex flex-wrap">
+                                <span class="filter-tag active" data-filter="all">All Content</span>
+                                <span class="filter-tag" data-filter="crops">Crops & Farming</span>
+                                <span class="filter-tag" data-filter="soil">Soil Management</span>
+                                <span class="filter-tag" data-filter="technology">Technology</span>
+                                <span class="filter-tag" data-filter="sustainability">Sustainability</span>
+                                <span class="filter-tag" data-filter="beginner">Beginner Friendly</span>
+                                <span class="filter-tag" data-filter="advanced">Advanced</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="filter-section">
+                            <h6 class="mb-3">
+                                <i class="fas fa-sort me-2"></i>Sort By
+                            </h6>
+                            <select class="form-select" id="sortSelect">
+                                <option value="relevance">Relevance</option>
+                                <option value="newest">Newest First</option>
+                                <option value="popular">Most Popular</option>
+                                <option value="rating">Highest Rated</option>
+                                <option value="difficulty">Difficulty Level</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="tab-content" id="knowledgeTabContent">
+                <!-- Overview Tab -->
+                <div class="tab-pane fade show active" id="overview" role="tabpanel">
+                    <!-- Knowledge Statistics -->
+                    <div class="row mb-5" data-aos="fade-up">
+                        <div class="col-lg-3 col-md-6 mb-4">
+                            <div class="stat-card">
+                                <div class="stat-number" id="articlesCount">{{ articles|length if articles else 0 }}</div>
+                                <div class="stat-label">Articles Published</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-4">
+                            <div class="stat-card">
+                                <div class="stat-number" id="tutorialsCount">{{ featured_series|length if featured_series else 0 }}</div>
+                                <div class="stat-label">Tutorial Series</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-4">
+                            <div class="stat-card">
+                                <div class="stat-number" id="resourcesCount">{{ resources|length if resources else 0 }}</div>
+                                <div class="stat-label">Resources Shared</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-4">
+                            <div class="stat-card">
+                                <div class="stat-number">2.5K+</div>
+                                <div class="stat-label">Learning Hours</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Popular Learning Paths -->
+                    <div class="learning-path" data-aos="fade-up">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h3 class="mb-3">
+                                    <i class="fas fa-star me-2"></i>Featured Learning Paths
+                                </h3>
+                                <p class="mb-0">Curated learning journeys designed by agricultural experts</p>
+                            </div>
+                            <div class="col-md-4 text-md-end">
+                                <a href="#paths" class="btn btn-light btn-lg" data-bs-toggle="pill" data-bs-target="#paths">
+                                    <i class="fas fa-route me-2"></i>Explore Paths
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="row">
+                        <div class="col-lg-6 mb-4" data-aos="fade-up">
+                            <h4 class="mb-3">
+                                <i class="fas fa-clock me-2 text-success"></i>Recent Articles
+                            </h4>
+                            {% for article in articles[:3] if articles %}
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h6 class="card-title">{{ article.title }}</h6>
+                                    <p class="card-text text-muted">{{ article.content[:100] }}...</p>
+                                    <small class="text-muted">
+                                        <i class="fas fa-user me-1"></i>{{ article.author.username }}
+                                        <i class="fas fa-eye ms-3 me-1"></i>{{ article.views }}
+                                    </small>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <div class="col-lg-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                            <h4 class="mb-3">
+                                <i class="fas fa-graduation-cap me-2 text-primary"></i>Popular Tutorials
+                            </h4>
+                            {% for series in featured_series[:3] if featured_series %}
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h6 class="card-title">{{ series.title }}</h6>
+                                    <p class="card-text text-muted">{{ series.description[:100] }}...</p>
+                                    <small class="text-muted">
+                                        <i class="fas fa-users me-1"></i>{{ series.enrollment_count }} enrolled
+                                        <i class="fas fa-star ms-3 me-1 text-warning"></i>{{ "%.1f"|format(series.rating) }}
+                                    </small>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Articles Tab -->
+                <div class="tab-pane fade" id="articles" role="tabpanel">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h3>
+                            <i class="fas fa-newspaper me-2"></i>Community Articles
+                        </h3>
+                        {% if current_user.is_authenticated %}
+                        <a href="/post_article" class="btn btn-primary">
+                            <i class="fas fa-plus me-2"></i>Write Article
+                        </a>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="row" id="articlesGrid">
+                        {% for article in articles %}
+                        <div class="col-lg-4 col-md-6 mb-4" data-category="{{ article.category }}" data-aos="fade-up">
+                            <div class="content-card">
+                                {% if article.image_url %}
+                                <img src="{{ url_for('static', filename=article.image_url) }}" 
+                                     class="content-image" alt="{{ article.title }}" loading="lazy">
+                                {% else %}
+                                <div class="content-image bg-light d-flex align-items-center justify-content-center">
+                                    <i class="fas fa-newspaper fa-3x text-muted"></i>
+                                </div>
+                                {% endif %}
+                                
+                                <span class="category-tag {{ article.category.lower() }}">{{ article.category }}</span>
+                                
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title">{{ article.title }}</h5>
+                                    <p class="card-text text-muted flex-grow-1">
+                                        {{ article.content[:120] }}{% if article.content|length > 120 %}...{% endif %}
+                                    </p>
+                                    
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <small class="text-muted">
+                                            <i class="fas fa-user me-1"></i>{{ article.author.username }}
+                                        </small>
+                                        <small class="text-muted">
+                                            <i class="fas fa-calendar me-1"></i>{{ article.created_at.strftime('%b %d') }}
+                                        </small>
+                                    </div>
+                                    
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <div class="d-flex text-muted">
+                                            <small class="me-3">
+                                                <i class="fas fa-eye me-1"></i>{{ article.views }}
+                                            </small>
+                                            <small class="me-3">
+                                                <i class="fas fa-heart me-1"></i>{{ article.likes }}
+                                            </small>
+                                            <small>
+                                                <i class="fas fa-comment me-1"></i>{{ article.article_comments|length }}
+                                            </small>
+                                        </div>
+                                    </div>
+                                    
+                                    <a href="/view_article/{{ article.id }}" class="btn btn-primary w-100">
+                                        <i class="fas fa-eye me-2"></i>Read Article
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="col-12 text-center py-5">
+                            <i class="fas fa-newspaper fa-4x text-muted mb-3"></i>
+                            <h3 class="text-muted">No articles yet</h3>
+                            <p class="text-muted">Be the first to share your agricultural knowledge!</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Tutorials Tab -->
+                <div class="tab-pane fade" id="tutorials" role="tabpanel">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h3>
+                            <i class="fas fa-graduation-cap me-2"></i>Learning Tutorials
+                        </h3>
+                        <div class="dropdown">
+                            <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-filter me-2"></i>Filter by Level
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">All Levels</a></li>
+                                <li><a class="dropdown-item" href="#">Beginner</a></li>
+                                <li><a class="dropdown-item" href="#">Intermediate</a></li>
+                                <li><a class="dropdown-item" href="#">Advanced</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        {% for series in featured_series %}
+                        <div class="col-lg-6 col-xl-4 mb-4" data-aos="fade-up">
+                            <div class="content-card">
+                                <div class="position-relative">
+                                    {% if series.thumbnail_url %}
+                                    <img src="{{ series.thumbnail_url }}" class="content-image" alt="{{ series.title }}">
+                                    {% else %}
+                                    <div class="content-image bg-gradient d-flex align-items-center justify-content-center">
+                                        <i class="fas fa-graduation-cap fa-3x text-white"></i>
+                                    </div>
+                                    {% endif %}
+                                    
+                                    <span class="category-tag tutorials">{{ series.level.title() }}</span>
+                                    {% if series.is_featured %}
+                                    <span class="category-tag" style="background: #ffc107; right: 1rem; left: auto;">
+                                        <i class="fas fa-star me-1"></i>Featured
+                                    </span>
+                                    {% endif %}
+                                </div>
+                                
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title">{{ series.title }}</h5>
+                                    <p class="card-text text-muted flex-grow-1">
+                                        {{ series.description[:120] }}{% if series.description|length > 120 %}...{% endif %}
+                                    </p>
+                                    
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <small class="text-muted">
+                                            <i class="fas fa-user me-1"></i>{{ series.instructor.username }}
+                                        </small>
+                                        <div class="text-warning">
+                                            {% for i in range(5) %}
+                                            <i class="fas fa-star {% if i < series.rating|int %}text-warning{% else %}text-muted{% endif %}"></i>
+                                            {% endfor %}
+                                            <small class="ms-1">{{ "%.1f"|format(series.rating) }}</small>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <small class="text-muted">
+                                            <i class="fas fa-clock me-1"></i>{{ series.duration_hours }}h
+                                        </small>
+                                        <small class="text-muted">
+                                            <i class="fas fa-users me-1"></i>{{ series.enrollment_count }}
+                                        </small>
+                                    </div>
+                                    
+                                    <a href="{{ url_for('view_tutorial_series', series_id=series.id) }}" class="btn btn-primary w-100">
+                                        <i class="fas fa-play me-2"></i>Start Learning
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="col-12 text-center py-5">
+                            <i class="fas fa-graduation-cap fa-4x text-muted mb-3"></i>
+                            <h3 class="text-muted">No tutorials available</h3>
+                            <p class="text-muted">Check back soon for new learning content!</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Resources Tab -->
+                <div class="tab-pane fade" id="resources" role="tabpanel">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h3>
+                            <i class="fas fa-folder-open me-2"></i>Shared Resources
+                        </h3>
+                        {% if current_user.is_authenticated %}
+                        <a href="{{ url_for('submit_resource') }}" class="btn btn-primary">
+                            <i class="fas fa-share me-2"></i>Share Resource
+                        </a>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="row">
+                        {% for resource in resources %}
+                        <div class="col-lg-6 mb-4" data-aos="fade-up">
+                            <div class="content-card">
+                                <div class="row">
+                                    <div class="col-auto">
+                                        <div class="vote-buttons d-flex flex-column align-items-center py-3">
+                                            <button class="vote-btn upvote" data-resource-id="{{ resource.id if resource else 0 }}" data-vote-type="1">
+                                                <i class="fas fa-chevron-up"></i>
+                                            </button>
+                                            <div class="score-display">{{ resource.score }}</div>
+                                            <button class="vote-btn downvote" data-resource-id="{{ resource.id if resource else 0 }}" data-vote-type="-1">
+                                                <i class="fas fa-chevron-down"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="card-body">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <span class="category-tag {{ resource.resource_type }}">
+                                                    <i class="fas fa-{% if resource.resource_type == 'pdf' %}file-pdf{% elif resource.resource_type == 'video' %}play-circle{% elif resource.resource_type == 'template' %}file-alt{% elif resource.resource_type == 'guide' %}book{% else %}tools{% endif %} me-1"></i>
+                                                    {{ resource.resource_type.upper() }}
+                                                </span>
+                                                <small class="text-muted ms-2">
+                                                    by {{ resource.author.username }}
+                                                </small>
+                                            </div>
+                                            
+                                            <h5 class="card-title">{{ resource.title }}</h5>
+                                            <p class="card-text text-muted">
+                                                {{ resource.description[:150] }}{% if resource.description|length > 150 %}...{% endif %}
+                                            </p>
+                                            
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div class="d-flex text-muted">
+                                                    <small class="me-3">
+                                                        <i class="fas fa-download me-1"></i>{{ resource.downloads }}
+                                                    </small>
+                                                    <small class="me-3">
+                                                        <i class="fas fa-eye me-1"></i>{{ resource.views }}
+                                                    </small>
+                                                    <small>
+                                                        <i class="fas fa-tag me-1"></i>{{ resource.category }}
+                                                    </small>
+                                                </div>
+                                                
+                                                {% if resource.file_url or resource.external_url %}
+                                                <a href="{{ url_for('download_resource', resource_id=resource.id) }}" 
+                                                   class="btn btn-primary btn-sm" target="_blank">
+                                                    <i class="fas fa-download me-1"></i>Download
+                                                </a>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="col-12 text-center py-5">
+                            <i class="fas fa-folder-open fa-4x text-muted mb-3"></i>
+                            <h3 class="text-muted">No resources shared yet</h3>
+                            <p class="text-muted">Be the first to share a helpful resource with the community!</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Learning Paths Tab -->
+                <div class="tab-pane fade" id="paths" role="tabpanel">
+                    <div class="text-center mb-5" data-aos="fade-up">
+                        <h3>
+                            <i class="fas fa-route me-2"></i>Curated Learning Paths
+                        </h3>
+                        <p class="text-muted">Structured learning journeys designed by agricultural experts</p>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-lg-4 mb-4" data-aos="fade-up">
+                            <div class="learning-path text-center h-100">
+                                <i class="fas fa-seedling fa-4x mb-3"></i>
+                                <h4 class="mb-3">Crop Management Mastery</h4>
+                                <p class="mb-4">Complete journey from soil preparation to harvest optimization</p>
+                                <div class="mb-4">
+                                    <span class="badge bg-light text-dark me-2">8 Series</span>
+                                    <span class="badge bg-light text-dark me-2">24 Lessons</span>
+                                    <span class="badge bg-light text-dark">Beginner</span>
+                                </div>
+                                <button class="btn btn-light btn-lg">
+                                    <i class="fas fa-play me-2"></i>Start Path
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                            <div class="learning-path text-center h-100" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                                <i class="fas fa-tractor fa-4x mb-3"></i>
+                                <h4 class="mb-3">Precision Agriculture</h4>
+                                <p class="mb-4">Modern farming technologies and data-driven decisions</p>
+                                <div class="mb-4">
+                                    <span class="badge bg-light text-dark me-2">6 Series</span>
+                                    <span class="badge bg-light text-dark me-2">18 Lessons</span>
+                                    <span class="badge bg-light text-dark">Intermediate</span>
+                                </div>
+                                <button class="btn btn-light btn-lg">
+                                    <i class="fas fa-play me-2"></i>Start Path
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                            <div class="learning-path text-center h-100" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                                <i class="fas fa-leaf fa-4x mb-3"></i>
+                                <h4 class="mb-3">Sustainable Farming</h4>
+                                <p class="mb-4">Eco-friendly practices and environmental stewardship</p>
+                                <div class="mb-4">
+                                    <span class="badge bg-light text-dark me-2">7 Series</span>
+                                    <span class="badge bg-light text-dark me-2">21 Lessons</span>
+                                    <span class="badge bg-light text-dark">All Levels</span>
+                                </div>
+                                <button class="btn btn-light btn-lg">
+                                    <i class="fas fa-play me-2"></i>Start Path
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Quick Actions Floating Buttons -->
+    <div class="quick-actions">
+        <button class="quick-action-btn" onclick="scrollToTop()" title="Back to top">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+        <button class="quick-action-btn" onclick="toggleSearch()" title="Quick search">
+            <i class="fas fa-search"></i>
+        </button>
+        {% if current_user.is_authenticated %}
+        <button class="quick-action-btn" onclick="showContributeModal()" title="Contribute content">
+            <i class="fas fa-plus"></i>
+        </button>
+        {% endif %}
+    </div>
+
+    <!-- Enhanced Footer -->
+    <footer class="bg-primary text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="fas fa-book-open me-2" style="font-size: 1.5rem;"></i>
+                        <h4 class="mb-0">AgriGenius Knowledge Hub</h4>
+                    </div>
+                    <p class="text-white-50">
+                        Comprehensive agricultural learning platform empowering farmers and agricultural professionals worldwide.
+                    </p>
+                </div>
+                
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="mb-3">Content Types</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#articles" class="text-white-50 text-decoration-none">Articles</a></li>
+                        <li><a href="#tutorials" class="text-white-50 text-decoration-none">Tutorials</a></li>
+                        <li><a href="#resources" class="text-white-50 text-decoration-none">Resources</a></li>
+                        <li><a href="#paths" class="text-white-50 text-decoration-none">Learning Paths</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="mb-3">Categories</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white-50 text-decoration-none">Crop Management</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Soil Science</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Technology</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Sustainability</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="mb-3">Community</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white-50 text-decoration-none">Contribute</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Guidelines</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Support</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Feedback</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="mb-3">Tools</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white-50 text-decoration-none">Offline Mode</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Mobile App</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">API Access</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Export Data</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <hr class="my-4 border-white-25">
+            
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="text-white-50 mb-0">&copy; 2024 AgriGenius Knowledge Hub. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <small class="text-white-50">
+                        <i class="fas fa-graduation-cap me-1"></i>Empowering Agricultural Education •
+                        <i class="fas fa-globe me-1"></i>Global Knowledge Sharing •
+                        <i class="fas fa-mobile-alt me-1"></i>Offline Access
+                    </small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            easing: 'ease-in-out',
+            once: true,
+            offset: 50
+        });
+
+        // Enhanced Knowledge Hub Manager
+        class KnowledgeHubManager {
+            constructor() {
+                this.currentFilter = 'all';
+                this.currentSort = 'relevance';
+                this.searchQuery = '';
+                this.initializeEventListeners();
+                this.initializeOfflineSupport();
+                this.initializeAnalytics();
+            }
+
+            initializeEventListeners() {
+                // Search functionality
+                const searchInput = document.getElementById('knowledgeSearch');
+                if (searchInput) {
+                    searchInput.addEventListener('input', this.debounce(this.handleSearch.bind(this), 300));
+                }
+
+                // Filter tags
+                document.querySelectorAll('.filter-tag').forEach(tag => {
+                    tag.addEventListener('click', (e) => {
+                        document.querySelectorAll('.filter-tag').forEach(t => t.classList.remove('active'));
+                        e.target.classList.add('active');
+                        this.currentFilter = e.target.dataset.filter;
+                        this.applyFilters();
+                    });
+                });
+
+                // Sort selection
+                const sortSelect = document.getElementById('sortSelect');
+                if (sortSelect) {
+                    sortSelect.addEventListener('change', (e) => {
+                        this.currentSort = e.target.value;
+                        this.applySorting();
+                    });
+                }
+
+                // Tab navigation tracking
+                document.querySelectorAll('[data-bs-toggle="pill"]').forEach(tab => {
+                    tab.addEventListener('shown.bs.tab', (e) => {
+                        this.trackTabView(e.target.getAttribute('data-bs-target'));
+                    });
+                });
+            }
+
+            handleSearch(e) {
+                this.searchQuery = e.target.value.toLowerCase();
+                this.filterContent();
+            }
+
+            filterContent() {
+                const allCards = document.querySelectorAll('.content-card');
+                let visibleCount = 0;
+
+                allCards.forEach(card => {
+                    const title = card.querySelector('.card-title')?.textContent.toLowerCase() || '';
+                    const content = card.querySelector('.card-text')?.textContent.toLowerCase() || '';
+                    const category = card.querySelector('.category-tag')?.textContent.toLowerCase() || '';
+
+                    const matchesSearch = !this.searchQuery || 
+                                        title.includes(this.searchQuery) || 
+                                        content.includes(this.searchQuery);
+                    
+                    const matchesFilter = this.currentFilter === 'all' || 
+                                        category.includes(this.currentFilter);
+
+                    if (matchesSearch && matchesFilter) {
+                        card.style.display = 'block';
+                        card.style.animation = 'fadeInUp 0.5s ease forwards';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                this.updateResultsCount(visibleCount);
+            }
+
+            applyFilters() {
+                this.filterContent();
+            }
+
+            applySorting() {
+                const container = document.querySelector('#articlesGrid, #tutorialsGrid, #resourcesGrid');
+                if (!container) return;
+
+                const cards = Array.from(container.children);
+                cards.sort((a, b) => {
+                    switch(this.currentSort) {
+                        case 'newest':
+                            return new Date(b.dataset.date || 0) - new Date(a.dataset.date || 0);
+                        case 'popular':
+                            return (parseInt(b.dataset.popularity) || 0) - (parseInt(a.dataset.popularity) || 0);
+                        case 'rating':
+                            return (parseFloat(b.dataset.rating) || 0) - (parseFloat(a.dataset.rating) || 0);
+                        default:
+                            return 0;
+                    }
+                });
+
+                cards.forEach(card => container.appendChild(card));
+            }
+
+            updateResultsCount(count) {
+                let counter = document.getElementById('resultsCount');
+                if (!counter) {
+                    counter = document.createElement('div');
+                    counter.id = 'resultsCount';
+                    counter.className = 'text-muted mb-3';
+                    document.querySelector('.knowledge-search').appendChild(counter);
+                }
+                counter.textContent = `${count} results found`;
+            }
+
+            initializeOfflineSupport() {
+                // Service Worker registration for offline support
+                if ('serviceWorker' in navigator) {
+                    navigator.serviceWorker.register('/sw.js')
+                        .then(registration => {
+                            console.log('Service Worker registered:', registration);
+                        })
+                        .catch(error => {
+                            console.log('Service Worker registration failed:', error);
+                        });
+                }
+
+                // Monitor online/offline status
+                window.addEventListener('online', () => {
+                    document.getElementById('offlineIndicator').style.display = 'none';
+                    this.showNotification('Back online!', 'success');
+                });
+
+                window.addEventListener('offline', () => {
+                    document.getElementById('offlineIndicator').style.display = 'block';
+                    this.showNotification('You are offline. Browsing cached content.', 'info');
+                });
+            }
+
+            initializeAnalytics() {
+                // Initialize charts if Chart.js is available
+                if (typeof Chart !== 'undefined') {
+                    this.initializeUsageCharts();
+                }
+            }
+
+            initializeUsageCharts() {
+                // Learning progress chart
+                const ctx = document.getElementById('learningProgressChart');
+                if (ctx) {
+                    new Chart(ctx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: ['Completed', 'In Progress', 'Not Started'],
+                            datasets: [{
+                                data: [35, 45, 20],
+                                backgroundColor: ['#28a745', '#ffc107', '#dc3545']
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            plugins: {
+                                legend: {
+                                    position: 'bottom'
+                                }
+                            }
+                        }
+                    });
+                }
+            }
+
+            trackTabView(tabId) {
+                console.log('Tab viewed:', tabId);
+                // Analytics tracking would go here
+            }
+
+            showNotification(message, type = 'info') {
+                const alertClass = type === 'success' ? 'alert-success' :
+                                 type === 'warning' ? 'alert-warning' :
+                                 type === 'error' ? 'alert-danger' : 'alert-info';
+                
+                const alert = document.createElement('div');
+                alert.className = `alert ${alertClass} alert-dismissible fade show position-fixed`;
+                alert.style.top = '20px';
+                alert.style.right = '20px';
+                alert.style.zIndex = '9999';
+                alert.innerHTML = `
+                    <i class="fas fa-${type === 'success' ? 'check' : type === 'warning' ? 'exclamation' : type === 'error' ? 'times' : 'info'}-circle me-2"></i>
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                document.body.appendChild(alert);
+                
+                setTimeout(() => {
+                    alert.remove();
+                }, 3000);
+            }
+
+            debounce(func, wait) {
+                let timeout;
+                return function executedFunction(...args) {
+                    const later = () => {
+                        clearTimeout(timeout);
+                        func(...args);
+                    };
+                    clearTimeout(timeout);
+                    timeout = setTimeout(later, wait);
+                };
+            }
+        }
+
+        // Utility functions
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        function toggleSearch() {
+            const searchInput = document.getElementById('knowledgeSearch');
+            if (searchInput) {
+                searchInput.focus();
+                searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function showContributeModal() {
+            // Create contribution modal
+            const modal = document.createElement('div');
+            modal.className = 'modal fade';
+            modal.innerHTML = `
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">
+                                <i class="fas fa-plus me-2"></i>Contribute to Knowledge Hub
+                            </h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <a href="/post_article" class="btn btn-outline-primary w-100 h-100 d-flex flex-column align-items-center justify-content-center">
+                                        <i class="fas fa-newspaper fa-2x mb-2"></i>
+                                        <span>Write Article</span>
+                                    </a>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <a href="/create_tutorial" class="btn btn-outline-primary w-100 h-100 d-flex flex-column align-items-center justify-content-center">
+                                        <i class="fas fa-graduation-cap fa-2x mb-2"></i>
+                                        <span>Create Tutorial</span>
+                                    </a>
+                                </div>
+                                <div class="col-md-6">
+                                    <a href="/submit_resource" class="btn btn-outline-primary w-100 h-100 d-flex flex-column align-items-center justify-content-center">
+                                        <i class="fas fa-folder-open fa-2x mb-2"></i>
+                                        <span>Share Resource</span>
+                                    </a>
+                                </div>
+                                <div class="col-md-6">
+                                    <a href="/suggest_path" class="btn btn-outline-primary w-100 h-100 d-flex flex-column align-items-center justify-content-center">
+                                        <i class="fas fa-route fa-2x mb-2"></i>
+                                        <span>Suggest Learning Path</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.body.appendChild(modal);
+            const bsModal = new bootstrap.Modal(modal);
+            bsModal.show();
+
+            modal.addEventListener('hidden.bs.modal', () => {
+                modal.remove();
+            });
+        }
+
+        function voteResource(resourceId, voteType) {
+            fetch(`/resources/vote/${resourceId}/${voteType}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                const resourceCard = event.target.closest('.content-card');
+                const scoreDisplay = resourceCard.querySelector('.score-display');
+                if (scoreDisplay) {
+                    scoreDisplay.textContent = data.score;
+                }
+            })
+            .catch(error => {
+                console.error('Error voting:', error);
+                alert('You must be logged in to vote.');
+            });
+        }
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            window.knowledgeHub = new KnowledgeHubManager();
+            console.log('📚 Enhanced AgriGenius Knowledge Hub Initialized Successfully!');
+        });
+
+        // Error handling
+        window.addEventListener('error', function(e) {
+            console.error('Knowledge Hub initialization error:', e.error);
+        });
+    </script>
+</body>
+</html>

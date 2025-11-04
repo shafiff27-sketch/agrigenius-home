@@ -3,820 +3,1533 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AgriGenius - Smart Agriculture Platform</title>
-    <meta name="description" content="Revolutionary agricultural platform combining AI, IoT sensors, and community knowledge to transform modern farming.">
-    <meta name="theme-color" content="#2e7d32">
+    <title>AgriGenius - Smart Farming Platform</title>
+    <meta name="description" content="Modern agricultural platform with IoT sensors, AI insights, and community knowledge for smart farming.">
+    <meta name="theme-color" content="#2d6a4f">
 
-    <!-- Stylesheets -->
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" as="style">
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" as="style">
+    
+    <!-- Agricultural Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Chart.js for Data Visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/date-fns@2.29.3/index.min.js"></script>
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Agricultural Theme -->
+    <link href="{{ url_for('static', filename='css/agricultural-theme.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+    
+    <!-- Accessibility CSS -->
+    <link href="{{ url_for('static', filename='css/accessibility.css') }}" rel="stylesheet">
+    
     <!-- Favicon -->
-    <link rel="icon" href="{{ url_for('static', filename='images/sprout.png') }}" sizes="32x32" type="image/png">
-    <link rel="icon" href="{{ url_for('static', filename='images/gemini-chatbot-logo.svg') }}" type="image/svg+xml">
-
-    <!-- Preload critical resources -->
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" as="style">
+    <link rel="icon" href="{{ url_for('static', filename='images/sprout.png') }}" type="image/png">
+    
+    <!-- Progressive Web App Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    
+    <!-- Progressive Web App Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    
+    <!-- Schema.org structured data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "AgriGenius",
+        "description": "Smart farming platform with AI-powered insights",
+        "url": "https://agrigenius.com",
+        "logo": "https://agrigenius.com/images/logo.png",
+        "sameAs": [
+            "https://facebook.com/agrigenius",
+            "https://twitter.com/agrigenius",
+            "https://linkedin.com/company/agrigenius"
+        ]
+    }
+    </script>
 </head>
-<body class="fade-in">
-    <a href="#main-content" class="visually-hidden-focusable position-absolute top-0 start-0 m-2 p-2 bg-white border rounded" style="z-index: 2000;">Skip to content</a>
+<body>
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="visually-hidden-focusable position-absolute top-0 start-0 agricultural-focus">Skip to main content</a>
+    
     {% include 'navbar.html' %}
 
-    <!-- Enhanced Hero Section -->
-    <main id="main-content" role="main">
-    <section class="hero-section bg-gradient-hero">
-        <div class="container">
-            <div class="hero-content slide-up animate-bounce-in">
-                <div class="hero-badge animate-pulse-glow">
-                    <i class="fas fa-leaf animate-emerald"></i>
-                    <span>Premium Agricultural Platform</span>
-                </div>
-                <h1 class="hero-title">
-                    Welcome to <span class="text-gradient-rainbow animate-rainbow-shift">AgriGenius</span>
-                </h1>
-                <p class="hero-subtitle animate-fade-in">
-                    Revolutionizing agriculture through AI-powered insights, real-time monitoring, and community-driven knowledge sharing.
-                    Join <span class="text-gradient-dawn">1,247+</span> active farmers transforming their operations.
-                </p>
-                <div class="hero-actions animate-slide-in-up">
-                    <div class="hero-buttons">
-                        <a href="/chat" class="btn btn-gradient-rainbow btn-lg me-3 interactive-glow">
-                            <i class="fas fa-robot animate-pulse-glow"></i> Try AI Assistant
+    <main id="main-content">
+        <!-- Enhanced Hero Section with Parallax & Interactive Elements -->
+        <section class="hero-agri position-relative overflow-hidden" role="banner" aria-labelledby="hero-title">
+            <div class="hero-parallax-bg" aria-hidden="true"></div>
+            <div class="container position-relative">
+                <div class="hero-agri-content text-center">
+                    <div class="mb-4" data-aos="fade-down" data-aos-duration="1000">
+                        <div class="hero-icon-container">
+                            <i class="fas fa-seedling icon-agri-large hero-icon-pulse"
+                               style="color: white; font-size: 4rem;"
+                               data-sr-label="Sprout icon symbolizing agriculture"
+                               role="img"
+                               aria-hidden="true"></i>
+                        </div>
+                    </div>
+                    <h1 class="hero-agri-title text-white" data-aos="fade-up" data-aos-delay="200" id="hero-title">
+                        Smart Farming for the Future
+                    </h1>
+                    <p class="hero-agri-subtitle text-white mx-auto" data-aos="fade-up" data-aos-delay="400">
+                        Empower your farm with AI-powered insights, real-time monitoring, and community knowledge.
+                        Join thousands of farmers transforming agriculture.
+                    </p>
+                    
+                    <!-- Interactive Weather Widget -->
+                    <div class="weather-widget mb-4" data-aos="fade-up" data-aos-delay="600" role="complementary" aria-label="Weather information">
+                        <div class="d-inline-flex align-items-center bg-white bg-opacity-20 rounded-pill px-4 py-2 backdrop-filter backdrop-blur-sm">
+                            <i class="fas fa-cloud-sun text-white me-2" aria-hidden="true"></i>
+                            <span class="text-white" id="current-weather">22°C • Partly Cloudy</span>
+                            <small class="text-white-50 ms-2" id="weather-location">Local Area</small>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center" data-aos="fade-up" data-aos-delay="800">
+                        <a href="/chat" class="btn-agri btn-agri-primary btn-agri-large agricultural-focus position-relative overflow-hidden" role="button" aria-describedby="ai-assistant-desc">
+                            <span class="position-relative">
+                                <i class="fas fa-robot me-2" aria-hidden="true"></i>
+                                Ask AI Assistant
+                            </span>
+                            <div class="btn-overlay"></div>
+                            <span id="ai-assistant-desc" class="sr-only">Chat with AI farming assistant for personalized advice</span>
                         </a>
-                        <a href="/articles" class="btn btn-gradient-success btn-lg interactive-glow">
-                            <i class="fas fa-newspaper animate-pulse-glow"></i> Explore Articles
+                        <a href="/dashboard" class="btn-agri btn-agri-secondary btn-agri-large agricultural-focus position-relative overflow-hidden" role="button" aria-describedby="dashboard-desc">
+                            <span class="position-relative">
+                                <i class="fas fa-chart-line me-2" aria-hidden="true"></i>
+                                View Dashboard
+                            </span>
+                            <div class="btn-overlay"></div>
+                            <span id="dashboard-desc" class="sr-only">Access farm monitoring dashboard with real-time data</span>
                         </a>
                     </div>
-                    <div class="hero-secondary">
-                        <a href="/marketplace" class="btn btn-outline-light btn-lg interactive-glow">
-                            <i class="fas fa-store animate-pulse-glow"></i> Browse Marketplace
-                        </a>
-                    </div>
-                </div>
-                <div class="hero-features animate-fade-in">
-                    <div class="feature-item">
-                        <i class="fas fa-brain animate-red"></i>
-                        <span>AI-Powered Insights</span>
-                    </div>
-                    <div class="feature-item">
-                        <i class="fas fa-satellite-dish animate-blue"></i>
-                        <span>Real-time Monitoring</span>
-                    </div>
-                    <div class="feature-item">
-                        <i class="fas fa-users animate-green"></i>
-                        <span>Community Knowledge</span>
-                    </div>
-                    <div class="feature-item">
-                        <i class="fas fa-chart-line animate-purple"></i>
-                        <span>Analytics & Reports</span>
-                    </div>
                 </div>
             </div>
-        </div>
-        <div class="hero-background">
-            <div class="floating-element animate-float">
-                <i class="fas fa-seedling animate-emerald"></i>
+            
+            <!-- Scroll indicator -->
+            <div class="scroll-indicator" data-aos="fade-up" data-aos-delay="1200" role="img" aria-label="Scroll down to explore more content">
+                <div class="mouse" aria-hidden="true">
+                    <div class="wheel" aria-hidden="true"></div>
+                </div>
+                <p class="text-white-50 mt-2">Scroll to explore</p>
             </div>
-            <div class="floating-element animate-float" style="animation-delay: 1s;">
-                <i class="fas fa-water animate-blue"></i>
-            </div>
-            <div class="floating-element animate-float" style="animation-delay: 2s;">
-                <i class="fas fa-sun animate-yellow"></i>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Live Stats Section -->
-    <section class="py-5">
-        <div class="container">
-            <div class="stats-grid">
-                <div class="stat-card scale-hover animate-float border-rainbow">
-                    <span class="stat-number animate-emerald" id="userCount">1,247</span>
-                    <span class="stat-label">Active Farmers</span>
+        <!-- Enhanced Real-Time Dashboard Preview -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <div class="text-center mb-5" data-aos="fade-up">
+                    <h2 class="agricultural-heading display-6">Live Farm Intelligence</h2>
+                    <p class="agricultural-text lead">Monitor your farm's vital signs in real-time with AI-powered insights</p>
                 </div>
-                <div class="stat-card scale-hover animate-float border-rainbow">
-                    <span class="stat-number animate-blue" id="articleCount">856</span>
-                    <span class="stat-label">Knowledge Articles</span>
-                </div>
-                <div class="stat-card scale-hover animate-float border-rainbow">
-                    <span class="stat-number animate-purple" id="sensorCount">2,341</span>
-                    <span class="stat-label">Sensor Readings</span>
-                </div>
-                <div class="stat-card scale-hover animate-float border-rainbow">
-                    <span class="stat-number animate-pink" id="successRate">94%</span>
-                    <span class="stat-label">Success Rate</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Enhanced Features Section -->
-    <section class="py-5 bg-gradient-spring">
-        <div class="container">
-            <div class="text-center mb-5">
-                <div class="section-badge animate-pulse-glow">
-                    <i class="fas fa-star animate-yellow"></i>
-                    <span>Premium Features</span>
-                </div>
-                <h2 class="display-5 fw-bold text-gradient-dawn animate-rainbow-shift">Powerful Features for Modern Farming</h2>
-                <p class="lead text-secondary-emphasis animate-fade-in">Everything you need to optimize your agricultural operations</p>
-            </div>
-
-            <div class="feature-grid">
-                <div class="feature-card scale-hover interactive-glow animate-bounce-in stagger-1 card-gradient-top">
-                    <div class="feature-icon-wrapper">
-                        <i class="feature-icon fas fa-brain animate-red"></i>
-                        <div class="feature-pulse animate-pulse-glow"></div>
-                    </div>
-                    <h4>AI-Powered Insights</h4>
-                    <p>Get intelligent recommendations based on real-time data analysis and machine learning algorithms.</p>
-                    <div class="feature-actions">
-                        <a href="/chat" class="btn btn-gradient-rainbow interactive-glow">
-                            <i class="fas fa-rocket"></i> Try Now
-                        </a>
-                        <div class="feature-stats">
-                            <span><i class="fas fa-check-circle animate-emerald"></i> 98% Accuracy</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="feature-card scale-hover interactive-glow animate-bounce-in stagger-2 card-gradient-top">
-                    <div class="feature-icon-wrapper">
-                        <i class="feature-icon fas fa-satellite-dish animate-orange"></i>
-                        <div class="feature-pulse animate-pulse-glow"></div>
-                    </div>
-                    <h4>IoT Sensor Network</h4>
-                    <p>Monitor soil moisture, temperature, pH levels, and nutrients with our advanced sensor technology.</p>
-                    <div class="feature-actions">
-                        <a href="/dashboard" class="btn btn-gradient-success interactive-glow">
-                            <i class="fas fa-chart-line"></i> View Dashboard
-                        </a>
-                        <div class="feature-stats">
-                            <span><i class="fas fa-satellite animate-blue"></i> 2,341 Active</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="feature-card scale-hover interactive-glow animate-bounce-in stagger-3 card-gradient-top">
-                    <div class="feature-icon-wrapper">
-                        <i class="feature-icon fas fa-users animate-yellow"></i>
-                        <div class="feature-pulse animate-pulse-glow"></div>
-                    </div>
-                    <h4>Community Knowledge</h4>
-                    <p>Share experiences, learn from experts, and collaborate with farmers worldwide.</p>
-                    <div class="feature-actions">
-                        <a href="/articles" class="btn btn-gradient-info interactive-glow">
-                            <i class="fas fa-users"></i> Join Community
-                        </a>
-                        <div class="feature-stats">
-                            <span><i class="fas fa-comments animate-green"></i> 856 Articles</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="feature-card scale-hover interactive-glow animate-bounce-in stagger-4 card-gradient-top">
-                    <div class="feature-icon-wrapper">
-                        <i class="feature-icon fas fa-store animate-green"></i>
-                        <div class="feature-pulse animate-pulse-glow"></div>
-                    </div>
-                    <h4>Marketplace</h4>
-                    <p>Buy and sell agricultural products, tools, and equipment in our integrated marketplace.</p>
-                    <div class="feature-actions">
-                        <a href="/marketplace" class="btn btn-gradient-warning interactive-glow">
-                            <i class="fas fa-shopping-cart"></i> Browse Products
-                        </a>
-                        <div class="feature-stats">
-                            <span><i class="fas fa-box animate-orange"></i> 500+ Products</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="feature-card scale-hover interactive-glow animate-bounce-in stagger-5 card-gradient-top">
-                    <div class="feature-icon-wrapper">
-                        <i class="feature-icon fas fa-chart-line animate-blue"></i>
-                        <div class="feature-pulse animate-pulse-glow"></div>
-                    </div>
-                    <h4>Analytics & Reports</h4>
-                    <p>Track your farm's performance with detailed analytics and customizable reports.</p>
-                    <div class="feature-actions">
-                        <a href="/dashboard" class="btn btn-gradient-primary interactive-glow">
-                            <i class="fas fa-chart-bar"></i> View Analytics
-                        </a>
-                        <div class="feature-stats">
-                            <span><i class="fas fa-file-alt animate-purple"></i> Custom Reports</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="feature-card scale-hover interactive-glow animate-bounce-in stagger-6 card-gradient-top">
-                    <div class="feature-icon-wrapper">
-                        <i class="feature-icon fas fa-mobile-alt animate-purple"></i>
-                        <div class="feature-pulse animate-pulse-glow"></div>
-                    </div>
-                    <h4>Mobile Ready</h4>
-                    <p>Access all features on-the-go with our responsive design and mobile-optimized interface.</p>
-                    <div class="feature-actions">
-                        <a href="#" class="btn btn-gradient-danger interactive-glow">
-                            <i class="fas fa-download"></i> Download App
-                        </a>
-                        <div class="feature-stats">
-                            <span><i class="fas fa-mobile animate-pink"></i> iOS & Android</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="feature-showcase mt-5">
-                <div class="row align-items-center">
-                    <div class="col-lg-6">
-                        <div class="showcase-content">
-                            <h3 class="mb-3 text-gradient-emerald">Trusted by Farmers Worldwide</h3>
-                            <p class="text-secondary">Join our growing community of agricultural professionals who are already using AgriGenius to transform their farming operations.</p>
-                            <div class="trust-badges">
-                                <div class="badge badge-gradient-success">
-                                    <i class="fas fa-award"></i> Award Winning
-                                </div>
-                                <div class="badge badge-gradient-info">
-                                    <i class="fas fa-shield-alt"></i> Secure & Private
-                                </div>
-                                <div class="badge badge-gradient-warning">
-                                    <i class="fas fa-headset"></i> 24/7 Support
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="showcase-stats">
-                            <div class="stat-item">
-                                <span class="stat-number animate-emerald">94%</span>
-                                <span class="stat-label">Success Rate</span>
-                            </div>
-                            <div class="stat-item">
-                                <span class="stat-number animate-blue">24/7</span>
-                                <span class="stat-label">Support</span>
-                            </div>
-                            <div class="stat-item">
-                                <span class="stat-number animate-purple">50+</span>
-                                <span class="stat-label">Countries</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Shed Status Section -->
-    <section class="py-5 bg-light">
-        <div class="container">
-            <div class="text-center mb-5">
-                <h2 class="display-5 fw-bold text-gradient animate-rainbow-shift">
-                    <i class="fas fa-warehouse me-2 animate-teal"></i>
-                    Shed Status Monitor
-                </h2>
-                <p class="lead text-muted animate-fade-in">Real-time monitoring of all your farm sheds and storage facilities</p>
-            </div>
-
-            <div class="row g-4">
-                <div class="col-md-6 col-lg-3">
-                    <div class="card card-enhanced h-100 border-0 shadow interactive-rainbow animate-scale-in stagger-1">
-                        <div class="card-body text-center">
-                            <div class="mb-3">
-                                <i class="fas fa-warehouse fa-3x animate-emerald"></i>
-                            </div>
-                            <h5 class="card-title">Shed A - Grain Storage</h5>
-                            <div class="mb-3">
-                                <span class="badge bg-success fs-6 animate-pulse-glow">
-                                    <i class="fas fa-check-circle me-1"></i>
-                                    Operational
-                                </span>
-                            </div>
-                            <div class="text-start">
-                                <p class="mb-2">
-                                    <i class="fas fa-thermometer-half text-danger me-2"></i>
-                                    <strong>Temp:</strong> <span id="shedATemp">22°C</span>
-                                </p>
-                                <p class="mb-2">
-                                    <i class="fas fa-tint text-primary me-2"></i>
-                                    <strong>Humidity:</strong> <span id="shedAHumidity">55%</span>
-                                </p>
-                                <p class="mb-2">
-                                    <i class="fas fa-box text-warning me-2"></i>
-                                    <strong>Capacity:</strong> <span id="shedACapacity">78%</span>
-                                </p>
-                                <p class="mb-0">
-                                    <i class="fas fa-clock text-muted me-2"></i>
-                                    <strong>Last Check:</strong> <span class="text-muted">5 min ago</span>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-lg-3">
-                    <div class="card card-enhanced h-100 border-0 shadow interactive-rainbow animate-scale-in stagger-2">
-                        <div class="card-body text-center">
-                            <div class="mb-3">
-                                <i class="fas fa-warehouse fa-3x animate-blue"></i>
-                            </div>
-                            <h5 class="card-title">Shed B - Equipment</h5>
-                            <div class="mb-3">
-                                <span class="badge bg-success fs-6 animate-pulse-glow">
-                                    <i class="fas fa-check-circle me-1"></i>
-                                    Operational
-                                </span>
-                            </div>
-                            <div class="text-start">
-                                <p class="mb-2">
-                                    <i class="fas fa-thermometer-half text-danger me-2"></i>
-                                    <strong>Temp:</strong> <span id="shedBTemp">25°C</span>
-                                </p>
-                                <p class="mb-2">
-                                    <i class="fas fa-tint text-primary me-2"></i>
-                                    <strong>Humidity:</strong> <span id="shedBHumidity">62%</span>
-                                </p>
-                                <p class="mb-2">
-                                    <i class="fas fa-tools text-info me-2"></i>
-                                    <strong>Equipment:</strong> <span id="shedBEquipment">12 items</span>
-                                </p>
-                                <p class="mb-0">
-                                    <i class="fas fa-clock text-muted me-2"></i>
-                                    <strong>Last Check:</strong> <span class="text-muted">3 min ago</span>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-lg-3">
-                    <div class="card card-enhanced h-100 border-0 shadow interactive-rainbow animate-scale-in stagger-3">
-                        <div class="card-body text-center">
-                            <div class="mb-3">
-                                <i class="fas fa-warehouse fa-3x animate-orange"></i>
-                            </div>
-                            <h5 class="card-title">Shed C - Livestock</h5>
-                            <div class="mb-3">
-                                <span class="badge bg-warning fs-6 animate-pulse-glow">
-                                    <i class="fas fa-exclamation-triangle me-1"></i>
-                                    Attention Needed
-                                </span>
-                            </div>
-                            <div class="text-start">
-                                <p class="mb-2">
-                                    <i class="fas fa-thermometer-half text-danger me-2"></i>
-                                    <strong>Temp:</strong> <span id="shedCTemp" class="text-warning">29°C</span>
-                                </p>
-                                <p class="mb-2">
-                                    <i class="fas fa-tint text-primary me-2"></i>
-                                    <strong>Humidity:</strong> <span id="shedCHumidity">71%</span>
-                                </p>
-                                <p class="mb-2">
-                                    <i class="fas fa-paw text-success me-2"></i>
-                                    <strong>Animals:</strong> <span id="shedCAnimals">24 heads</span>
-                                </p>
-                                <p class="mb-0">
-                                    <i class="fas fa-clock text-muted me-2"></i>
-                                    <strong>Last Check:</strong> <span class="text-muted">2 min ago</span>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-lg-3">
-                    <div class="card card-enhanced h-100 border-0 shadow interactive-rainbow animate-scale-in stagger-4">
-                        <div class="card-body text-center">
-                            <div class="mb-3">
-                                <i class="fas fa-warehouse fa-3x animate-purple"></i>
-                            </div>
-                            <h5 class="card-title">Shed D - Produce</h5>
-                            <div class="mb-3">
-                                <span class="badge bg-success fs-6 animate-pulse-glow">
-                                    <i class="fas fa-check-circle me-1"></i>
-                                    Operational
-                                </span>
-                            </div>
-                            <div class="text-start">
-                                <p class="mb-2">
-                                    <i class="fas fa-thermometer-half text-danger me-2"></i>
-                                    <strong>Temp:</strong> <span id="shedDTemp">18°C</span>
-                                </p>
-                                <p class="mb-2">
-                                    <i class="fas fa-tint text-primary me-2"></i>
-                                    <strong>Humidity:</strong> <span id="shedDHumidity">48%</span>
-                                </p>
-                                <p class="mb-2">
-                                    <i class="fas fa-apple-alt text-danger me-2"></i>
-                                    <strong>Produce:</strong> <span id="shedDProduce">850 kg</span>
-                                </p>
-                                <p class="mb-0">
-                                    <i class="fas fa-clock text-muted me-2"></i>
-                                    <strong>Last Check:</strong> <span class="text-muted">1 min ago</span>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="text-center mt-4">
-                <a href="/dashboard" class="btn btn-primary btn-lg interactive-rainbow animate-bounce-in">
-                    <i class="fas fa-chart-line me-2 animate-pulse-glow"></i>
-                    View Full Dashboard
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Real-time Sensor Data Section -->
-    <section class="py-5">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-6">
-                    <h2 class="display-6 fw-bold mb-4 animate-rainbow-shift">Real-time Farm Monitoring</h2>
-                    <p class="lead mb-4 animate-fade-in">Stay connected to your farm 24/7 with our advanced IoT sensor network. Monitor critical parameters and receive instant alerts.</p>
-                    <div class="row g-3">
-                        <div class="col-6">
-                            <div class="card text-center interactive-rainbow animate-bounce-in stagger-1">
-                                <div class="card-body">
-                                    <i class="fas fa-thermometer-half animate-red fs-2 mb-2"></i>
-                                    <h5 class="card-title">Temperature</h5>
-                                    <p class="card-text fs-4 fw-bold" id="liveTemp">24°C</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <div class="card text-center interactive-rainbow animate-bounce-in stagger-2">
-                                <div class="card-body">
-                                    <i class="fas fa-tint animate-blue fs-2 mb-2"></i>
-                                    <h5 class="card-title">Humidity</h5>
-                                    <p class="card-text fs-4 fw-bold" id="liveHumidity">68%</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <div class="card text-center interactive-rainbow animate-bounce-in stagger-3">
-                                <div class="card-body">
-                                    <i class="fas fa-seedling animate-green fs-2 mb-2"></i>
-                                    <h5 class="card-title">Soil Moisture</h5>
-                                    <p class="card-text fs-4 fw-bold" id="liveSoil">45%</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <div class="card text-center interactive-rainbow animate-bounce-in stagger-4">
-                                <div class="card-body">
-                                    <i class="fas fa-flask animate-yellow fs-2 mb-2"></i>
-                                    <h5 class="card-title">pH Level</h5>
-                                    <p class="card-text fs-4 fw-bold" id="livePH">6.8</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="card shadow-lg interactive-rainbow animate-scale-in">
-                        <div class="card-header bg-gradient-primary text-white">
-                            <h5 class="mb-0"><i class="fas fa-chart-area animate-pulse-glow"></i> Live Sensor Chart</h5>
-                        </div>
-                        <div class="card-body">
-                            <canvas id="sensorChart" width="400" height="200"></canvas>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Enhanced Call to Action Section -->
-    <section class="py-5 bg-gradient-midnight text-white">
-        <div class="container">
-            <div class="cta-content text-center">
-                <div class="cta-badge animate-pulse-glow">
-                    <i class="fas fa-rocket animate-emerald"></i>
-                    <span>Start Your Journey</span>
-                </div>
-                <h2 class="display-5 fw-bold mb-4 text-gradient-rainbow animate-rainbow-shift">Ready to Transform Your Farm?</h2>
-                <p class="lead mb-4 text-light animate-fade-in">
-                    Join thousands of farmers who are already using AgriGenius to optimize their operations.
-                    Experience the future of agriculture today with our comprehensive platform.
-                </p>
                 
-                <div class="cta-features mb-5 animate-slide-in-up">
-                    <div class="feature-item">
-                        <i class="fas fa-check-circle animate-emerald"></i>
-                        <span>Free 14-Day Trial</span>
+                <!-- Interactive Sensor Dashboard -->
+                <div class="row g-4 mb-5" data-aos="fade-up" data-aos-delay="200">
+                    <div class="col-lg-3 col-md-6">
+                        <div class="sensor-card position-relative overflow-hidden" data-sensor="temperature">
+                            <div class="sensor-header d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="agricultural-heading mb-0">Temperature</h5>
+                                <i class="fas fa-thermometer-half text-agri"></i>
+                            </div>
+                            <div class="sensor-value" id="temperature">24<span class="sensor-unit">°C</span></div>
+                            <div class="sensor-status" id="temp-status">
+                                <span class="status-indicator status-optimal"></span>
+                                <small class="text-muted">Optimal range</small>
+                            </div>
+                            <div class="sensor-trend">
+                                <i class="fas fa-arrow-up trend-up"></i>
+                                <span>+2°C from yesterday</span>
+                            </div>
+                            <canvas class="sensor-chart" id="temp-chart"></canvas>
+                        </div>
                     </div>
-                    <div class="feature-item">
-                        <i class="fas fa-check-circle animate-blue"></i>
-                        <span>No Credit Card Required</span>
+                    
+                    <div class="col-lg-3 col-md-6">
+                        <div class="sensor-card position-relative overflow-hidden" data-sensor="humidity">
+                            <div class="sensor-header d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="agricultural-heading mb-0">Humidity</h5>
+                                <i class="fas fa-tint text-agri"></i>
+                            </div>
+                            <div class="sensor-value" id="humidity">68<span class="sensor-unit">%</span></div>
+                            <div class="sensor-status" id="humidity-status">
+                                <span class="status-indicator status-optimal"></span>
+                                <small class="text-muted">Good moisture</small>
+                            </div>
+                            <div class="sensor-trend">
+                                <i class="fas fa-arrow-down trend-down"></i>
+                                <span>-3% from yesterday</span>
+                            </div>
+                            <canvas class="sensor-chart" id="humidity-chart"></canvas>
+                        </div>
                     </div>
-                    <div class="feature-item">
-                        <i class="fas fa-check-circle animate-purple"></i>
-                        <span>24/7 Support</span>
+                    
+                    <div class="col-lg-3 col-md-6">
+                        <div class="sensor-card position-relative overflow-hidden" data-sensor="soil-moisture">
+                            <div class="sensor-header d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="agricultural-heading mb-0">Soil Moisture</h5>
+                                <i class="fas fa-seedling text-agri"></i>
+                            </div>
+                            <div class="sensor-value" id="soil-moisture">45<span class="sensor-unit">%</span></div>
+                            <div class="sensor-status" id="soil-status">
+                                <span class="status-indicator status-warning"></span>
+                                <small class="text-muted">Irrigation needed</small>
+                            </div>
+                            <div class="sensor-trend">
+                                <i class="fas fa-minus trend-neutral"></i>
+                                <span>Stable</span>
+                            </div>
+                            <canvas class="sensor-chart" id="soil-chart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-3 col-md-6">
+                        <div class="sensor-card position-relative overflow-hidden" data-sensor="ph-level">
+                            <div class="sensor-header d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="agricultural-heading mb-0">Soil pH</h5>
+                                <i class="fas fa-flask text-agri"></i>
+                            </div>
+                            <div class="sensor-value" id="ph-level">6.8</div>
+                            <div class="sensor-status" id="ph-status">
+                                <span class="status-indicator status-optimal"></span>
+                                <small class="text-muted">Ideal acidity</small>
+                            </div>
+                            <div class="sensor-trend">
+                                <i class="fas fa-arrow-up trend-up"></i>
+                                <span>+0.1 from last week</span>
+                            </div>
+                            <canvas class="sensor-chart" id="ph-chart"></canvas>
+                        </div>
                     </div>
                 </div>
-
-                <div class="cta-buttons">
-                    {% if not current_user.is_authenticated %}
-                    <div class="cta-primary">
-                        <a href="/signup" class="btn btn-gradient-rainbow btn-lg me-3 interactive-glow animate-bounce-in">
-                            <i class="fas fa-user-plus animate-pulse-glow"></i> Get Started Free
-                        </a>
-                        <a href="/chat" class="btn btn-outline-light btn-lg interactive-glow animate-bounce-in">
-                            <i class="fas fa-robot animate-pulse-glow"></i> Try AI Assistant
-                        </a>
+                
+                <!-- AI Insights Panel -->
+                <div class="ai-insights-panel" data-aos="fade-up" data-aos-delay="400">
+                    <div class="row g-4">
+                        <div class="col-lg-8">
+                            <div class="card-agri h-100">
+                                <div class="card-agri-header">
+                                    <h4 class="agricultural-heading mb-0">
+                                        <i class="fas fa-brain text-agri me-2"></i>
+                                        AI Recommendations
+                                    </h4>
+                                </div>
+                                <div class="card-agri-body">
+                                    <div class="recommendation-item" data-recommendation="irrigation">
+                                        <div class="d-flex align-items-center mb-3">
+                                            <div class="recommendation-icon bg-warning bg-opacity-20 rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                                <i class="fas fa-tint text-warning"></i>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <h6 class="agricultural-heading mb-1">Irrigation Recommendation</h6>
+                                                <p class="agricultural-text mb-0">Soil moisture is below optimal levels. Consider irrigation in the next 2-3 hours for best results.</p>
+                                            </div>
+                                            <button class="btn-agri btn-agri-primary btn-sm agricultural-focus" onclick="scheduleIrrigation()">
+                                                Schedule
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="recommendation-item" data-recommendation="weather">
+                                        <div class="d-flex align-items-center mb-3">
+                                            <div class="recommendation-icon bg-info bg-opacity-20 rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                                <i class="fas fa-cloud-sun text-info"></i>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <h6 class="agricultural-heading mb-1">Weather Alert</h6>
+                                                <p class="agricultural-text mb-0">Light rain expected tomorrow. Cover sensitive crops and adjust irrigation schedule.</p>
+                                            </div>
+                                            <button class="btn-agri btn-agri-secondary btn-sm agricultural-focus" onclick="viewWeather()">
+                                                Details
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="recommendation-item" data-recommendation="disease">
+                                        <div class="d-flex align-items-center">
+                                            <div class="recommendation-icon bg-success bg-opacity-20 rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                                <i class="fas fa-shield-alt text-success"></i>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <h6 class="agricultural-heading mb-1">Crop Health Status</h6>
+                                                <p class="agricultural-text mb-0">All monitored crops are healthy. No disease indicators detected in the past 48 hours.</p>
+                                            </div>
+                                            <button class="btn-agri btn-agri-success btn-sm agricultural-focus" onclick="viewHealthReport()">
+                                                Report
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-4">
+                            <div class="card-agri h-100">
+                                <div class="card-agri-header">
+                                    <h4 class="agricultural-heading mb-0">
+                                        <i class="fas fa-chart-line text-agri me-2"></i>
+                                        Quick Actions
+                                    </h4>
+                                </div>
+                                <div class="card-agri-body">
+                                    <div class="d-grid gap-3">
+                                        <button class="btn-agri btn-agri-primary agricultural-focus action-btn" data-action="weather">
+                                            <i class="fas fa-cloud-sun me-2"></i>
+                                            Check Weather Forecast
+                                        </button>
+                                        <button class="btn-agri btn-agri-primary agricultural-focus action-btn" data-action="irrigation">
+                                            <i class="fas fa-tint me-2"></i>
+                                            Schedule Irrigation
+                                        </button>
+                                        <button class="btn-agri btn-agri-primary agricultural-focus action-btn" data-action="activity">
+                                            <i class="fas fa-plus-circle me-2"></i>
+                                            Log Farm Activity
+                                        </button>
+                                        <button class="btn-agri btn-agri-secondary agricultural-focus action-btn" data-action="reports">
+                                            <i class="fas fa-file-alt me-2"></i>
+                                            Generate Reports
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="cta-secondary mt-3">
-                        <p class="mb-0 text-light">
-                            Already have an account?
-                            <a href="/login" class="text-decoration-none text-white fw-bold">Sign In</a>
-                        </p>
-                    </div>
-                    {% else %}
-                    <div class="cta-primary">
-                        <a href="/dashboard" class="btn btn-gradient-success btn-lg me-3 interactive-glow animate-bounce-in">
-                            <i class="fas fa-chart-line animate-pulse-glow"></i> View Dashboard
-                        </a>
-                        <a href="/chat" class="btn btn-gradient-info btn-lg interactive-glow animate-bounce-in">
-                            <i class="fas fa-robot animate-pulse-glow"></i> Ask AI Assistant
-                        </a>
-                    </div>
-                    <div class="cta-secondary mt-3">
-                        <p class="mb-0 text-light">
-                            Need help?
-                            <a href="/contact" class="text-decoration-none text-white fw-bold">Contact Support</a>
-                        </p>
-                    </div>
-                    {% endif %}
                 </div>
+            </div>
+        </section>
 
-                <div class="cta-social mt-5 animate-fade-in">
-                    <p class="mb-3 text-light">Join our community</p>
-                    <div class="social-links">
-                        <a href="#" class="social-link interactive-glow">
-                            <i class="fab fa-facebook-f"></i>
+        <!-- Enhanced Key Features with Interactive Elements -->
+        <section class="py-5">
+            <div class="container">
+                <div class="text-center mb-5" data-aos="fade-up">
+                    <h2 class="agricultural-heading display-6">Essential Farming Tools</h2>
+                    <p class="agricultural-text lead">Everything you need to optimize your agricultural operations</p>
+                </div>
+                
+                <div class="row g-4">
+                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                        <div class="card-agri feature-card h-100 position-relative overflow-hidden">
+                            <div class="feature-bg-pattern"></div>
+                            <div class="card-agri-header text-center position-relative">
+                                <div class="feature-icon-container">
+                                    <i class="fas fa-brain icon-agri-large text-agri"></i>
+                                </div>
+                                <h4 class="agricultural-heading mt-3">AI Farm Insights</h4>
+                            </div>
+                            <div class="card-agri-body position-relative">
+                                <p class="agricultural-text">
+                                    Get intelligent recommendations based on soil data, weather patterns, and crop health. 
+                                    Make data-driven decisions for better yields.
+                                </p>
+                                
+                                <!-- Interactive Feature Preview -->
+                                <div class="feature-preview mb-4">
+                                    <div class="mini-chart-container">
+                                        <canvas id="ai-insights-chart" width="300" height="150"></canvas>
+                                    </div>
+                                </div>
+                                
+                                <ul class="list-unstyled mb-4">
+                                    <li><i class="fas fa-check text-agri me-2"></i>Weather-based recommendations</li>
+                                    <li><i class="fas fa-check text-agri me-2"></i>Crop disease predictions</li>
+                                    <li><i class="fas fa-check text-agri me-2"></i>Optimal planting times</li>
+                                </ul>
+                                <a href="/chat" class="btn-agri btn-agri-primary w-100 agricultural-focus position-relative overflow-hidden">
+                                    <span class="position-relative">
+                                        <i class="fas fa-robot"></i>
+                                        Try AI Assistant
+                                    </span>
+                                    <div class="btn-overlay"></div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                        <div class="card-agri feature-card h-100 position-relative overflow-hidden">
+                            <div class="feature-bg-pattern"></div>
+                            <div class="card-agri-header text-center position-relative">
+                                <div class="feature-icon-container">
+                                    <i class="fas fa-satellite-dish icon-agri-large text-agri"></i>
+                                </div>
+                                <h4 class="agricultural-heading mt-3">IoT Monitoring</h4>
+                            </div>
+                            <div class="card-agri-body position-relative">
+                                <p class="agricultural-text">
+                                    Monitor soil moisture, temperature, pH levels, and nutrients with real-time sensor data. 
+                                    Get instant alerts when conditions change.
+                                </p>
+                                
+                                <!-- Interactive Sensor Status -->
+                                <div class="sensor-status-grid mb-4">
+                                    <div class="status-item">
+                                        <i class="fas fa-wifi text-success"></i>
+                                        <span>12 Sensors Online</span>
+                                    </div>
+                                    <div class="status-item">
+                                        <i class="fas fa-bell text-warning"></i>
+                                        <span>3 Alerts Today</span>
+                                    </div>
+                                    <div class="status-item">
+                                        <i class="fas fa-chart-line text-info"></i>
+                                        <span>98.5% Uptime</span>
+                                    </div>
+                                </div>
+                                
+                                <ul class="list-unstyled mb-4">
+                                    <li><i class="fas fa-check text-agri me-2"></i>Soil condition tracking</li>
+                                    <li><i class="fas fa-check text-agri me-2"></i>Weather monitoring</li>
+                                    <li><i class="fas fa-check text-agri me-2"></i>Automated alerts</li>
+                                </ul>
+                                <a href="/dashboard" class="btn-agri btn-agri-primary w-100 agricultural-focus position-relative overflow-hidden">
+                                    <span class="position-relative">
+                                        <i class="fas fa-chart-line"></i>
+                                        View Sensors
+                                    </span>
+                                    <div class="btn-overlay"></div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                        <div class="card-agri feature-card h-100 position-relative overflow-hidden">
+                            <div class="feature-bg-pattern"></div>
+                            <div class="card-agri-header text-center position-relative">
+                                <div class="feature-icon-container">
+                                    <i class="fas fa-users icon-agri-large text-agri"></i>
+                                </div>
+                                <h4 class="agricultural-heading mt-3">Farmer Community</h4>
+                            </div>
+                            <div class="card-agri-body position-relative">
+                                <p class="agricultural-text">
+                                    Connect with experienced farmers, share knowledge, and learn best practices. 
+                                    Access thousands of articles and tutorials.
+                                </p>
+                                
+                                <!-- Community Stats -->
+                                <div class="community-stats mb-4">
+                                    <div class="stat-item">
+                                        <div class="stat-number">15,847</div>
+                                        <div class="stat-label">Active Farmers</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-number">3,291</div>
+                                        <div class="stat-label">Articles Shared</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-number">892</div>
+                                        <div class="stat-label">Expert Advisors</div>
+                                    </div>
+                                </div>
+                                
+                                <ul class="list-unstyled mb-4">
+                                    <li><i class="fas fa-check text-agri me-2"></i>Expert advice</li>
+                                    <li><i class="fas fa-check text-agri me-2"></i>Success stories</li>
+                                    <li><i class="fas fa-check text-agri me-2"></i>Learning resources</li>
+                                </ul>
+                                <a href="/articles" class="btn-agri btn-agri-primary w-100 agricultural-focus position-relative overflow-hidden">
+                                    <span class="position-relative">
+                                        <i class="fas fa-book"></i>
+                                        Explore Articles
+                                    </span>
+                                    <div class="btn-overlay"></div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Farm Management Dashboard Preview -->
+        <section class="py-5 bg-field">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6" data-aos="fade-right">
+                        <h2 class="agricultural-heading display-6">Complete Farm Management</h2>
+                        <p class="agricultural-text lead mb-4">
+                            From planning to harvest, manage every aspect of your farm operations in one place.
+                        </p>
+                        
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="tool-card position-relative overflow-hidden">
+                                    <div class="tool-icon bg-agri bg-opacity-20 rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 50px; height: 50px;">
+                                        <i class="fas fa-warehouse text-agri"></i>
+                                    </div>
+                                    <h5 class="agricultural-heading">Storage Monitoring</h5>
+                                    <p class="agricultural-text mb-0">Track grain storage conditions and equipment status.</p>
+                                    <div class="tool-status mt-2">
+                                        <span class="status-indicator status-optimal"></span>
+                                        <small class="text-muted">All systems optimal</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="tool-card position-relative overflow-hidden">
+                                    <div class="tool-icon bg-agri bg-opacity-20 rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 50px; height: 50px;">
+                                        <i class="fas fa-shopping-cart text-agri"></i>
+                                    </div>
+                                    <h5 class="agricultural-heading">Marketplace</h5>
+                                    <p class="agricultural-text mb-0">Buy and sell agricultural products and equipment.</p>
+                                    <div class="tool-status mt-2">
+                                        <span class="status-indicator status-optimal"></span>
+                                        <small class="text-muted">247 active listings</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="tool-card position-relative overflow-hidden">
+                                    <div class="tool-icon bg-agri bg-opacity-20 rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 50px; height: 50px;">
+                                        <i class="fas fa-calendar text-agri"></i>
+                                    </div>
+                                    <h5 class="agricultural-heading">Crop Planning</h5>
+                                    <p class="agricultural-text mb-0">Plan rotations and optimize planting schedules.</p>
+                                    <div class="tool-status mt-2">
+                                        <span class="status-indicator status-optimal"></span>
+                                        <small class="text-muted">Next: Corn planting</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="tool-card position-relative overflow-hidden">
+                                    <div class="tool-icon bg-agri bg-opacity-20 rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 50px; height: 50px;">
+                                        <i class="fas fa-tools text-agri"></i>
+                                    </div>
+                                    <h5 class="agricultural-heading">Equipment Tracking</h5>
+                                    <p class="agricultural-text mb-0">Monitor maintenance schedules and usage.</p>
+                                    <div class="tool-status mt-2">
+                                        <span class="status-indicator status-warning"></span>
+                                        <small class="text-muted">Maintenance due</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-6" data-aos="fade-left">
+                        <div class="card-agri interactive-dashboard">
+                            <div class="card-agri-header">
+                                <h4 class="agricultural-heading mb-0">
+                                    <i class="fas fa-tachometer-alt text-agri me-2"></i>
+                                    Farm Overview Dashboard
+                                </h4>
+                            </div>
+                            <div class="card-agri-body">
+                                <!-- Mini Analytics Chart -->
+                                <div class="dashboard-preview mb-4">
+                                    <canvas id="farm-overview-chart" width="400" height="200"></canvas>
+                                </div>
+                                
+                                <!-- Key Metrics -->
+                                <div class="metrics-row g-3 mb-4">
+                                    <div class="metric-col">
+                                        <div class="metric-value">$47,250</div>
+                                        <div class="metric-label">Projected Revenue</div>
+                                    </div>
+                                    <div class="metric-col">
+                                        <div class="metric-value">156 acres</div>
+                                        <div class="metric-label">Active Crops</div>
+                                    </div>
+                                    <div class="metric-col">
+                                        <div class="metric-value">89%</div>
+                                        <div class="metric-label">Resource Efficiency</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="d-grid gap-3">
+                                    <button class="btn-agri btn-agri-primary agricultural-focus action-btn" data-action="full-dashboard">
+                                        <i class="fas fa-expand-alt me-2"></i>
+                                        View Full Dashboard
+                                    </button>
+                                    <button class="btn-agri btn-agri-secondary agricultural-focus action-btn" data-action="customize">
+                                        <i class="fas fa-cog me-2"></i>
+                                        Customize Layout
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Enhanced Success Stories with Interactive Elements -->
+        <section class="py-5 bg-earth">
+            <div class="container">
+                <div class="text-center mb-5" data-aos="fade-up">
+                    <h2 class="agricultural-heading display-6">Farmer Success Stories</h2>
+                    <p class="agricultural-text lead">Real results from real farmers using AgriGenius</p>
+                </div>
+                
+                <div class="row g-4">
+                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                        <div class="success-story-card card-agri h-100 position-relative overflow-hidden">
+                            <div class="success-pattern-bg"></div>
+                            <div class="card-agri-body position-relative">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="user-avatar bg-agri rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 60px; height: 60px;">
+                                        <i class="fas fa-user icon-agri text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="agricultural-heading mb-1">Sarah Johnson</h5>
+                                        <small class="text-muted">Organic Farm, Iowa</small>
+                                        <div class="rating mt-1">
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <small class="text-muted ms-2">5.0</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Achievement Badge -->
+                                <div class="achievement-badge mb-3">
+                                    <i class="fas fa-trophy text-warning me-2"></i>
+                                    <span>Top Performer</span>
+                                </div>
+                                
+                                <p class="agricultural-text">
+                                    "AgriGenius helped me increase my corn yield by 25% while reducing water usage. 
+                                    The AI recommendations are incredibly accurate and the community support is fantastic."
+                                </p>
+                                
+                                <!-- Results Metrics -->
+                                <div class="results-metrics">
+                                    <div class="metric-row">
+                                        <span class="metric-label">Yield Increase:</span>
+                                        <span class="metric-value text-success">+25%</span>
+                                    </div>
+                                    <div class="metric-row">
+                                        <span class="metric-label">Water Savings:</span>
+                                        <span class="metric-value text-info">-18%</span>
+                                    </div>
+                                    <div class="metric-row">
+                                        <span class="metric-label">ROI Improvement:</span>
+                                        <span class="metric-value text-success">+32%</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="status-optimal rounded px-3 py-2 text-center mt-3">
+                                    <strong>Featured Success Story</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                        <div class="success-story-card card-agri h-100 position-relative overflow-hidden">
+                            <div class="success-pattern-bg"></div>
+                            <div class="card-agri-body position-relative">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="user-avatar bg-agri rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 60px; height: 60px;">
+                                        <i class="fas fa-user icon-agri text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="agricultural-heading mb-1">Miguel Rodriguez</h5>
+                                        <small class="text-muted">Vineyard, California</small>
+                                        <div class="rating mt-1">
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <small class="text-muted ms-2">4.9</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="achievement-badge mb-3">
+                                    <i class="fas fa-shield-alt text-success me-2"></i>
+                                    <span>Disease Prevention Expert</span>
+                                </div>
+                                
+                                <p class="agricultural-text">
+                                    "The sensor alerts saved my grape harvest when disease was detected early. 
+                                    The IoT monitoring system is incredibly reliable and the community support is also fantastic."
+                                </p>
+                                
+                                <div class="results-metrics">
+                                    <div class="metric-row">
+                                        <span class="metric-label">Disease Prevention:</span>
+                                        <span class="metric-value text-success">100%</span>
+                                    </div>
+                                    <div class="metric-row">
+                                        <span class="metric-label">Early Detection:</span>
+                                        <span class="metric-value text-info">48hrs ahead</span>
+                                    </div>
+                                    <div class="metric-row">
+                                        <span class="metric-label">Crop Saved:</span>
+                                        <span class="metric-value text-success">$125K</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="status-optimal rounded px-3 py-2 text-center mt-3">
+                                    <strong>Prevented Major Loss</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                        <div class="success-story-card card-agri h-100 position-relative overflow-hidden">
+                            <div class="success-pattern-bg"></div>
+                            <div class="card-agri-body position-relative">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="user-avatar bg-agri rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 60px; height: 60px;">
+                                        <i class="fas fa-user icon-agri text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="agricultural-heading mb-1">Rajesh Patel</h5>
+                                        <small class="text-muted">Rice Farm, India</small>
+                                        <div class="rating mt-1">
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <small class="text-muted ms-2">5.0</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="achievement-badge mb-3">
+                                    <i class="fas fa-clock text-info me-2"></i>
+                                    <span>Timing Master</span>
+                                </div>
+                                
+                                <p class="agricultural-text">
+                                    "Perfect timing for planting and harvesting has transformed my rice production. 
+                                    The weather integration is a game-changer and has improved our profitability significantly."
+                                </p>
+                                
+                                <div class="results-metrics">
+                                    <div class="metric-row">
+                                        <span class="metric-label">Timing Accuracy:</span>
+                                        <span class="metric-value text-success">98%</span>
+                                    </div>
+                                    <div class="metric-row">
+                                        <span class="metric-label">Seasons Improved:</span>
+                                        <span class="metric-value text-info">3 consecutive</span>
+                                    </div>
+                                    <div class="metric-row">
+                                        <span class="metric-label">Quality Score:</span>
+                                        <span class="metric-value text-success">9.2/10</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="status-optimal rounded px-3 py-2 text-center mt-3">
+                                    <strong>Perfect Timing Champion</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Call to Action Section -->
+        <section class="py-5 hero-agri position-relative overflow-hidden">
+            <div class="hero-cta-bg"></div>
+            <div class="container position-relative">
+                <div class="hero-agri-content text-center" data-aos="fade-up">
+                    <h2 class="display-5 fw-bold text-white mb-4">Ready to Transform Your Farm?</h2>
+                    <p class="hero-agri-subtitle text-white mx-auto mb-5">
+                        Join thousands of farmers who are already using AgriGenius to optimize their operations and increase profits.
+                    </p>
+                    
+                    <!-- Interactive Stats Counter -->
+                    <div class="stats-counter mb-5" data-aos="fade-up" data-aos-delay="200">
+                        <div class="row g-4">
+                            <div class="col-md-3 col-6">
+                                <div class="stat-item">
+                                    <div class="stat-number text-white" data-count="15847">0</div>
+                                    <div class="stat-label text-white-50">Active Farmers</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6">
+                                <div class="stat-item">
+                                    <div class="stat-number text-white" data-count="3291">0</div>
+                                    <div class="stat-label text-white-50">Articles Shared</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6">
+                                <div class="stat-item">
+                                    <div class="stat-number text-white" data-count="892">0</div>
+                                    <div class="stat-label text-white-50">Expert Advisors</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6">
+                                <div class="stat-item">
+                                    <div class="stat-number text-white" data-count="98.5">0</div>
+                                    <div class="stat-label text-white-50">% Uptime</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center mb-4" data-aos="fade-up" data-aos-delay="400">
+                        {% if not current_user.is_authenticated %}
+                            <a href="/signup" class="btn-agri btn-agri-secondary btn-agri-large agricultural-focus position-relative overflow-hidden">
+                                <span class="position-relative">
+                                    <i class="fas fa-user-plus"></i>
+                                    Start Free Trial
+                                </span>
+                                <div class="btn-overlay"></div>
+                            </a>
+                            <a href="/chat" class="btn-agri btn-agri-primary btn-agri-large agricultural-focus position-relative overflow-hidden">
+                                <span class="position-relative">
+                                    <i class="fas fa-robot"></i>
+                                    Try Demo
+                                </span>
+                                <div class="btn-overlay"></div>
+                            </a>
+                        {% else %}
+                            <a href="/dashboard" class="btn-agri btn-agri-secondary btn-agri-large agricultural-focus position-relative overflow-hidden">
+                                <span class="position-relative">
+                                    <i class="fas fa-chart-line"></i>
+                                    Go to Dashboard
+                                </span>
+                                <div class="btn-overlay"></div>
+                            </a>
+                            <a href="/chat" class="btn-agri btn-agri-primary btn-agri-large agricultural-focus position-relative overflow-hidden">
+                                <span class="position-relative">
+                                    <i class="fas fa-robot"></i>
+                                    Ask AI Assistant
+                                </span>
+                                <div class="btn-overlay"></div>
+                            </a>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="text-white-50" data-aos="fade-up" data-aos-delay="600">
+                        <i class="fas fa-check-circle me-2"></i>
+                        Free 14-day trial • No credit card required • 24/7 support
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Enhanced Footer -->
+    <footer class="bg-primary text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="fas fa-seedling me-2" style="font-size: 1.5rem;"></i>
+                        <h4 class="mb-0">AgriGenius</h4>
+                    </div>
+                    <p class="text-white-50">
+                        Empowering farmers with smart technology for sustainable agriculture and increased productivity.
+                    </p>
+                    
+                    <!-- Social Media Links -->
+                    <div class="social-links mt-3">
+                        <a href="#" class="text-white-50 me-3 social-link" aria-label="Facebook">
+                            <i class="fab fa-facebook"></i>
                         </a>
-                        <a href="#" class="social-link interactive-glow">
+                        <a href="#" class="text-white-50 me-3 social-link" aria-label="Twitter">
                             <i class="fab fa-twitter"></i>
                         </a>
-                        <a href="#" class="social-link interactive-glow">
-                            <i class="fab fa-instagram"></i>
+                        <a href="#" class="text-white-50 me-3 social-link" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin"></i>
                         </a>
-                        <a href="#" class="social-link interactive-glow">
-                            <i class="fab fa-linkedin-in"></i>
-                        </a>
-                        <a href="#" class="social-link interactive-glow">
+                        <a href="#" class="text-white-50 social-link" aria-label="YouTube">
                             <i class="fab fa-youtube"></i>
                         </a>
                     </div>
                 </div>
+                
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="mb-3">Platform</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="/dashboard" class="text-white-50 text-decoration-none footer-link">Dashboard</a></li>
+                        <li><a href="/chat" class="text-white-50 text-decoration-none footer-link">AI Assistant</a></li>
+                        <li><a href="/sensors" class="text-white-50 text-decoration-none footer-link">IoT Sensors</a></li>
+                        <li><a href="/analytics" class="text-white-50 text-decoration-none footer-link">Analytics</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="mb-3">Community</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="/articles" class="text-white-50 text-decoration-none footer-link">Articles</a></li>
+                        <li><a href="/tutorials" class="text-white-50 text-decoration-none footer-link">Tutorials</a></li>
+                        <li><a href="/forum" class="text-white-50 text-decoration-none footer-link">Forum</a></li>
+                        <li><a href="/success-stories" class="text-white-50 text-decoration-none footer-link">Success Stories</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="mb-3">Support</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="/help" class="text-white-50 text-decoration-none footer-link">Help Center</a></li>
+                        <li><a href="/contact" class="text-white-50 text-decoration-none footer-link">Contact</a></li>
+                        <li><a href="/documentation" class="text-white-50 text-decoration-none footer-link">Documentation</a></li>
+                        <li><a href="/status" class="text-white-50 text-decoration-none footer-link">System Status</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="mb-3">Legal</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="/privacy" class="text-white-50 text-decoration-none footer-link">Privacy Policy</a></li>
+                        <li><a href="/terms" class="text-white-50 text-decoration-none footer-link">Terms of Service</a></li>
+                        <li><a href="/cookies" class="text-white-50 text-decoration-none footer-link">Cookie Policy</a></li>
+                        <li><a href="/security" class="text-white-50 text-decoration-none footer-link">Security</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <hr class="my-4 border-white-25">
+            
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="text-white-50 mb-0">&copy; 2024 AgriGenius. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <small class="text-white-50">
+                        Made with <i class="fas fa-heart text-danger"></i> for farmers worldwide
+                    </small>
+                </div>
             </div>
         </div>
-        <div class="cta-background">
-            <div class="floating-stars">
-                <i class="fas fa-star animate-yellow"></i>
-                <i class="fas fa-star animate-blue" style="animation-delay: 0.5s;"></i>
-                <i class="fas fa-star animate-purple" style="animation-delay: 1s;"></i>
-                <i class="fas fa-star animate-emerald" style="animation-delay: 1.5s;"></i>
-            </div>
-        </div>
-    </section>
-    </main>
+    </footer>
 
-    <!-- Scripts -->
+    <!-- Enhanced Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
+    
+    <!-- Internationalization & Accessibility Scripts -->
+    <script src="{{ url_for('static', filename='js/i18n.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/accessibility.js') }}" defer></script>
+    
+    <!-- Custom JavaScript for Enhanced Interactivity -->
     <script>
-        // Enhanced Animated counters for stats
-        function animateCounter(element, target, duration = 2000) {
-            const start = 0;
-            const increment = target / (duration / 16);
-            let current = start;
+        // Initialize AOS (Animate On Scroll)
+        AOS.init({
+            duration: 1000,
+            easing: 'ease-in-out',
+            once: true,
+            offset: 50
+        });
 
-            const timer = setInterval(() => {
-                current += increment;
-                if (current >= target) {
-                    current = target;
-                    clearInterval(timer);
+        // Enhanced Real-time Data Management
+        class FarmDataManager {
+            constructor() {
+                this.charts = {};
+                this.sensorData = {
+                    temperature: { value: 24, trend: 'up', history: [] },
+                    humidity: { value: 68, trend: 'down', history: [] },
+                    soilMoisture: { value: 45, trend: 'neutral', history: [] },
+                    phLevel: { value: 6.8, trend: 'up', history: [] }
+                };
+                this.initializeCharts();
+                this.startDataUpdates();
+            }
+
+            initializeCharts() {
+                // Temperature Chart
+                const tempCtx = document.getElementById('temp-chart').getContext('2d');
+                this.charts.temperature = new Chart(tempCtx, {
+                    type: 'line',
+                    data: {
+                        labels: this.generateTimeLabels(24),
+                        datasets: [{
+                            label: 'Temperature (°C)',
+                            data: this.generateData(24, 20, 28),
+                            borderColor: '#2d6a4f',
+                            backgroundColor: 'rgba(45, 106, 79, 0.1)',
+                            tension: 0.4,
+                            fill: true,
+                            pointRadius: 0,
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            x: { display: false },
+                            y: { display: false }
+                        },
+                        elements: { point: { radius: 0 } }
+                    }
+                });
+
+                // Similar charts for other sensors...
+                this.createSensorChart('humidity-chart', 'humidity', 'Humidity (%)', '#17a2b8');
+                this.createSensorChart('soil-chart', 'soilMoisture', 'Soil Moisture (%)', '#28a745');
+                this.createSensorChart('ph-chart', 'phLevel', 'pH Level', '#ffc107');
+            }
+
+            createSensorChart(canvasId, dataKey, label, color) {
+                const ctx = document.getElementById(canvasId).getContext('2d');
+                this.charts[dataKey] = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: this.generateTimeLabels(12),
+                        datasets: [{
+                            label: label,
+                            data: this.generateData(12, dataKey === 'phLevel' ? 6 : 0, dataKey === 'phLevel' ? 8 : 100),
+                            borderColor: color,
+                            backgroundColor: color + '20',
+                            tension: 0.4,
+                            fill: true,
+                            pointRadius: 0,
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            x: { display: false },
+                            y: { display: false }
+                        },
+                        elements: { point: { radius: 0 } }
+                    }
+                });
+            }
+
+            generateTimeLabels(count) {
+                const labels = [];
+                const now = new Date();
+                for (let i = count - 1; i >= 0; i--) {
+                    const time = new Date(now.getTime() - i * 60 * 60 * 1000);
+                    labels.push(time.getHours() + ':00');
+                }
+                return labels;
+            }
+
+            generateData(count, min, max) {
+                return Array.from({ length: count }, () => 
+                    Math.floor(Math.random() * (max - min + 1)) + min
+                );
+            }
+
+            updateSensorData() {
+                Object.keys(this.sensorData).forEach(sensor => {
+                    const data = this.sensorData[sensor];
+                    const variation = sensor === 'phLevel' ? 0.1 : 2;
+                    data.value += (Math.random() - 0.5) * variation;
+                    
+                    // Keep values in realistic ranges
+                    if (sensor === 'temperature') data.value = Math.max(15, Math.min(40, data.value));
+                    if (sensor === 'humidity') data.value = Math.max(30, Math.min(90, data.value));
+                    if (sensor === 'soilMoisture') data.value = Math.max(10, Math.min(80, data.value));
+                    if (sensor === 'phLevel') data.value = Math.max(5, Math.min(9, data.value));
+
+                    // Update UI
+                    this.updateSensorDisplay(sensor, data.value);
+                    
+                    // Update chart
+                    if (this.charts[sensor]) {
+                        const chart = this.charts[sensor];
+                        chart.data.datasets[0].data.shift();
+                        chart.data.datasets[0].data.push(data.value);
+                        chart.update('none');
+                    }
+                });
+            }
+
+            updateSensorDisplay(sensor, value) {
+                const element = document.getElementById(sensor.replace(/([A-Z])/g, '-$1').toLowerCase());
+                if (element) {
+                    if (sensor === 'phLevel') {
+                        element.textContent = value.toFixed(1);
+                    } else {
+                        element.innerHTML = Math.round(value) + '<span class="sensor-unit">' + 
+                            (sensor === 'temperature' ? '°C' : sensor === 'humidity' || sensor === 'soilMoisture' ? '%' : '') + 
+                            '</span>';
+                    }
                 }
 
-                if (element.id === 'successRate') {
-                    element.textContent = Math.floor(current) + '%';
-                } else {
-                    element.textContent = Math.floor(current).toLocaleString();
+                // Update status indicators
+                this.updateStatusIndicator(sensor, value);
+            }
+
+            updateStatusIndicator(sensor, value) {
+                const statusElement = document.getElementById(sensor.replace(/([A-Z])/g, '-$1').toLowerCase() + '-status');
+                if (statusElement) {
+                    const indicator = statusElement.querySelector('.status-indicator');
+                    const text = statusElement.querySelector('small');
+                    
+                    let status = 'optimal';
+                    let statusText = 'Optimal';
+                    
+                    // Determine status based on sensor type and value
+                    if (sensor === 'temperature') {
+                        if (value < 18 || value > 32) { status = 'warning'; statusText = 'Outside optimal'; }
+                        if (value < 10 || value > 45) { status = 'danger'; statusText = 'Critical'; }
+                    } else if (sensor === 'humidity') {
+                        if (value < 40 || value > 80) { status = 'warning'; statusText = 'Monitor closely'; }
+                        if (value < 20 || value > 95) { status = 'danger'; statusText = 'Critical'; }
+                    } else if (sensor === 'soilMoisture') {
+                        if (value < 30 || value > 70) { status = 'warning'; statusText = 'Irrigation needed'; }
+                        if (value < 15 || value > 85) { status = 'danger'; statusText = 'Immediate action'; }
+                    } else if (sensor === 'phLevel') {
+                        if (value < 6.0 || value > 7.5) { status = 'warning'; statusText = 'Adjustment recommended'; }
+                        if (value < 5.0 || value > 8.5) { status = 'danger'; statusText = 'Critical levels'; }
+                    }
+                    
+                    indicator.className = 'status-indicator status-' + status;
+                    text.textContent = statusText;
                 }
-            }, 16);
-        }
+            }
 
-        // Enhanced Live sensor data simulation
-        function updateSensorData() {
-            const temp = Math.floor(Math.random() * 10) + 20;
-            const humidity = Math.floor(Math.random() * 20) + 60;
-            const soil = Math.floor(Math.random() * 30) + 35;
-            const ph = (Math.random() * 2 + 6).toFixed(1);
-
-            // Update with smooth transitions
-            updateElementWithTransition('liveTemp', temp + '°C');
-            updateElementWithTransition('liveHumidity', humidity + '%');
-            updateElementWithTransition('liveSoil', soil + '%');
-            updateElementWithTransition('livePH', ph);
-
-            // Update shed data
-            updateElementWithTransition('shedATemp', (Math.floor(Math.random() * 5) + 20) + '°C');
-            updateElementWithTransition('shedAHumidity', (Math.floor(Math.random() * 20) + 50) + '%');
-            updateElementWithTransition('shedACapacity', (Math.floor(Math.random() * 30) + 70) + '%');
-
-            updateElementWithTransition('shedBTemp', (Math.floor(Math.random() * 5) + 22) + '°C');
-            updateElementWithTransition('shedBHumidity', (Math.floor(Math.random() * 20) + 60) + '%');
-            updateElementWithTransition('shedBEquipment', (Math.floor(Math.random() * 5) + 10) + ' items');
-
-            updateElementWithTransition('shedCTemp', (Math.floor(Math.random() * 5) + 27) + '°C');
-            updateElementWithTransition('shedCHumidity', (Math.floor(Math.random() * 20) + 65) + '%');
-            updateElementWithTransition('shedCAnimals', (Math.floor(Math.random() * 5) + 22) + ' heads');
-
-            updateElementWithTransition('shedDTemp', (Math.floor(Math.random() * 5) + 16) + '°C');
-            updateElementWithTransition('shedDHumidity', (Math.floor(Math.random() * 20) + 40) + '%');
-            updateElementWithTransition('shedDProduce', (Math.floor(Math.random() * 200) + 800) + ' kg');
-        }
-
-        // Smooth element update with transition
-        function updateElementWithTransition(id, value) {
-            const element = document.getElementById(id);
-            if (element) {
-                element.style.transition = 'color 0.3s ease';
-                element.style.color = '#ff6b6b';
-                element.textContent = value;
-                setTimeout(() => {
-                    element.style.color = '';
-                }, 300);
+            startDataUpdates() {
+                // Initial update
+                this.updateSensorData();
+                
+                // Update every 30 seconds
+                setInterval(() => this.updateSensorData(), 30000);
             }
         }
 
-        // Enhanced Initialize chart
-        function initSensorChart() {
-            const ctx = document.getElementById('sensorChart').getContext('2d');
-            const chart = new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: ['6h ago', '5h ago', '4h ago', '3h ago', '2h ago', '1h ago', 'Now'],
-                    datasets: [{
-                        label: 'Temperature (°C)',
-                        data: [22, 24, 23, 25, 26, 24, 23],
-                        borderColor: '#dc3545',
-                        backgroundColor: 'rgba(220, 53, 69, 0.1)',
-                        tension: 0.4,
-                        borderWidth: 3,
-                        pointRadius: 4,
-                        pointHoverRadius: 6
-                    }, {
-                        label: 'Humidity (%)',
-                        data: [65, 68, 70, 67, 64, 66, 68],
-                        borderColor: '#0d6efd',
-                        backgroundColor: 'rgba(13, 110, 253, 0.1)',
-                        tension: 0.4,
-                        borderWidth: 3,
-                        pointRadius: 4,
-                        pointHoverRadius: 6
-                    }, {
-                        label: 'Soil Moisture (%)',
-                        data: [42, 45, 43, 47, 44, 46, 45],
-                        borderColor: '#28a745',
-                        backgroundColor: 'rgba(40, 167, 69, 0.1)',
-                        tension: 0.4,
-                        borderWidth: 3,
-                        pointRadius: 4,
-                        pointHoverRadius: 6
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            position: 'top',
-                            labels: {
-                                usePointStyle: true,
-                                padding: 20
-                            }
-                        },
-                        tooltip: {
-                            mode: 'index',
-                            intersect: false,
-                            backgroundColor: 'rgba(0, 0, 0, 0.8)',
-                            titleColor: '#fff',
-                            bodyColor: '#fff',
-                            borderColor: '#ddd',
-                            borderWidth: 1
-                        }
-                    },
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            grid: {
-                                color: 'rgba(0, 0, 0, 0.05)'
-                            }
-                        },
-                        x: {
-                            grid: {
-                                color: 'rgba(0, 0, 0, 0.05)'
-                            }
-                        }
-                    },
-                    interaction: {
-                        mode: 'nearest',
-                        axis: 'x',
-                        intersect: false
-                    }
+        // Weather Widget Manager
+        class WeatherWidget {
+            constructor() {
+                this.currentWeather = {
+                    temperature: 22,
+                    condition: 'Partly Cloudy',
+                    location: 'Local Area',
+                    humidity: 65,
+                    windSpeed: 12,
+                    forecast: []
+                };
+                this.updateWeather();
+            }
+
+            updateWeather() {
+                // Simulate weather updates (in real app, this would be an API call)
+                this.currentWeather.temperature += (Math.random() - 0.5) * 2;
+                this.currentWeather.humidity += (Math.random() - 0.5) * 10;
+                
+                const conditions = ['Sunny', 'Partly Cloudy', 'Cloudy', 'Light Rain', 'Overcast'];
+                this.currentWeather.condition = conditions[Math.floor(Math.random() * conditions.length)];
+                
+                this.updateDisplay();
+            }
+
+            updateDisplay() {
+                const tempElement = document.getElementById('current-weather');
+                if (tempElement) {
+                    tempElement.textContent = Math.round(this.currentWeather.temperature) + '°C • ' + this.currentWeather.condition;
                 }
-            });
-
-            // Add real-time data updates
-            setInterval(() => {
-                // Update chart data
-                chart.data.datasets.forEach(dataset => {
-                    dataset.data.shift();
-                    const lastValue = dataset.data[dataset.data.length - 1];
-                    const newValue = lastValue + (Math.random() - 0.5) * 4;
-                    dataset.data.push(Math.max(0, newValue));
-                });
-                chart.update('none');
-            }, 5000);
-
-            return chart;
+            }
         }
 
-        // Enhanced Initialize everything when page loads
-        document.addEventListener('DOMContentLoaded', function() {
-            // Animate counters with staggered start
-            setTimeout(() => animateCounter(document.getElementById('userCount'), 1247), 200);
-            setTimeout(() => animateCounter(document.getElementById('articleCount'), 856), 400);
-            setTimeout(() => animateCounter(document.getElementById('sensorCount'), 2341), 600);
-            setTimeout(() => animateCounter(document.getElementById('successRate'), 94), 800);
-
-            // Initialize chart
-            const sensorChart = initSensorChart();
-
-            // Update sensor data every 5 seconds
-            updateSensorData();
-            setInterval(updateSensorData, 5000);
-
-            // Enhanced scroll animations
-            const observerOptions = {
-                threshold: 0.1,
-                rootMargin: '0px 0px -100px 0px'
-            };
-
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('slide-up');
-                        
-                        // Add stagger animation to child elements
-                        const children = entry.target.querySelectorAll('.feature-item, .stat-item, .badge');
-                        children.forEach((child, index) => {
-                            setTimeout(() => {
-                                child.classList.add('animate-fade-in');
-                            }, index * 100);
-                        });
-                    }
+        // Counter Animation Manager
+        class CounterAnimation {
+            constructor() {
+                this.observers = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            this.animateCounter(entry.target);
+                            this.observers.unobserve(entry.target);
+                        }
+                    });
                 });
-            }, observerOptions);
+                
+                this.initializeCounters();
+            }
 
-            // Observe elements for animation
-            document.querySelectorAll('.feature-card, .stat-card, .feature-grid, .cta-content').forEach(el => {
-                observer.observe(el);
+            initializeCounters() {
+                const counters = document.querySelectorAll('.stat-number[data-count]');
+                counters.forEach(counter => this.observers.observe(counter));
+            }
+
+            animateCounter(element) {
+                const target = parseFloat(element.dataset.count);
+                const duration = 2000;
+                const increment = target / (duration / 16);
+                let current = 0;
+
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    element.textContent = Math.floor(current).toLocaleString();
+                }, 16);
+            }
+        }
+
+        // Action Button Manager
+        class ActionButtonManager {
+            constructor() {
+                this.initializeButtons();
+            }
+
+            initializeButtons() {
+                document.querySelectorAll('.action-btn').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const action = button.dataset.action;
+                        this.handleAction(action, button);
+                    });
+                });
+            }
+
+            handleAction(action, button) {
+                // Add visual feedback
+                button.classList.add('loading');
+                
+                setTimeout(() => {
+                    button.classList.remove('loading');
+                    
+                    switch(action) {
+                        case 'weather':
+                            this.checkWeatherForecast();
+                            break;
+                        case 'irrigation':
+                            this.scheduleIrrigation();
+                            break;
+                        case 'activity':
+                            this.logFarmActivity();
+                            break;
+                        case 'reports':
+                            this.generateReports();
+                            break;
+                        case 'full-dashboard':
+                            this.redirectToDashboard();
+                            break;
+                        case 'customize':
+                            this.customizeLayout();
+                            break;
+                        default:
+                            console.log('Action: ' + action);
+                    }
+                }, 800);
+            }
+
+            checkWeatherForecast() {
+                this.showModal('Weather Forecast', `
+                    <div class="weather-forecast">
+                        <div class="forecast-item">
+                            <strong>Today:</strong> 22°C, Partly Cloudy
+                        </div>
+                        <div class="forecast-item">
+                            <strong>Tomorrow:</strong> 24°C, Sunny
+                        </div>
+                        <div class="forecast-item">
+                            <strong>Day 3:</strong> 19°C, Light Rain
+                        </div>
+                    </div>
+                `);
+            }
+
+            scheduleIrrigation() {
+                this.showModal('Schedule Irrigation', `
+                    <div class="irrigation-scheduler">
+                        <p>Select irrigation duration:</p>
+                        <select class="form-select mb-3">
+                            <option>30 minutes</option>
+                            <option>45 minutes</option>
+                            <option>1 hour</option>
+                            <option>1.5 hours</option>
+                        </select>
+                        <button class="btn-agri btn-agri-primary">Schedule</button>
+                    </div>
+                `);
+            }
+
+            logFarmActivity() {
+                this.showModal('Log Farm Activity', `
+                    <div class="activity-log">
+                        <select class="form-select mb-3">
+                            <option>Planting</option>
+                            <option>Irrigation</option>
+                            <option>Fertilizing</option>
+                            <option>Harvesting</option>
+                            <option>Pest Control</option>
+                        </select>
+                        <textarea class="form-control" rows="3" placeholder="Add notes..."></textarea>
+                    </div>
+                `);
+            }
+
+            generateReports() {
+                this.showModal('Generate Reports', `
+                    <div class="report-generator">
+                        <p>Select report type:</p>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="cropReport">
+                            <label class="form-check-label" for="cropReport">Crop Performance Report</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="financialReport">
+                            <label class="form-check-label" for="financialReport">Financial Summary</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="resourceReport">
+                            <label class="form-check-label" for="resourceReport">Resource Usage</label>
+                        </div>
+                    </div>
+                `);
+            }
+
+            redirectToDashboard() {
+                window.location.href = '/dashboard';
+            }
+
+            customizeLayout() {
+                this.showModal('Customize Dashboard', `
+                    <div class="dashboard-customizer">
+                        <p>Choose your preferred layout:</p>
+                        <div class="row g-3">
+                            <div class="col-4">
+                                <div class="layout-option border p-3 text-center">
+                                    <i class="fas fa-th-large mb-2"></i>
+                                    <div>Grid</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="layout-option border p-3 text-center">
+                                    <i class="fas fa-list mb-2"></i>
+                                    <div>List</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="layout-option border p-3 text-center">
+                                    <i class="fas fa-chart-bar mb-2"></i>
+                                    <div>Charts</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `);
+            }
+
+            showModal(title, content) {
+                const modalHtml = `
+                    <div class="modal fade" id="actionModal" tabindex="-1">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">${title}</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body">
+                                    ${content}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                // Remove existing modal
+                const existingModal = document.getElementById('actionModal');
+                if (existingModal) existingModal.remove();
+                
+                // Add new modal
+                document.body.insertAdjacentHTML('beforeend', modalHtml);
+                
+                // Show modal
+                const modal = new bootstrap.Modal(document.getElementById('actionModal'));
+                modal.show();
+            }
+        }
+
+        // Smooth scrolling and navigation enhancements
+        class NavigationEnhancer {
+            constructor() {
+                this.initializeSmoothScrolling();
+                this.initializeParallax();
+                this.initializeLazyLoading();
+            }
+
+            initializeSmoothScrolling() {
+                document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                    anchor.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        const target = document.querySelector(this.getAttribute('href'));
+                        if (target) {
+                            target.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }
+                    });
+                });
+            }
+
+            initializeParallax() {
+                const parallaxElements = document.querySelectorAll('.hero-parallax-bg, .hero-cta-bg');
+                if (parallaxElements.length > 0) {
+                    window.addEventListener('scroll', () => {
+                        const scrolled = window.pageYOffset;
+                        parallaxElements.forEach(element => {
+                            const rate = scrolled * -0.5;
+                            element.style.transform = 'translateY(' + rate + 'px)';
+                        });
+                    });
+                }
+            }
+
+            initializeLazyLoading() {
+                // Lazy load images and charts
+                const lazyElements = document.querySelectorAll('[data-lazy]');
+                const imageObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const element = entry.target;
+                            element.src = element.dataset.lazy;
+                            element.removeAttribute('data-lazy');
+                            imageObserver.unobserve(element);
+                        }
+                    });
+                });
+
+                lazyElements.forEach(element => imageObserver.observe(element));
+            }
+        }
+
+        // Initialize all managers when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize core managers
+            const farmDataManager = new FarmDataManager();
+            const weatherWidget = new WeatherWidget();
+            const counterAnimation = new CounterAnimation();
+            const actionButtonManager = new ActionButtonManager();
+            const navigationEnhancer = new NavigationEnhancer();
+
+            // Add loading states to buttons
+            document.querySelectorAll('.btn-agri').forEach(button => {
+                button.addEventListener('click', function() {
+                    this.classList.add('btn-clicked');
+                    setTimeout(() => this.classList.remove('btn-clicked'), 300);
+                });
             });
 
-            // Add parallax effect to hero background
-            window.addEventListener('scroll', () => {
-                const scrolled = window.pageYOffset;
-                const parallax = document.querySelector('.hero-background');
-                if (parallax) {
-                    const speed = scrolled * 0.5;
-                    parallax.style.transform = `translateY(${speed}px)`;
+            // Initialize tooltips
+            const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+
+            // Add keyboard navigation support
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Tab') {
+                    document.body.classList.add('keyboard-navigation');
                 }
             });
 
-            // Add interactive hover effects
-            document.querySelectorAll('.interactive-glow').forEach(element => {
-                element.addEventListener('mouseenter', function() {
-                    this.style.transform = 'translateY(-4px) scale(1.05)';
-                });
-                
-                element.addEventListener('mouseleave', function() {
-                    this.style.transform = 'translateY(0) scale(1)';
-                });
+            document.addEventListener('mousedown', function() {
+                document.body.classList.remove('keyboard-navigation');
             });
 
-            // Initialize floating animations
-            document.querySelectorAll('.floating-element, .floating-stars').forEach(element => {
-                element.style.animationDelay = Math.random() * 3 + 's';
+            console.log('🌱 AgriGenius Enhanced Homepage Initialized Successfully!');
+        });
+
+        // Error handling for chart initialization
+        window.addEventListener('error', function(e) {
+            console.error('Initialization error:', e.error);
+        });
+    </script>
+    
+    <!-- ==========================================
+         ADVANCED PERFORMANCE OPTIMIZATION SCRIPTS
+         ========================================== -->
+    
+    <!-- Performance Optimizer with CDN Integration -->
+    <script src="/static/js/resource-bundler.js" defer></script>
+    <script src="/static/js/performance-optimizer.js" defer></script>
+    <script src="/static/js/service-worker.js" defer></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+        // Service Worker Registration with Performance Monitoring
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', async () => {
+                try {
+                    const registration = await navigator.serviceWorker.register('/static/js/service-worker.js', {
+                        scope: '/'
+                    });
+                    
+                    console.log('✅ Service Worker registered successfully');
+                    
+                    // Performance monitoring
+                    registration.addEventListener('updatefound', () => {
+                        console.log('🔄 Service Worker update found');
+                    });
+                    
+                } catch (error) {
+                    console.error('❌ Service Worker registration failed:', error);
+                }
             });
+        }
+        
+        // Initialize Performance Optimizer
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.PerformanceOptimizer) {
+                const optimizer = new window.PerformanceOptimizer({
+                    enableLazyLoading: true,
+                    enableCaching: true,
+                    enableCDN: true,
+                    enableMinification: true,
+                    enableAnalytics: true,
+                    ruralMode: false,
+                    threshold: 'fast',
+                    priority: 'high'
+                });
+                
+                console.log('⚡ Performance Optimizer initialized');
+            }
+        });
+        
+        // Resource Bundler Integration
+        if (window.ResourceBundler) {
+            const bundler = new window.ResourceBundler({
+                pageContext: 'homepage',
+                enablePageAware: true,
+                enableDynamicBundling: true,
+                enableCompression: true,
+                enablePriorityLoading: true,
+                cacheStrategy: 'cache-first',
+                maxBundleSize: 500,
+                enableResourceHints: true
+            });
+            
+            console.log('📦 Resource Bundler initialized for homepage');
+        }
+        
+        // Performance Analytics
+        window.addEventListener('load', () => {
+            // Monitor Custom Performance Metrics
+            const perfData = performance.getEntriesByType('navigation')[0];
+            if (perfData) {
+                console.log('📊 Page Load Performance:', {
+                    'DNS Lookup': perfData.domainLookupEnd - perfData.domainLookupStart,
+                    'TCP Connection': perfData.connectEnd - perfData.connectStart,
+                    'Server Response': perfData.responseEnd - perfData.requestStart,
+                    'DOM Processing': perfData.domContentLoadedEventEnd - perfData.domContentLoadedEventStart,
+                    'Page Load': perfData.loadEventEnd - perfData.loadEventStart
+                });
+            }
         });
     </script>
 </body>

@@ -1,9 +1,13 @@
+<!-- Skip Links for Accessibility -->
+<a href="#mainContent" class="skip-link">Skip to main content</a>
+<a href="#mainNavigation" class="skip-link">Skip to navigation</a>
+
 <nav class="navbar navbar-expand-lg glass-effect-rainbow bg-gradient-forest" id="mainNavbar">
   <div class="container">
     <a class="navbar-brand interactive-glow" href="/" id="navbarBrand">
       <div class="brand-logo">
-        <i class="fas fa-leaf brand-icon"></i>
-        <span class="brand-name">AgriGenius</span>
+        <i class="fas fa-leaf brand-icon" aria-hidden="true"></i>
+        <span class="brand-name" aria-label="AgriGenius Home">AgriGenius</span>
       </div>
     </a>
 
@@ -53,6 +57,16 @@
             <i class="fas fa-leaf animate-pulse-glow"></i> More
           </a>
           <ul class="dropdown-menu dropdown-menu-end glass-effect-rainbow" aria-labelledby="navbarDropdown">
+            <li><h6 class="dropdown-header text-success fw-bold">
+              <i class="fas fa-brain me-2 animate-pulse-glow"></i>Smart Agriculture
+            </h6></li>
+            <li><a class="dropdown-item interactive-glow" href="/smart-agriculture">
+              <i class="fas fa-dashboard animate-emerald"></i> Smart Dashboard
+            </a></li>
+            <li><a class="dropdown-item interactive-glow" href="/smart-agriculture-maps">
+              <i class="fas fa-map-marked-alt animate-green"></i> Farm Mapping
+            </a></li>
+            <li><hr class="dropdown-divider"></li>
             <li><a class="dropdown-item interactive-glow" href="/community"><i class="fas fa-users animate-blue"></i> Community</a></li>
             <li><a class="dropdown-item interactive-glow" href="/tutorials"><i class="fas fa-graduation-cap animate-green"></i> Tutorials</a></li>
             <li><a class="dropdown-item interactive-glow" href="/resources"><i class="fas fa-folder-open animate-yellow"></i> Resources</a></li>
@@ -196,9 +210,89 @@
         <!-- Enhanced Theme toggle with system preference detection -->
         <li class="nav-item me-2">
           <button class="btn theme-toggle interactive-glow animate-tilt" id="themeToggle" type="button" title="Toggle theme">
-            <i class="fas fa-moon theme-icon animate-pulse-glow" id="themeIcon"></i>
+            <i class="fas fa-moon theme-icon animate-pulse-glow" id="themeIcon" aria-hidden="true"></i>
             <span class="theme-text ms-1 d-none d-sm-inline" id="themeText">Dark</span>
           </button>
+        </li>
+
+        <!-- Accessibility Controls -->
+        <li class="nav-item dropdown me-2">
+          <a class="nav-link dropdown-toggle interactive-glow" href="#" id="accessibilityDropdown" role="button"
+             data-bs-toggle="dropdown" aria-expanded="false" aria-label="Accessibility options">
+            <i class="fas fa-universal-access animate-pulse-glow" aria-hidden="true"></i>
+            <span class="d-none d-sm-inline">Accessibility</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end glass-effect-rainbow" aria-labelledby="accessibilityDropdown">
+            <li><h6 class="dropdown-header text-primary fw-bold">
+              <i class="fas fa-universal-access me-2 animate-pulse-glow"></i>Accessibility Controls
+            </h6></li>
+            
+            <!-- Text Size Controls -->
+            <li>
+              <div class="dropdown-item">
+                <div class="accessibility-text-size">
+                  <label for="textSizeSelect" class="form-label mb-2">
+                    <i class="fas fa-text-height me-2"></i>Text Size
+                  </label>
+                  <select class="form-select form-select-sm" id="textSizeSelect" onchange="updateAccessibilitySetting('text_scale', this.value)">
+                    <option value="0.8">Small</option>
+                    <option value="1.0" selected>Medium</option>
+                    <option value="1.2">Large</option>
+                    <option value="1.5">Extra Large</option>
+                    <option value="2.0">Maximum</option>
+                  </select>
+                </div>
+              </div>
+            </li>
+            
+            <!-- High Contrast Mode -->
+            <li>
+              <div class="dropdown-item">
+                <button type="button" class="btn btn-sm btn-outline-primary w-100" onclick="toggleHighContrast()" aria-pressed="false">
+                  <i class="fas fa-eye me-2"></i>High Contrast Mode
+                </button>
+              </div>
+            </li>
+            
+            <!-- Reduce Motion -->
+            <li>
+              <div class="dropdown-item">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="reduceMotion" onchange="updateAccessibilitySetting('reduce_motion', this.checked)">
+                  <label class="form-check-label" for="reduceMotion">
+                    <i class="fas fa-magic me-2"></i>Reduce Motion
+                  </label>
+                </div>
+              </div>
+            </li>
+            
+            <!-- Enhanced Focus -->
+            <li>
+              <div class="dropdown-item">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="enhancedFocus" checked onchange="updateAccessibilitySetting('focus_indicators', this.checked)">
+                  <label class="form-check-label" for="enhancedFocus">
+                    <i class="fas fa-crosshairs me-2"></i>Enhanced Focus Indicators
+                  </label>
+                </div>
+              </div>
+            </li>
+            
+            <li><hr class="dropdown-divider"></li>
+            
+            <!-- Language Selector -->
+            <li>
+              <div class="dropdown-item">
+                <label for="languageSelect" class="form-label mb-2">
+                  <i class="fas fa-globe me-2"></i>Language
+                </label>
+                <select class="form-select form-select-sm" id="languageSelect" onchange="changeLanguage(this.value)">
+                  <option value="en" selected>English</option>
+                  <option value="bn">বাংলা (Bangla)</option>
+                </select>
+              </div>
+            </li>
+          </ul>
         </li>
 
         {% if current_user.is_authenticated %}
@@ -294,6 +388,123 @@
 
 <script>
 
+// Accessibility Functions
+function loadAccessibilitySettings() {
+  const settings = JSON.parse(localStorage.getItem('accessibilitySettings') || '{}');
+  
+  // Apply text scale
+  if (settings.text_scale) {
+    applyTextScale(settings.text_scale);
+    const textSizeSelect = document.getElementById('textSizeSelect');
+    if (textSizeSelect) {
+      textSizeSelect.value = settings.text_scale;
+    }
+  }
+  
+  // Apply high contrast
+  if (settings.high_contrast_mode === 'high_contrast') {
+    applyHighContrast();
+  }
+  
+  // Apply reduced motion
+  if (settings.reduce_motion !== undefined) {
+    applyReducedMotion(settings.reduce_motion);
+    const reduceMotion = document.getElementById('reduceMotion');
+    if (reduceMotion) {
+      reduceMotion.checked = settings.reduce_motion;
+    }
+  }
+  
+  // Apply focus indicators
+  if (settings.focus_indicators !== undefined) {
+    applyFocusIndicators(settings.focus_indicators);
+    const enhancedFocus = document.getElementById('enhancedFocus');
+    if (enhancedFocus) {
+      enhancedFocus.checked = settings.focus_indicators;
+    }
+  }
+  
+  // Apply language
+  if (settings.language) {
+    const languageSelect = document.getElementById('languageSelect');
+    if (languageSelect) {
+      languageSelect.value = settings.language;
+    }
+  }
+}
+
+function updateAccessibilitySetting(setting, value) {
+  const settings = JSON.parse(localStorage.getItem('accessibilitySettings') || '{}');
+  settings[setting] = value;
+  localStorage.setItem('accessibilitySettings', JSON.stringify(settings));
+  
+  // Apply the setting immediately
+  switch(setting) {
+    case 'text_scale':
+      applyTextScale(value);
+      break;
+    case 'reduce_motion':
+      applyReducedMotion(value);
+      break;
+    case 'focus_indicators':
+      applyFocusIndicators(value);
+      break;
+  }
+  
+  // If it's a language change, reload page
+  if (setting === 'language') {
+    fetch('/localization/set', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ language: value })
+    }).then(() => location.reload());
+  }
+}
+
+function applyTextScale(scale) {
+  document.documentElement.style.setProperty('--text-scale', scale);
+  document.body.classList.add('accessibility-scaled');
+}
+
+function applyHighContrast() {
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = '/static/css/accessibility/high-contrast.css';
+  link.id = 'high-contrast-css';
+  document.head.appendChild(link);
+}
+
+function toggleHighContrast() {
+  const existingLink = document.getElementById('high-contrast-css');
+  if (existingLink) {
+    existingLink.remove();
+    updateAccessibilitySetting('high_contrast_mode', 'default');
+  } else {
+    applyHighContrast();
+    updateAccessibilitySetting('high_contrast_mode', 'high_contrast');
+  }
+}
+
+function applyReducedMotion(enabled) {
+  if (enabled) {
+    document.body.classList.add('reduce-motion');
+  } else {
+    document.body.classList.remove('reduce-motion');
+  }
+}
+
+function applyFocusIndicators(enabled) {
+  if (enabled) {
+    document.body.classList.add('enhanced-focus');
+  } else {
+    document.body.classList.remove('enhanced-focus');
+  }
+}
+
+function changeLanguage(language) {
+  updateAccessibilitySetting('language', language);
+}
+
 // Notification functions
 function markAsRead(element) {
   element.classList.remove('unread');
@@ -373,6 +584,9 @@ function snoozeNotification(element) {
 }
 
 document.addEventListener('DOMContentLoaded', function() {
+  // Load and apply accessibility settings
+  loadAccessibilitySettings();
+  
   // Enhanced Theme toggle functionality with system preference detection
   const themeToggle = document.getElementById('themeToggle');
   const themeIcon = document.getElementById('themeIcon');
@@ -501,15 +715,23 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Add CSS for simplified navbar components
 const navbarStyles = `
-  /* Simplified Brand Logo */
+  /* Enhanced Brand Logo with Proper Spacing */
+  .navbar-brand {
+    flex-shrink: 0;
+    margin-right: 2rem;
+    min-width: 160px;
+    z-index: 1030;
+  }
+
   .brand-logo {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.75rem;
     font-weight: 700;
     font-size: 1.5rem;
-    color: var(--primary-green);
+    color: var(--agri-primary, #2d6a4f);
     transition: all 0.3s ease;
+    white-space: nowrap;
   }
 
   .brand-logo:hover {
@@ -518,17 +740,28 @@ const navbarStyles = `
 
   .brand-icon {
     font-size: 1.8rem;
-    color: var(--primary-green);
+    color: var(--agri-primary, #2d6a4f);
     transition: all 0.3s ease;
   }
 
   .brand-name {
-    color: var(--text-primary);
+    color: var(--text-primary, #1a1a1a);
     letter-spacing: 0.5px;
   }
 
   .navbar-brand:hover .brand-icon {
     transform: rotate(15deg);
+  }
+
+  /* Ensure navbar collapse doesn't overlap brand */
+  .navbar-collapse {
+    flex-grow: 0;
+    margin-left: auto;
+  }
+
+  .navbar-nav {
+    flex-direction: row;
+    align-items: center;
   }
 
   /* Notification Dropdown */

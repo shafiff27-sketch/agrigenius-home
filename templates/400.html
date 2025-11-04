@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bad Request - AgriGenius</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/agricultural-theme.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/accessibility/base.css') }}" rel="stylesheet">
+    <style>
+        .bad-request-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(220, 38, 38, 0.1) 100%);
+        }
+        .bad-request-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            max-width: 600px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            animation: slideInUp 0.6s ease-out;
+        }
+        .bad-request-icon {
+            font-size: 4rem;
+            color: #ef4444;
+            margin-bottom: 1rem;
+            animation: shake 0.5s ease-in-out;
+        }
+        .bad-request-title {
+            color: #1e293b;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .error-details {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 2rem 0;
+            color: #7f1d1d;
+            text-align: left;
+        }
+        .suggestions-box {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            text-align: left;
+        }
+        .btn-fix {
+            background: linear-gradient(135deg, #10b981, #059669);
+            border: none;
+            border-radius: 50px;
+            padding: 12px 30px;
+            color: white;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+            margin: 0.5rem;
+        }
+        .btn-fix:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+            color: white;
+        }
+        .btn-secondary-fix {
+            background: rgba(100, 116, 139, 0.1);
+            color: #64748b;
+            border: 2px solid rgba(100, 116, 139, 0.3);
+        }
+        .btn-secondary-fix:hover {
+            background: rgba(100, 116, 139, 0.2);
+            color: #475569;
+        }
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        @media (max-width: 768px) {
+            .bad-request-card {
+                padding: 2rem 1.5rem;
+                margin: 1rem;
+            }
+            .bad-request-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip Links -->
+    <a href="#mainContent" class="skip-link">Skip to main content</a>
+    
+    <div class="bad-request-container">
+        <div class="bad-request-card" id="mainContent">
+            <div class="bad-request-icon" aria-hidden="true">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h1 class="bad-request-title">Bad Request</h1>
+            
+            <p class="text-muted mb-4">
+                The request could not be understood or was missing required parameters. 
+                This might be due to invalid data, missing information, or incorrect formatting.
+            </p>
+            
+            <div class="error-details">
+                <h5><i class="fas fa-bug me-2"></i>Common Causes:</h5>
+                <ul class="list-unstyled mb-0">
+                    <li><i class="fas fa-times text-danger me-2"></i>Missing required form fields</li>
+                    <li><i class="fas fa-times text-danger me-2"></i>Invalid email or phone number format</li>
+                    <li><i class="fas fa-times text-danger me-2"></i>Invalid date or time values</li>
+                    <li><i class="fas fa-times text-danger me-2"></i>File upload too large or wrong format</li>
+                    <li><i class="fas fa-times text-danger me-2"></i>Corrupted browser cache or cookies</li>
+                </ul>
+            </div>
+            
+            <div class="suggestions-box">
+                <h5><i class="fas fa-lightbulb me-2"></i>Try These Solutions:</h5>
+                <ul class="list-unstyled mb-0">
+                    <li><i class="fas fa-check text-success me-2"></i>Check that all required fields are filled</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Verify email addresses are correctly formatted</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Clear your browser cache and cookies</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Try refreshing the page</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Use a different web browser</li>
+                </ul>
+            </div>
+            
+            <div class="mt-4">
+                <a href="{{ url_for('home') }}" class="btn btn-fix">
+                    <i class="fas fa-home me-2"></i>Go to Homepage
+                </a>
+                <button onclick="window.history.back()" class="btn btn-fix btn-secondary-fix">
+                    <i class="fas fa-arrow-left me-2"></i>Go Back
+                </button>
+                <a href="{{ url_for('contact') }}" class="btn btn-fix btn-secondary-fix">
+                    <i class="fas fa-envelope me-2"></i>Contact Support
+                </a>
+            </div>
+            
+            <div class="mt-4 pt-4" style="border-top: 1px solid rgba(100, 116, 139, 0.2);">
+                <p class="text-muted small">
+                    <i class="fas fa-info-circle me-1"></i>
+                    Error ID: {{ request.path | truncate(20, True, '') }}-{{ moment().format('HHmmss') }}
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Font Awesome -->
+    <script src="https://kit.fontawesome.com/64d58efce2.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Auto-suggest based on URL pattern
+        function suggestFix() {
+            const urlPath = window.location.pathname;
+            const suggestions = {
+                '/login': 'Please check your username and password',
+                '/signup': 'Please fill all required fields correctly',
+                '/contact': 'Please provide a valid email and message',
+                '/marketplace': 'Try adjusting your search filters',
+                '/profile': 'Check that all profile fields are valid'
+            };
+            
+            for (const [path, suggestion] of Object.entries(suggestions)) {
+                if (urlPath.includes(path)) {
+                    const infoBox = document.createElement('div');
+                    infoBox.className = 'alert alert-info mt-3';
+                    infoBox.innerHTML = `<i class="fas fa-info-circle me-2"></i>${suggestion}`;
+                    document.querySelector('.bad-request-card').appendChild(infoBox);
+                    break;
+                }
+            }
+        }
+        
+        // Auto-refresh suggestion
+        setTimeout(function() {
+            const refreshNotice = document.createElement('div');
+            refreshNotice.className = 'alert alert-warning mt-3';
+            refreshNotice.innerHTML = '<i class="fas fa-redo me-2"></i>If the problem persists, try refreshing the page.';
+            document.querySelector('.bad-request-card').appendChild(refreshNotice);
+        }, 15000);
+        
+        // Form validation helper
+        function validateForm(formElement) {
+            const inputs = formElement.querySelectorAll('input[required], textarea[required], select[required]');
+            let isValid = true;
+            
+            inputs.forEach(input => {
+                if (!input.value.trim()) {
+                    input.classList.add('is-invalid');
+                    isValid = false;
+                } else {
+                    input.classList.remove('is-invalid');
+                }
+            });
+            
+            return isValid;
+        }
+        
+        // Keyboard accessibility
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                window.history.back();
+            }
+            if (e.key === 'F5' || (e.ctrlKey && e.key === 'r')) {
+                e.preventDefault();
+                window.location.reload();
+            }
+        });
+        
+        // Initialize suggestions
+        suggestFix();
+    </script>
+</body>
+</html>
