@@ -3,276 +3,299 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AgriGenius - AI Assistant</title>
+    <title>AgriGenius AI - Chat</title>
     <meta name="description" content="Get instant agricultural advice from our AI-powered assistant">
 
     <!-- External Stylesheets -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
-    <!-- Main AgriGenius Styles -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-
-    <!-- Chat-specific CSS -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/chat.prod.css') }}?v=1.0.2">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/gemini-chatbot-logo.svg') }}">
 
-    <!-- Preconnect for CDNs to speed up asset loading -->
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-
-    <!-- Additional CSS for enhanced chat styling -->
+    <!-- ChatGPT-style CSS -->
     <style>
-        /* Modern Chat Interface Styling */
+        /* ChatGPT-Style Interface */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f7f7f8;
+            --bg-sidebar: #202123;
+            --text-primary: #353740;
+            --text-secondary: #6e6e80;
+            --border-color: #e5e5e5;
+            --user-msg-bg: #2e7d32;
+            --ai-msg-bg: #f7f7f8;
+            --input-bg: #ffffff;
+            --input-border: #d1d5db;
+            --hover-bg: #f3f4f6;
+        }
+
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            min-height: 100vh;
-            padding-top: 70px; /* Space for fixed navbar */
-        }
-
-        /* Dark Theme */
-        body[data-theme="dark"] {
-            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
-        }
-
-        body[data-theme="dark"] .chat-sidebar,
-        body[data-theme="dark"] .chat-container {
-            background-color: #1a1a1a;
-            border-color: #303030 !important;
-            color: #e6e6e6;
-        }
-
-        body[data-theme="dark"] .form-control {
-            background-color: #252525;
-            color: #e6e6e6;
-            border-color: #404040;
-        }
-
-        body[data-theme="dark"] .message.assistant .text-bubble {
-            background-color: #252525;
-            color: #e6e6e6;
-        }
-
-        body[data-theme="dark"] .ai-mode-card {
-            background: linear-gradient(135deg, #252525 0%, #1a1a1a 100%);
-            border-color: #404040;
-        }
-
-        /* Main Container */
-        main.container-fluid {
-            height: calc(100vh - 70px);
-            padding: 1.5rem;
-            max-width: 1600px;
-            margin: 0 auto;
-        }
-
-        /* Sidebar Styling */
-        .chat-sidebar {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-radius: 1rem;
-            border: 1px solid rgba(46, 125, 50, 0.1);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
-            padding: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-        }
-
-        .ai-modes-section {
-            margin-bottom: 1.5rem;
-        }
-
-        .ai-modes-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 1rem;
-        }
-
-        .ai-modes-title {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--primary-green);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .ai-mode-card {
-            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
-            border: 2px solid transparent;
-            border-radius: 0.75rem;
-            padding: 1rem;
-            margin-bottom: 0.75rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .ai-mode-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.15);
-            border-color: var(--primary-green);
-        }
-
-        .ai-mode-card.active {
-            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
-            color: white;
-            border-color: var(--primary-green);
-        }
-
-        /* Chat Container */
-        .chat-container {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-radius: 1rem;
-            border: 1px solid rgba(46, 125, 50, 0.1);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
-            display: flex;
-            flex-direction: column;
-            height: 100%;
+            background: var(--bg-primary);
+            color: var(--text-primary);
             overflow: hidden;
         }
 
-        /* Chat Header */
-        #chat-header {
-            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+        /* Hide default navbar for ChatGPT-style */
+        .navbar {
+            display: none !important;
+        }
+
+        /* Main Layout */
+        .chat-layout {
+            display: flex;
+            height: 100vh;
+            width: 100%;
+        }
+
+        /* Sidebar */
+        .chat-sidebar {
+            width: 260px;
+            background: var(--bg-sidebar);
             color: white;
-            padding: 1.25rem 1.5rem;
-            border-radius: 1rem 1rem 0 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-        }
-
-        #chat-title {
-            font-size: 1.25rem;
-            font-weight: 600;
-            margin: 0;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        /* Chat Window */
-        #chat-window {
-            flex: 1;
-            overflow-y: auto;
-            padding: 2rem;
-            background: linear-gradient(to bottom, #fafafa 0%, #ffffff 100%);
             display: flex;
             flex-direction: column;
-            gap: 1.5rem;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease;
         }
 
-        body[data-theme="dark"] #chat-window {
-            background: linear-gradient(to bottom, #1a1a1a 0%, #0f0f0f 100%);
+        .sidebar-header {
+            padding: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        /* Chat Messages */
-        .message {
+        .new-chat-btn {
+            width: 100%;
+            padding: 12px 16px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
             display: flex;
-            align-items: flex-start;
-            gap: 0.75rem;
-            max-width: 85%;
-            animation: slideIn 0.3s ease;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s;
         }
 
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .new-chat-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
         }
 
-        .message.user {
-            align-self: flex-end;
-            flex-direction: row-reverse;
+        .conversations-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px;
         }
 
-        .message .avatar {
-            width: 42px;
-            height: 42px;
+        .conversation-item {
+            padding: 12px;
+            margin-bottom: 4px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .conversation-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .conversation-item.active {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+        }
+
+        .sidebar-footer {
+            padding: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .user-info:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
             border-radius: 50%;
+            background: linear-gradient(135deg, #2e7d32, #43a047);
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 600;
-            font-size: 1.1rem;
-            flex-shrink: 0;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            font-size: 14px;
         }
 
-        .message.user .avatar {
-            background: linear-gradient(135deg, #2e7d32 0%, #43a047 100%);
-            color: white;
+        /* Main Chat Area */
+        .chat-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-primary);
         }
 
-        .message.assistant .avatar {
-            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
-            color: white;
+        /* Chat Header */
+        .chat-header {
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-primary);
         }
 
-        .message .text-bubble {
-            padding: 1rem 1.25rem;
-            border-radius: 1.25rem;
-            line-height: 1.6;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-            position: relative;
-        }
-
-        .message.user .text-bubble {
-            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
-            color: white;
-            border-bottom-right-radius: 0.25rem;
-        }
-
-        .message.assistant .text-bubble {
-            background: white;
+        .chat-header h1 {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0;
             color: var(--text-primary);
-            border: 1px solid rgba(0, 0, 0, 0.08);
-            border-bottom-left-radius: 0.25rem;
         }
 
-        body[data-theme="dark"] .message.assistant .text-bubble {
-            background: #252525;
-            color: #e6e6e6;
-            border-color: #404040;
+        .header-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .header-btn {
+            padding: 8px 12px;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text-primary);
+        }
+
+        .header-btn:hover {
+            background: var(--hover-bg);
+        }
+
+        /* Chat Messages Container */
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 0;
+        }
+
+        .message-wrapper {
+            padding: 24px;
+            display: flex;
+            gap: 16px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .message-wrapper.user {
+            background: var(--bg-primary);
+        }
+
+        .message-wrapper.assistant {
+            background: var(--bg-secondary);
+        }
+
+        .message-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 4px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .message-avatar.user {
+            background: linear-gradient(135deg, #2e7d32, #43a047);
+            color: white;
+        }
+
+        .message-avatar.assistant {
+            background: linear-gradient(135deg, #10a37f, #1a7f64);
+            color: white;
+        }
+
+        .message-content {
+            flex: 1;
+            font-size: 16px;
+            line-height: 1.75;
+            color: var(--text-primary);
+        }
+
+        .message-content p {
+            margin: 0 0 12px 0;
+        }
+
+        .message-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .message-content ul, .message-content ol {
+            margin: 12px 0;
+            padding-left: 24px;
+        }
+
+        .message-content li {
+            margin: 6px 0;
+        }
+
+        .message-content code {
+            background: rgba(0, 0, 0, 0.05);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
         }
 
         /* Typing Indicator */
         .typing-indicator {
             display: flex;
-            gap: 0.4rem;
-            padding: 1rem;
+            gap: 6px;
+            padding: 4px 0;
         }
 
-        .typing-indicator span {
+        .typing-dot {
             width: 8px;
             height: 8px;
             border-radius: 50%;
-            background: var(--primary-green);
+            background: #9ca3af;
             animation: typing 1.4s infinite;
         }
 
-        .typing-indicator span:nth-child(2) {
+        .typing-dot:nth-child(2) {
             animation-delay: 0.2s;
         }
 
-        .typing-indicator span:nth-child(3) {
+        .typing-dot:nth-child(3) {
             animation-delay: 0.4s;
         }
 
@@ -282,308 +305,351 @@
                 opacity: 0.7;
             }
             30% {
-                transform: translateY(-10px);
+                transform: translateY(-8px);
                 opacity: 1;
             }
         }
 
-        /* Suggestions Bar */
-        #suggestions-bar {
-            display: flex;
-            gap: 0.75rem;
-            overflow-x: auto;
-            padding: 1rem 1.5rem;
-            background: rgba(248, 249, 250, 0.5);
-            scrollbar-width: thin;
-        }
-
-        #suggestions-bar::-webkit-scrollbar {
-            height: 6px;
-        }
-
-        #suggestions-bar::-webkit-scrollbar-thumb {
-            background: var(--primary-green);
-            border-radius: 3px;
-        }
-
-        .suggestion-card {
-            flex: 0 0 auto;
-            padding: 0.75rem 1.25rem;
-            background: white;
-            border: 2px solid var(--primary-green);
-            border-radius: 2rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: var(--primary-green);
-            white-space: nowrap;
-        }
-
-        .suggestion-card:hover {
-            background: var(--primary-green);
-            color: white;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
-        }
-
         /* Input Area */
-        .chat-input-area {
-            padding: 1.5rem;
-            background: white;
-            border-top: 1px solid rgba(0, 0, 0, 0.08);
+        .chat-input-container {
+            padding: 24px;
+            background: var(--bg-primary);
+            border-top: 1px solid var(--border-color);
         }
 
-        body[data-theme="dark"] .chat-input-area {
-            background: #1a1a1a;
-            border-top-color: #303030;
+        .input-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
         }
 
-        #chat-form {
+        .chat-input-form {
             display: flex;
             align-items: flex-end;
-            gap: 0.75rem;
+            gap: 12px;
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            border-radius: 12px;
+            padding: 12px 16px;
+            transition: all 0.2s;
+        }
+
+        .chat-input-form:focus-within {
+            border-color: #2e7d32;
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
         }
 
         .chat-input {
             flex: 1;
-            resize: none;
-            border: 2px solid rgba(46, 125, 50, 0.2);
-            border-radius: 1.5rem;
-            padding: 1rem 1.25rem;
-            font-size: 1rem;
-            line-height: 1.5;
-            transition: all 0.3s ease;
-            max-height: 150px;
-        }
-
-        .chat-input:focus {
-            outline: none;
-            border-color: var(--primary-green);
-            box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.1);
-        }
-
-        #upload-btn {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            border: 2px solid var(--primary-green);
-            background: white;
-            color: var(--primary-green);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
-            flex-shrink: 0;
-        }
-
-        #upload-btn:hover {
-            background: var(--primary-green);
-            color: white;
-            transform: scale(1.05);
-        }
-
-        #send-btn {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
-            color: white;
             border: none;
+            outline: none;
+            resize: none;
+            font-size: 16px;
+            line-height: 1.5;
+            font-family: inherit;
+            background: transparent;
+            max-height: 200px;
+            min-height: 24px;
+        }
+
+        .input-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .input-btn {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: transparent;
+            border-radius: 6px;
+            cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.3s ease;
-            flex-shrink: 0;
-            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
+            color: var(--text-secondary);
+            transition: all 0.2s;
         }
 
-        #send-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 6px 16px rgba(46, 125, 50, 0.4);
+        .input-btn:hover {
+            background: var(--hover-bg);
+            color: var(--text-primary);
         }
 
-        #send-btn:active {
-            transform: scale(0.95);
-        }
-
-        /* Conversation List */
-        #conversation-list .list-group-item {
-            cursor: pointer;
-            border-radius: 0.75rem;
-            margin-bottom: 0.5rem;
-            border: 1px solid transparent;
-            transition: all 0.3s ease;
-        }
-
-        #conversation-list .list-group-item:hover {
-            background-color: rgba(46, 125, 50, 0.1);
-            border-color: var(--primary-green);
-        }
-
-        #conversation-list .list-group-item.active {
-            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+        .send-btn {
+            background: #2e7d32;
             color: white;
-            border-color: var(--primary-green);
         }
 
-        /* Responsive Design */
-        @media (max-width: 991.98px) {
-            body {
-                padding-top: 60px;
+        .send-btn:hover {
+            background: #1b5e20;
+        }
+
+        .send-btn:disabled {
+            background: #e5e5e5;
+            color: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        /* Welcome Screen */
+        .welcome-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 48px 24px;
+            text-align: center;
+        }
+
+        .welcome-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #2e7d32, #43a047);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .welcome-icon i {
+            font-size: 32px;
+            color: white;
+        }
+
+        .welcome-title {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .welcome-subtitle {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        .suggestion-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .suggestion-card {
+            padding: 16px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+        }
+
+        .suggestion-card:hover {
+            background: var(--hover-bg);
+            border-color: #2e7d32;
+        }
+
+        .suggestion-card-title {
+            font-weight: 500;
+            margin-bottom: 4px;
+            color: var(--text-primary);
+        }
+
+        .suggestion-card-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* Scrollbar */
+        .chat-messages::-webkit-scrollbar,
+        .conversations-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track,
+        .conversations-list::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb,
+        .conversations-list::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 3px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb:hover,
+        .conversations-list::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .chat-sidebar {
+                position: fixed;
+                left: 0;
+                top: 0;
+                height: 100vh;
+                z-index: 1000;
+                transform: translateX(-100%);
             }
 
-            main.container-fluid {
-                padding: 0.75rem;
-                height: calc(100vh - 60px);
+            .chat-sidebar.open {
+                transform: translateX(0);
             }
 
-            .message {
-                max-width: 90%;
+            .mobile-menu-btn {
+                display: block;
             }
 
-            #chat-window {
-                padding: 1rem;
+            .message-wrapper {
+                padding: 16px;
+            }
+
+            .suggestion-cards {
+                grid-template-columns: 1fr;
             }
         }
 
-        /* Scrollbar Styling */
-        #chat-window::-webkit-scrollbar {
-            width: 8px;
+        .mobile-menu-btn {
+            display: none;
+            padding: 8px 12px;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
         }
 
-        #chat-window::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.05);
-            border-radius: 4px;
+        /* Sidebar Toggle */
+        .sidebar-toggle {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 6px;
+            transition: all 0.2s;
         }
 
-        #chat-window::-webkit-scrollbar-thumb {
-            background: var(--primary-green);
-            border-radius: 4px;
+        .sidebar-toggle:hover {
+            background: var(--hover-bg);
         }
-
-        #chat-window::-webkit-scrollbar-thumb:hover {
-            background: var(--secondary-green);
-        }
+    </style>
     </style>
 </head>
 <body>
-    <!-- Main Application Header -->
-    {% include 'navbar.html' %}
+    <!-- ChatGPT-Style Layout -->
+    <div class="chat-layout">
+        <!-- Sidebar -->
+        <aside class="chat-sidebar" id="chatSidebar">
+            <!-- Sidebar Header -->
+            <div class="sidebar-header">
+                <button class="new-chat-btn" onclick="startNewChat()">
+                    <i class="fas fa-plus"></i>
+                    <span>New chat</span>
+                </button>
+            </div>
 
-    <main class="container-fluid">
-        <div class="row g-3 h-100">
-            <!-- Left Sidebar for Conversations and AI Modes -->
-            <aside class="col-lg-3 d-none d-lg-flex flex-column">
-                <div class="chat-sidebar h-100">
-                    <div class="ai-modes-section">
-                        <div class="ai-modes-header">
-                            <h5 class="ai-modes-title">
-                                <i class="fas fa-robot"></i>
-                                AI Modes
-                            </h5>
-                            <div class="current-mode-indicator" id="current-mode-indicator" style="display: none;">
-                                <i class="fas fa-circle"></i>
-                                <span id="current-mode-name">Assist</span>
-                            </div>
-                        </div>
-                        <div id="ai-modes-list" class="ai-modes-list">
-                            <!-- AI modes will be loaded here dynamically -->
-                        </div>
+            <!-- Conversations List -->
+            <div class="conversations-list" id="conversationsList">
+                <!-- Conversations will be loaded here -->
+            </div>
+
+            <!-- Sidebar Footer -->
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        {{ current_user.username[0].upper() if current_user.is_authenticated else 'G' }}
                     </div>
-                    <div class="p-3 border-bottom">
-                        <h5 class="mb-0">Conversations</h5>
-                        <button id="new-chat-btn" class="btn btn-primary w-100 mt-2">New Chat</button>
+                    <div style="flex: 1; font-size: 14px;">
+                        <div style="font-weight: 500;">{{ current_user.username if current_user.is_authenticated else 'Guest' }}</div>
                     </div>
-                    <div id="conversation-list" class="flex-grow-1 overflow-auto p-3"></div>
-                    <div class="p-3 border-top">
-                        <div class="d-flex align-items-center">
-                            <i class="fas fa-user-circle fs-3 me-2"></i>
-                            <span class="fw-bold">{{ current_user.username if current_user.is_authenticated else 'Guest' }}</span>
-                        </div>
-                        <button id="theme-toggle" class="btn btn-outline-secondary w-100 mt-2">Toggle Theme</button>
-                        {% if current_user.is_authenticated %}
-                            <a href="{{ url_for('logout') }}" class="btn btn-danger w-100 mt-2">Logout</a>
-                        {% endif %}
-                    </div>
+                    {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('logout') }}" style="color: rgba(255,255,255,0.6); text-decoration: none;" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </a>
+                    {% endif %}
                 </div>
-            </aside>
+            </div>
+        </aside>
 
-            <!-- Main Chat Area -->
-            <div class="col-lg-9 col-12 d-flex flex-column">
-                <div class="chat-container d-flex flex-column">
-                    <div id="chat-header">
-                        <h5 id="chat-title">
-                            <i class="fas fa-robot"></i>
-                            <span>AgriGenius AI Assistant</span>
-                        </h5>
-                        <div class="d-lg-none">
-                            <button class="btn btn-light" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasSidebar" aria-controls="offcanvasSidebar">
-                                <i class="fas fa-bars"></i>
-                            </button>
-                        </div>
+        <!-- Main Chat Area -->
+        <div class="chat-main">
+            <!-- Chat Header -->
+            <div class="chat-header">
+                <button class="sidebar-toggle" onclick="toggleSidebar()" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>AgriGenius AI</h1>
+                <div class="header-actions">
+                    <button class="mobile-menu-btn" onclick="toggleSidebar()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Messages -->
+            <div class="chat-messages" id="chatMessages">
+                <!-- Welcome Screen -->
+                <div class="welcome-screen" id="welcomeScreen">
+                    <div class="welcome-icon">
+                        <i class="fas fa-seedling"></i>
                     </div>
+                    <h2 class="welcome-title">Welcome to AgriGenius AI</h2>
+                    <p class="welcome-subtitle">Your intelligent agricultural assistant powered by AI</p>
 
-                    <div id="chat-window">
-                        <!-- Welcome Message -->
-                        <div class="message assistant">
-                            <div class="avatar">
-                                <i class="fas fa-robot"></i>
-                            </div>
-                            <div class="text-bubble">
-                                <p class="mb-2"><strong>Welcome to AgriGenius AI Assistant! 🌱</strong></p>
-                                <p class="mb-0">I'm here to help you with all your agricultural questions. Ask me about:</p>
-                                <ul class="mb-0 mt-2">
-                                    <li>Crop management and cultivation</li>
-                                    <li>Pest and disease control</li>
-                                    <li>Soil health and fertilization</li>
-                                    <li>Irrigation and water management</li>
-                                    <li>Sustainable farming practices</li>
-                                </ul>
-                            </div>
+                    <div class="suggestion-cards">
+                        <div class="suggestion-card" onclick="sendSuggestion('What is crop rotation and why is it important?')">
+                            <div class="suggestion-card-title">🔄 Crop Rotation</div>
+                            <div class="suggestion-card-text">Learn about crop rotation benefits</div>
                         </div>
-                    </div>
-
-                    <div id="suggestions-bar">
-                        <div class="suggestion-card" onclick="sendSuggestion('What is crop rotation?')">
-                            <i class="fas fa-sync-alt me-2"></i>What is crop rotation?
+                        <div class="suggestion-card" onclick="sendSuggestion('How can I improve soil health naturally?')">
+                            <div class="suggestion-card-title">🌱 Soil Health</div>
+                            <div class="suggestion-card-text">Natural soil improvement methods</div>
                         </div>
-                        <div class="suggestion-card" onclick="sendSuggestion('How to improve soil health?')">
-                            <i class="fas fa-seedling me-2"></i>How to improve soil health?
+                        <div class="suggestion-card" onclick="sendSuggestion('What are the best irrigation methods for small farms?')">
+                            <div class="suggestion-card-title">💧 Irrigation</div>
+                            <div class="suggestion-card-text">Efficient watering techniques</div>
                         </div>
-                        <div class="suggestion-card" onclick="sendSuggestion('Best irrigation methods')">
-                            <i class="fas fa-tint me-2"></i>Best irrigation methods
+                        <div class="suggestion-card" onclick="sendSuggestion('How do I control pests organically?')">
+                            <div class="suggestion-card-title">🐛 Pest Control</div>
+                            <div class="suggestion-card-text">Organic pest management</div>
                         </div>
-                        <div class="suggestion-card" onclick="sendSuggestion('Organic pest control')">
-                            <i class="fas fa-bug me-2"></i>Organic pest control
-                        </div>
-                    </div>
-
-                    <div class="chat-input-area">
-                        <div id="chat-form">
-                            <button id="upload-btn" aria-label="Upload File" type="button">
-                                <i class="fas fa-paperclip"></i>
-                            </button>
-                            <textarea id="chat-input" class="form-control chat-input" placeholder="Ask me anything about agriculture..." rows="1"></textarea>
-                            <button id="send-btn" aria-label="Send Message" type="button">
-                                <i class="fas fa-paper-plane"></i>
-                            </button>
-                        </div>
-                        <div id="upload-preview" class="mt-2"></div>
                     </div>
                 </div>
             </div>
-        </div>
-    </main>
 
-    <!-- Offcanvas Sidebar for Mobile -->
-    <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasSidebar" aria-labelledby="offcanvasSidebarLabel">
-        <div class="offcanvas-header">
-            <h5 class="offcanvas-title" id="offcanvasSidebarLabel">Conversations</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-        </div>
-        <div class="offcanvas-body">
-            <div id="mobile-conversation-list"></div>
+            <!-- Input Area -->
+            <div class="chat-input-container">
+                <div class="input-wrapper">
+                    <form class="chat-input-form" id="chatForm" onsubmit="sendMessage(event)">
+                        <textarea
+                            class="chat-input"
+                            id="chatInput"
+                            placeholder="Message AgriGenius AI..."
+                            rows="1"
+                            onkeydown="handleKeyPress(event)"
+                        ></textarea>
+                        <div class="input-actions">
+                            <button type="button" class="input-btn" title="Attach file">
+                                <i class="fas fa-paperclip"></i>
+                            </button>
+                            <button type="submit" class="input-btn send-btn" id="sendBtn" disabled>
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -591,55 +657,210 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
 
-    <!-- Chat Enhancement Script -->
+    <!-- ChatGPT-Style Chat Script -->
     <script>
-        // Send suggestion to chat
+        let conversationHistory = [];
+
+        // Toggle sidebar
+        function toggleSidebar() {
+            const sidebar = document.getElementById('chatSidebar');
+            sidebar.classList.toggle('open');
+        }
+
+        // Start new chat
+        function startNewChat() {
+            conversationHistory = [];
+            const chatMessages = document.getElementById('chatMessages');
+            chatMessages.innerHTML = `
+                <div class="welcome-screen" id="welcomeScreen">
+                    <div class="welcome-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h2 class="welcome-title">Welcome to AgriGenius AI</h2>
+                    <p class="welcome-subtitle">Your intelligent agricultural assistant powered by AI</p>
+
+                    <div class="suggestion-cards">
+                        <div class="suggestion-card" onclick="sendSuggestion('What is crop rotation and why is it important?')">
+                            <div class="suggestion-card-title">🔄 Crop Rotation</div>
+                            <div class="suggestion-card-text">Learn about crop rotation benefits</div>
+                        </div>
+                        <div class="suggestion-card" onclick="sendSuggestion('How can I improve soil health naturally?')">
+                            <div class="suggestion-card-title">🌱 Soil Health</div>
+                            <div class="suggestion-card-text">Natural soil improvement methods</div>
+                        </div>
+                        <div class="suggestion-card" onclick="sendSuggestion('What are the best irrigation methods for small farms?')">
+                            <div class="suggestion-card-title">💧 Irrigation</div>
+                            <div class="suggestion-card-text">Efficient watering techniques</div>
+                        </div>
+                        <div class="suggestion-card" onclick="sendSuggestion('How do I control pests organically?')">
+                            <div class="suggestion-card-title">🐛 Pest Control</div>
+                            <div class="suggestion-card-text">Organic pest management</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Send suggestion
         function sendSuggestion(text) {
-            const chatInput = document.getElementById('chat-input');
-            if (chatInput) {
-                chatInput.value = text;
-                chatInput.focus();
-                // Optionally auto-send
-                const sendBtn = document.getElementById('send-btn');
-                if (sendBtn) {
-                    sendBtn.click();
+            const chatInput = document.getElementById('chatInput');
+            chatInput.value = text;
+            chatInput.focus();
+            // Auto-resize
+            chatInput.style.height = 'auto';
+            chatInput.style.height = chatInput.scrollHeight + 'px';
+            // Enable send button
+            document.getElementById('sendBtn').disabled = false;
+        }
+
+        // Handle key press
+        function handleKeyPress(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage(event);
+            }
+        }
+
+        // Send message
+        async function sendMessage(event) {
+            event.preventDefault();
+
+            const chatInput = document.getElementById('chatInput');
+            const message = chatInput.value.trim();
+
+            if (!message) return;
+
+            // Hide welcome screen
+            const welcomeScreen = document.getElementById('welcomeScreen');
+            if (welcomeScreen) {
+                welcomeScreen.remove();
+            }
+
+            // Add user message
+            addMessage(message, 'user');
+
+            // Clear input
+            chatInput.value = '';
+            chatInput.style.height = 'auto';
+            document.getElementById('sendBtn').disabled = true;
+
+            // Show typing indicator
+            showTypingIndicator();
+
+            // Send to backend
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        conversation_history: conversationHistory
+                    })
+                });
+
+                const data = await response.json();
+
+                // Remove typing indicator
+                removeTypingIndicator();
+
+                // Add AI response
+                if (data.response) {
+                    addMessage(data.response, 'assistant');
+                    conversationHistory.push({
+                        user: message,
+                        assistant: data.response
+                    });
                 }
+            } catch (error) {
+                console.error('Error:', error);
+                removeTypingIndicator();
+                addMessage('Sorry, I encountered an error. Please try again.', 'assistant');
+            }
+        }
+
+        // Add message to chat
+        function addMessage(content, role) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageWrapper = document.createElement('div');
+            messageWrapper.className = `message-wrapper ${role}`;
+
+            const avatar = document.createElement('div');
+            avatar.className = `message-avatar ${role}`;
+            avatar.innerHTML = role === 'user' ?
+                '{{ current_user.username[0].upper() if current_user.is_authenticated else "G" }}' :
+                '<i class="fas fa-seedling"></i>';
+
+            const messageContent = document.createElement('div');
+            messageContent.className = 'message-content';
+            messageContent.innerHTML = formatMessage(content);
+
+            messageWrapper.appendChild(avatar);
+            messageWrapper.appendChild(messageContent);
+            chatMessages.appendChild(messageWrapper);
+
+            // Scroll to bottom
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Format message (basic markdown support)
+        function formatMessage(text) {
+            // Convert line breaks
+            text = text.replace(/\n/g, '<br>');
+            // Bold
+            text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            // Italic
+            text = text.replace(/\*(.*?)\*/g, '<em>$1</em>');
+            // Code
+            text = text.replace(/`(.*?)`/g, '<code>$1</code>');
+            return text;
+        }
+
+        // Show typing indicator
+        function showTypingIndicator() {
+            const chatMessages = document.getElementById('chatMessages');
+            const typingWrapper = document.createElement('div');
+            typingWrapper.className = 'message-wrapper assistant';
+            typingWrapper.id = 'typingIndicator';
+
+            typingWrapper.innerHTML = `
+                <div class="message-avatar assistant">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <div class="message-content">
+                    <div class="typing-indicator">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                </div>
+            `;
+
+            chatMessages.appendChild(typingWrapper);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Remove typing indicator
+        function removeTypingIndicator() {
+            const indicator = document.getElementById('typingIndicator');
+            if (indicator) {
+                indicator.remove();
             }
         }
 
         // Auto-resize textarea
         document.addEventListener('DOMContentLoaded', function() {
-            const chatInput = document.getElementById('chat-input');
-            if (chatInput) {
-                chatInput.addEventListener('input', function() {
-                    this.style.height = 'auto';
-                    this.style.height = Math.min(this.scrollHeight, 150) + 'px';
-                });
+            const chatInput = document.getElementById('chatInput');
 
-                // Send on Enter (Shift+Enter for new line)
-                chatInput.addEventListener('keydown', function(e) {
-                    if (e.key === 'Enter' && !e.shiftKey) {
-                        e.preventDefault();
-                        document.getElementById('send-btn').click();
-                    }
-                });
-            }
+            chatInput.addEventListener('input', function() {
+                this.style.height = 'auto';
+                this.style.height = Math.min(this.scrollHeight, 200) + 'px';
 
-            // Smooth scroll to bottom on new messages
-            const chatWindow = document.getElementById('chat-window');
-            if (chatWindow) {
-                const observer = new MutationObserver(function() {
-                    chatWindow.scrollTo({
-                        top: chatWindow.scrollHeight,
-                        behavior: 'smooth'
-                    });
-                });
-                observer.observe(chatWindow, { childList: true, subtree: true });
-            }
+                // Enable/disable send button
+                document.getElementById('sendBtn').disabled = !this.value.trim();
+            });
         });
     </script>
-
-    <!-- Main Chat Logic -->
-    <script src="{{ url_for('static', filename='js/chat.js') }}?v=1.0.2"></script>
 </body>
 </html>

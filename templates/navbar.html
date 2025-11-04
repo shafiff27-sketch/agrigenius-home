@@ -1,7 +1,3 @@
-<!-- Skip Links for Accessibility -->
-<a href="#mainContent" class="skip-link">Skip to main content</a>
-<a href="#mainNavigation" class="skip-link">Skip to navigation</a>
-
 <nav class="navbar navbar-expand-lg glass-effect-rainbow bg-gradient-forest" id="mainNavbar">
   <div class="container">
     <a class="navbar-brand interactive-glow" href="/" id="navbarBrand">
@@ -207,13 +203,7 @@
         </li>
         {% endif %}
 
-        <!-- Enhanced Theme toggle with system preference detection -->
-        <li class="nav-item me-2">
-          <button class="btn theme-toggle interactive-glow animate-tilt" id="themeToggle" type="button" title="Toggle theme">
-            <i class="fas fa-moon theme-icon animate-pulse-glow" id="themeIcon" aria-hidden="true"></i>
-            <span class="theme-text ms-1 d-none d-sm-inline" id="themeText">Dark</span>
-          </button>
-        </li>
+
 
         <!-- Accessibility Controls -->
         <li class="nav-item dropdown me-2">
@@ -586,73 +576,7 @@ function snoozeNotification(element) {
 document.addEventListener('DOMContentLoaded', function() {
   // Load and apply accessibility settings
   loadAccessibilitySettings();
-  
-  // Enhanced Theme toggle functionality with system preference detection
-  const themeToggle = document.getElementById('themeToggle');
-  const themeIcon = document.getElementById('themeIcon');
-  const themeText = document.getElementById('themeText');
-  const navbar = document.getElementById('mainNavbar');
-  
-  // Get saved theme or detect system preference
-  const savedTheme = localStorage.getItem('theme');
-  const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const initialTheme = savedTheme || (systemPrefersDark ? 'dark' : 'light');
 
-  // Apply initial theme
-  applyTheme(initialTheme);
-  
-  // Listen for system preference changes
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-    if (!savedTheme) { // Only auto-change if user hasn't manually set preference
-      applyTheme(e.matches ? 'dark' : 'light');
-    }
-  });
-
-  themeToggle.addEventListener('click', function() {
-    const currentTheme = document.body.getAttribute('data-theme');
-    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-    
-    // Save user preference
-    localStorage.setItem('theme', newTheme);
-    applyTheme(newTheme);
-    
-    // Add animation effect
-    themeToggle.style.transform = 'rotate(180deg)';
-    setTimeout(() => {
-      themeToggle.style.transform = 'rotate(0deg)';
-    }, 300);
-  });
-
-  function applyTheme(theme) {
-    document.body.setAttribute('data-theme', theme);
-    updateThemeUI(theme);
-    
-    // Add theme transition animation
-    document.body.style.transition = 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)';
-    
-    // Update navbar glass effect based on theme
-    if (theme === 'dark') {
-      navbar.classList.remove('glass-effect-rainbow');
-      navbar.classList.add('glass-effect-dark-2');
-    } else {
-      navbar.classList.remove('glass-effect-dark-2');
-      navbar.classList.add('glass-effect-rainbow');
-    }
-  }
-
-  function updateThemeUI(theme) {
-    if (theme === 'dark') {
-      themeIcon.className = 'fas fa-sun theme-icon animate-pulse-glow';
-      themeText.textContent = 'Light';
-      themeToggle.classList.add('btn-gradient-primary');
-      themeToggle.classList.remove('btn-outline-primary');
-    } else {
-      themeIcon.className = 'fas fa-moon theme-icon animate-pulse-glow';
-      themeText.textContent = 'Dark';
-      themeToggle.classList.remove('btn-gradient-primary');
-      themeToggle.classList.add('btn-outline-primary');
-    }
-  }
 
   // Active nav link highlighting
   const currentPath = window.location.pathname;
